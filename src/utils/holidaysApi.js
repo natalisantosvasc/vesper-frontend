@@ -1,0 +1,46 @@
+// Busca feriados na API pública Nager.Date (gratuita, sem chave).
+// Documentação: https://date.nager.at/Api
+const BASE_URL = 'https://date.nager.at/api/v3'
+
+function checkResponse(res) {
+  if (res.ok) {
+    return res.json()
+  }
+  return Promise.reject(new Error(`Erro ${res.status} ao buscar feriados`))
+}
+
+// Retorna só os feriados nacionais (global: true) de um país em um ano.
+export function getHolidays(year, countryCode) {
+  return fetch(`${BASE_URL}/PublicHolidays/${year}/${countryCode}`)
+    .then(checkResponse)
+    .then((holidays) =>
+      holidays
+        .filter((holiday) => holiday.global)
+        .map((holiday) => ({
+          id: `${holiday.countryCode}-${holiday.date}-${holiday.name}`,
+          date: holiday.date,
+          localName: holiday.localName,
+          name: holiday.name,
+          countryCode: holiday.countryCode,
+          types: holiday.types,
+        })),
+    )
+}
+
+// Próximos feriados a partir de hoje (procura no ano atual e no próximo).
+export function getUpcomingHolidays(countryCode, today = new Date()) {
+  const year = today.getFullYear()
+  return Promise.all([
+    getHolidays(year, countryCode),
+    getHolidays(year + 1, countryCode),
+  ]).then(([thisYear, nextYear]) => {
+    const todayKey = toDateKey(today)
+    return [...thisYear, ...nextYear].filter((holiday) => holiday.date >= todayKey)
+  })
+}
+
+function toDateKey(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day}`
+}
