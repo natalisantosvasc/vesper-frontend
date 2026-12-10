@@ -17,30 +17,35 @@ function Weather({ business }) {
   const startCity = business.city || DEFAULT_CITY
   const [query, setQuery] = useState(startCity)
   const [city, setCity] = useState(startCity)
+  // "attempt" muda quando a pessoa clica em "Tentar de novo" (refaz a mesma busca)
+  const [attempt, setAttempt] = useState(0)
   const [result, setResult] = useState({ key: null, data: null, error: null })
 
-  const isLoading = result.key !== city
+  const searchKey = `${city}-${attempt}`
+  const isLoading = result.key !== searchKey
 
   useEffect(() => {
     let ignore = false
     getWeather(city, business.countryCode)
       .then((data) => {
-        if (!ignore) setResult({ key: city, data, error: null })
+        if (!ignore) setResult({ key: searchKey, data, error: null })
       })
       .catch((err) => {
         if (!ignore) {
           const error = err.message === 'not-found' ? 'not-found' : 'network'
-          setResult({ key: city, data: null, error })
+          setResult({ key: searchKey, data: null, error })
         }
       })
     return () => {
       ignore = true
     }
-  }, [city, business.countryCode])
+  }, [city, searchKey, business.countryCode])
 
   function handleSubmit(evt) {
     evt.preventDefault()
-    if (query.trim()) setCity(query.trim())
+    if (!query.trim()) return
+    setCity(query.trim())
+    setAttempt((value) => value + 1)
   }
 
   const { data, error } = result
@@ -75,9 +80,16 @@ function Weather({ business }) {
       )}
 
       {!isLoading && error === 'network' && (
-        <p className="weather__error">
-          Não foi possível carregar a previsão. Verifique sua conexão e tente de novo.
-        </p>
+        <div className="weather__error">
+          <p>Não foi possível carregar a previsão. Verifique sua conexão.</p>
+          <button
+            type="button"
+            className="weather__retry"
+            onClick={() => setAttempt((value) => value + 1)}
+          >
+            Tentar de novo
+          </button>
+        </div>
       )}
 
       {!isLoading && data && (
