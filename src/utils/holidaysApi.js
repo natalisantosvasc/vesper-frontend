@@ -9,8 +9,23 @@ function checkResponse(res) {
   return Promise.reject(new Error(`Erro ${res.status} ao buscar feriados`))
 }
 
+// Feriados que já foram buscados nesta visita (país + ano -> resposta).
+// Assim, voltar para um país já visto é instantâneo.
+const cache = new Map()
+
 // Retorna só os feriados nacionais (global: true) de um país em um ano.
 export function getHolidays(year, countryCode) {
+  const key = `${countryCode}-${year}`
+  if (!cache.has(key)) {
+    const request = fetchHolidays(year, countryCode)
+    // se der erro, não guarda: a próxima tentativa busca de novo
+    request.catch(() => cache.delete(key))
+    cache.set(key, request)
+  }
+  return cache.get(key)
+}
+
+function fetchHolidays(year, countryCode) {
   return fetch(`${HOLIDAYS_API_URL}/PublicHolidays/${year}/${countryCode}`)
     .then(checkResponse)
     .then((holidays) =>

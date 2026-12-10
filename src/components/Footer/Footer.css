@@ -16,11 +16,6 @@
   font-size: 14px;
 }
 
-.footer__social {
-  display: flex;
-  gap: 24px;
-}
-
 .footer__link {
   text-decoration: none;
   color: var(--color-ink-soft);
