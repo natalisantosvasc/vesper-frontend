@@ -3,6 +3,13 @@
 const GEO_URL = 'https://geocoding-api.open-meteo.com/v1/search'
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast'
 
+// Se a internet travar, desiste depois de 10 segundos (em vez de carregar para sempre).
+const TIMEOUT_MS = 10000
+
+function request(url) {
+  return fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) })
+}
+
 function checkResponse(res) {
   if (res.ok) return res.json()
   return Promise.reject(new Error(`Erro ${res.status} ao buscar o clima`))
@@ -12,7 +19,7 @@ function checkResponse(res) {
 function findCity(city, countryCode) {
   const params = new URLSearchParams({ name: city, count: '1', language: 'pt', format: 'json' })
   if (countryCode) params.set('countryCode', countryCode)
-  return fetch(`${GEO_URL}?${params}`)
+  return request(`${GEO_URL}?${params}`)
     .then(checkResponse)
     .then((data) => {
       const place = data.results?.[0]
@@ -36,7 +43,7 @@ export function getWeather(city, countryCode) {
       daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
       timezone: 'auto',
     })
-    return fetch(`${FORECAST_URL}?${params}`)
+    return request(`${FORECAST_URL}?${params}`)
       .then(checkResponse)
       .then((data) => ({
         place,
