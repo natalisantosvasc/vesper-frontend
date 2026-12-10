@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { getHolidays } from '../../utils/holidaysApi.js'
-import { countries, DEFAULT_COUNTRY, getCountry } from '../../utils/countries.js'
+import { countries, moreCountries, DEFAULT_COUNTRY, getCountry } from '../../utils/countries.js'
 import { getCommercialDates, mergeByDate } from '../../utils/commercialDates.js'
 import { getBirthdays } from '../../utils/team.js'
 import CalendarMonth from '../CalendarMonth/CalendarMonth.jsx'
 import HolidayList from '../HolidayList/HolidayList.jsx'
 import Preloader from '../Preloader/Preloader.jsx'
 import { CARDS_PER_PAGE } from '../../utils/constants.js'
+import Icon from '../Icon/Icon.jsx'
 import './Calendar.css'
 
 const today = new Date()
@@ -34,6 +35,7 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
   })
   const [show, setShow] = useState({ holiday: true, commercial: true, birthday: true })
 
+  const isOtherCountry = !countries.some((item) => item.code === countryCode)
   const searchKey = `${countryCode}-${year}`
   const isLoading = result.key !== searchKey
   // Só mostra o "carregando" na primeira vez. Depois, o calendário continua na tela
@@ -84,24 +86,47 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
       <p className="calendar__subtitle">Feriados, datas comerciais e aniversários da sua equipe</p>
 
       <div className="calendar__filters">
-        <div className="calendar__countries" role="group" aria-label="País">
-          {countries.map((item) => (
-            <button
-              key={item.code}
-              type="button"
+        <div className="calendar__country-picker">
+          <div className="calendar__countries" role="group" aria-label="País">
+            {countries.map((item) => (
+              <button
+                key={item.code}
+                type="button"
+                className={
+                  item.code === countryCode
+                    ? 'calendar__chip calendar__chip_active'
+                    : 'calendar__chip'
+                }
+                style={{ '--country-color': item.color }}
+                aria-pressed={item.code === countryCode}
+                onClick={() => setCountryCode(item.code)}
+              >
+                <span className="calendar__dot" aria-hidden="true" />
+                {item.name}
+              </button>
+            ))}
+          </div>
+          <label className={isOtherCountry ? 'calendar__more calendar__more_active' : 'calendar__more'}>
+            <span className="visually-hidden">Mais países</span>
+            <Icon name="globe" size={18} className="calendar__more-icon" />
+            <select
               className={
-                item.code === countryCode
-                  ? 'calendar__chip calendar__chip_active'
-                  : 'calendar__chip'
+                isOtherCountry
+                  ? 'calendar__select calendar__select_country calendar__select_active'
+                  : 'calendar__select calendar__select_country'
               }
-              style={{ '--country-color': item.color }}
-              aria-pressed={item.code === countryCode}
-              onClick={() => setCountryCode(item.code)}
+              value={isOtherCountry ? countryCode : ''}
+              onChange={(evt) => evt.target.value && setCountryCode(evt.target.value)}
             >
-              <span className="calendar__dot" aria-hidden="true" />
-              {item.name}
-            </button>
-          ))}
+              <option value="">Mais países</option>
+              {moreCountries.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+            <Icon name="chevron-down" size={16} className="calendar__more-arrow" />
+          </label>
         </div>
 
         <div className="calendar__controls">

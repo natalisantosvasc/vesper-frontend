@@ -1,6 +1,14 @@
 import { useRef, useState } from 'react'
 import Modal from '../Modal/Modal.jsx'
-import { getAudiences, buildMessage, languages, whatsappLink } from '../../utils/messages.js'
+import {
+  getAudiences,
+  getStatusOptions,
+  getDefaultStatus,
+  languageForCountry,
+  buildMessage,
+  languages,
+  whatsappLink,
+} from '../../utils/messages.js'
 import { formatDate, weekdayName } from '../../utils/dates.js'
 import Icon from '../Icon/Icon.jsx'
 import './MessageModal.css'
@@ -9,13 +17,18 @@ import './MessageModal.css'
 function MessageModal({ holiday, business, onOpenBusiness, onClose }) {
   const audiences = getAudiences(holiday.kind)
   const [audience, setAudience] = useState(audiences[0].value)
-  const [lang, setLang] = useState('pt')
+  const statusOptions = getStatusOptions(holiday)
+  const [status, setStatus] = useState(() => getDefaultStatus(holiday, business))
+  const [lang, setLang] = useState(() => languageForCountry(business.countryCode))
+  // horário daquele dia: começa com o horário normal, mas dá para mudar
+  // (ex.: no feriado abre só das 09:00 às 13:00)
+  const [hours, setHours] = useState({ opensAt: business.opensAt, closesAt: business.closesAt })
   // Se a pessoa editar o texto, guardamos a versão dela até trocar público/idioma.
   const [edited, setEdited] = useState(null)
   const [copyStatus, setCopyStatus] = useState('idle') // idle | copied | failed
   const textRef = useRef(null)
 
-  const text = edited ?? buildMessage({ holiday, business, audience, lang })
+  const text = edited ?? buildMessage({ holiday, business, audience, lang, status, hours })
 
   function choose(setter, value) {
     setter(value)
@@ -65,6 +78,50 @@ function MessageModal({ holiday, business, onOpenBusiness, onClose }) {
             </button>
           ))}
         </div>
+
+        <div className="message__langs" role="group" aria-label="Nesse dia">
+          <span className="message__label">Nesse dia</span>
+          {statusOptions.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              aria-pressed={status === item.value}
+              className={
+                status === item.value ? 'message__lang message__lang_active' : 'message__lang'
+              }
+              onClick={() => choose(setStatus, item.value)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        {status === 'open' && holiday.kind !== 'birthday' && (
+          <div className="message__hours">
+            <span className="message__label">Horário</span>
+            <label className="message__time">
+              <span className="visually-hidden">Abre às</span>
+              <input
+                className="message__time-input"
+                type="time"
+                value={hours.opensAt}
+                onChange={(evt) => choose(setHours, { ...hours, opensAt: evt.target.value })}
+                required
+              />
+            </label>
+            <span className="message__hours-sep">às</span>
+            <label className="message__time">
+              <span className="visually-hidden">Fecha às</span>
+              <input
+                className="message__time-input"
+                type="time"
+                value={hours.closesAt}
+                onChange={(evt) => choose(setHours, { ...hours, closesAt: evt.target.value })}
+                required
+              />
+            </label>
+          </div>
+        )}
 
         <div className="message__langs" role="group" aria-label="Idioma">
           <span className="message__label">Idioma</span>

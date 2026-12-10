@@ -75,6 +75,77 @@
   background: var(--color-white);
 }
 
+.calendar__country-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.calendar__more {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  color: var(--color-primary);
+}
+
+/* "Mais países": mesmo formato dos botões de país, com globo e setinha */
+.calendar__select_country {
+  /* largura fixa: sem isso o seletor fica do tamanho do nome de país mais longo */
+  width: 210px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  height: auto;
+  min-height: 42px;
+  padding: 0 40px 0 40px;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-white);
+  appearance: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.calendar__select_country:hover {
+  background: var(--color-tint);
+}
+
+.calendar__more-icon,
+.calendar__more-arrow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.calendar__more-icon {
+  left: 16px;
+}
+
+.calendar__more-arrow {
+  right: 16px;
+}
+
+/* país escolhido na lista: preenchido, igual ao botão ativo */
+.calendar__more_active {
+  color: var(--color-white);
+}
+
+.calendar__more_active .calendar__select_country {
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.calendar__select_country option {
+  font-weight: 400;
+  color: var(--color-ink);
+  background: var(--color-white);
+}
+
 .calendar__views {
   display: flex;
   padding: 3px;
@@ -200,7 +271,12 @@
   }
 
   /* chips de país rolam para o lado no celular */
+  .calendar__country-picker {
+    width: 100%;
+  }
+
   .calendar__countries {
+    width: calc(100% + var(--page-padding) * 2);
     flex-wrap: nowrap;
     overflow-x: auto;
     margin: 0 calc(var(--page-padding) * -1);
