@@ -36,7 +36,7 @@ export function getWeatherTips(days) {
   if (rainyDays.length > 0) {
     const most = Math.max(...rainyDays.map((day) => day.rain))
     tips.push(
-      `Chuva ${joinDays(rainyDays, days.length)} (até ${most}%): avise as entregas e deixe guarda-chuvas na entrada.`,
+      `Chuva ${joinDays(rainyDays, days.length)} (até ${most}% de chance): avise as entregas e deixe guarda-chuvas na entrada.`,
     )
   }
   if (hotDays.length > 0) {
