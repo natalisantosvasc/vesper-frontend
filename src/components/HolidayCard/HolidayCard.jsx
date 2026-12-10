@@ -3,10 +3,11 @@ import { countdownText, daysUntil, formatDate, getBridge, weekdayName } from '..
 import { getHolidayTip } from '../../utils/tips.js'
 import './HolidayCard.css'
 
-function HolidayCard({ holiday }) {
+function HolidayCard({ holiday, onCreateMessage }) {
   const country = getCountry(holiday.countryCode)
   const days = daysUntil(holiday.date)
-  const bridge = getBridge(holiday.date)
+  // emenda só faz sentido em feriado, não em data comercial
+  const bridge = holiday.kind === 'commercial' ? null : getBridge(holiday.date)
   const isPast = days < 0
 
   return (
@@ -15,6 +16,9 @@ function HolidayCard({ holiday }) {
       // a cor do país fica numa variável CSS: no CSS use var(--country-color)
       style={{ '--country-color': country?.color }}
     >
+      <p className="holiday-card__label">
+        {holiday.kind === 'commercial' ? 'Data comercial' : 'Feriado nacional'}
+      </p>
       <p className="holiday-card__country">
         {country?.flag} {country?.name ?? holiday.countryCode}
       </p>
@@ -25,6 +29,15 @@ function HolidayCard({ holiday }) {
       <p className="holiday-card__countdown">{countdownText(days)}</p>
       {bridge && !isPast && <p className="holiday-card__bridge">🌉 {bridge}</p>}
       <p className="holiday-card__tip">💡 {getHolidayTip(holiday, days, bridge)}</p>
+      {!isPast && (
+        <button
+          type="button"
+          className="holiday-card__button"
+          onClick={() => onCreateMessage(holiday)}
+        >
+          Criar mensagem
+        </button>
+      )}
     </li>
   )
 }

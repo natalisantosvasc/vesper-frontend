@@ -3,6 +3,9 @@ export function getHolidayTip(holiday, days, bridge) {
   if (days < 0) {
     return 'Esse já passou. Que tal anotar o que funcionou para o próximo ano?'
   }
+  if (holiday.kind === 'commercial') {
+    return 'Data comercial: reforce o estoque e divulgue suas ofertas com antecedência.'
+  }
   if (bridge) {
     return 'Planeje a escala da equipe e avise os clientes se vai emendar.'
   }

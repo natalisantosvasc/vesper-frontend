@@ -20,6 +20,16 @@ function Navigation() {
             Calendário
           </NavLink>
         </li>
+        <li className="navigation__item">
+          <NavLink to="/clima" className={linkClass}>
+            Clima
+          </NavLink>
+        </li>
+        <li className="navigation__item">
+          <NavLink to="/fornecedores" className={linkClass}>
+            Fornecedores
+          </NavLink>
+        </li>
       </ul>
     </nav>
   )

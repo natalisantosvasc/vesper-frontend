@@ -1,0 +1,20 @@
+/* Bloco "message" (estilos da Nátali). Só o layout mínimo por enquanto. */
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message__tabs,
+.message__langs,
+.message__buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.message__text {
+  width: 100%;
+  font: inherit;
+  resize: vertical;
+}
