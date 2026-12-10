@@ -11,6 +11,7 @@ import BusinessModal from '../BusinessModal/BusinessModal.jsx'
 import MessageModal from '../MessageModal/MessageModal.jsx'
 import { loadBusiness, saveBusiness } from '../../utils/business.js'
 import { loadTeam, saveTeam } from '../../utils/team.js'
+import { saveSuppliers } from '../../utils/suppliers.js'
 import './App.css'
 
 function App() {
@@ -26,6 +27,14 @@ function App() {
     setBusiness(data)
     setTeam(newTeam)
     setIsBusinessOpen(false)
+  }
+
+  // Restaurar cópia: grava tudo e recarrega a página para cada tela ler os dados novos.
+  function handleRestore(data) {
+    saveBusiness(data.business)
+    saveTeam(data.team)
+    saveSuppliers(data.suppliers)
+    window.location.reload()
   }
 
   function openBusinessFromMessage() {
@@ -69,6 +78,7 @@ function App() {
           business={business}
           team={team}
           onSave={handleSaveBusiness}
+          onRestore={handleRestore}
           onClose={() => setIsBusinessOpen(false)}
         />
       )}
