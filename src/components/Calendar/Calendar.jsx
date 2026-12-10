@@ -25,21 +25,30 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
   const [view, setView] = useState('month') // 'month' (grade) ou 'list' (Ano: todas as datas do ano)
   // "key" diz de qual busca é o resultado; se não bate com a escolha atual,
   // ainda está carregando.
-  const [result, setResult] = useState({ key: null, holidays: [], error: false })
+  const [result, setResult] = useState({
+    key: null,
+    countryCode,
+    year,
+    holidays: [],
+    error: false,
+  })
   const [show, setShow] = useState({ holiday: true, commercial: true, birthday: true })
 
   const searchKey = `${countryCode}-${year}`
   const isLoading = result.key !== searchKey
-  const country = getCountry(countryCode)
+  // Só mostra o "carregando" na primeira vez. Depois, o calendário continua na tela
+  // com as datas anteriores (meio apagadas) até as novas chegarem.
+  const isFirstLoad = result.key === null
+  const shownCountry = getCountry(result.countryCode)
 
   useEffect(() => {
     let ignore = false
     getHolidays(year, countryCode)
       .then((holidays) => {
-        if (!ignore) setResult({ key: searchKey, holidays, error: false })
+        if (!ignore) setResult({ key: searchKey, countryCode, year, holidays, error: false })
       })
       .catch(() => {
-        if (!ignore) setResult({ key: searchKey, holidays: [], error: true })
+        if (!ignore) setResult({ key: searchKey, countryCode, year, holidays: [], error: true })
       })
     return () => {
       ignore = true
@@ -47,11 +56,11 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
   }, [countryCode, year, searchKey])
 
   // Datas comerciais só existem para o Brasil por enquanto.
-  const hasCommercial = countryCode === 'BR'
+  const hasCommercial = result.countryCode === 'BR'
   const dates = mergeByDate(
-    show.holiday ? result.holidays.map((item) => ({ ...item, color: country.color })) : [],
-    hasCommercial && show.commercial ? getCommercialDates(year) : [],
-    show.birthday ? getBirthdays(team, year) : [],
+    show.holiday ? result.holidays.map((item) => ({ ...item, color: shownCountry.color })) : [],
+    hasCommercial && show.commercial ? getCommercialDates(result.year) : [],
+    show.birthday ? getBirthdays(team, result.year) : [],
   )
   const monthKey = String(month + 1).padStart(2, '0')
   const monthDates = dates.filter((item) => item.date.slice(5, 7) === monthKey)
@@ -144,16 +153,21 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
           ))}
       </div>
 
-      {isLoading && <Preloader />}
+      {isFirstLoad && <Preloader />}
 
-      {!isLoading && result.error && (
+      {!isFirstLoad && result.error && (
         <p className="calendar__error">
           Não foi possível carregar os feriados. Verifique sua conexão e tente de novo.
         </p>
       )}
 
-      {!isLoading && !result.error && view === 'month' && (
-        <div className="calendar__month-view">
+      {!isFirstLoad && !result.error && view === 'month' && (
+        <div
+          className={
+            isLoading ? 'calendar__month-view calendar__results_loading' : 'calendar__month-view'
+          }
+          aria-busy={isLoading}
+        >
           <CalendarMonth
             year={year}
             month={month}
@@ -172,8 +186,13 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
         </div>
       )}
 
-      {!isLoading && !result.error && view === 'list' && (
-        <div className="calendar__list-view">
+      {!isFirstLoad && !result.error && view === 'list' && (
+        <div
+          className={
+            isLoading ? 'calendar__list-view calendar__results_loading' : 'calendar__list-view'
+          }
+          aria-busy={isLoading}
+        >
           {/* a key faz a lista voltar para as 3 primeiras quando a busca ou os filtros mudam */}
           <HolidayList
             key={`${searchKey}-${show.holiday}-${show.commercial}-${show.birthday}`}

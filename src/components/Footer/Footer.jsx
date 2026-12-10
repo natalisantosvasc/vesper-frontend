@@ -26,19 +26,6 @@ function Footer() {
             </span>
           ))}
         </p>
-        <ul className="footer__social">
-          <li>
-            <a
-              className="footer__link"
-              href="https://github.com/natalisantosvasc"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
-          </li>
-          {/* LinkedIn e Orbix: a Nátali coloca os links quando tiver */}
-        </ul>
       </div>
     </footer>
   )

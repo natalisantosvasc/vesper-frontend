@@ -133,6 +133,17 @@
   gap: 32px;
 }
 
+.calendar__month-view,
+.calendar__list-view {
+  transition: opacity 0.25s ease;
+}
+
+/* enquanto as datas do novo país chegam, as anteriores ficam meio apagadas */
+.calendar__results_loading {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
 .calendar__side-title {
   margin-bottom: 16px;
   font-size: 22px;
