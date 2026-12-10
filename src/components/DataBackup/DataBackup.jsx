@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { downloadBackup, parseBackup } from '../../utils/backup.js'
 import Icon from '../Icon/Icon.jsx'
+import { MAX_FILE_SIZE } from '../../utils/constants.js'
 import './DataBackup.css'
 
 // Aviso de privacidade + baixar/restaurar a cópia dos dados.
@@ -11,19 +12,26 @@ function DataBackup({ onRestore }) {
     const file = evt.target.files[0]
     evt.target.value = '' // permite escolher o mesmo arquivo de novo
     if (!file) return
-    file.text().then((json) => {
-      let data
-      try {
-        data = parseBackup(json)
-      } catch {
-        setMessage('Esse arquivo não é uma cópia do Vésper.')
-        return
-      }
-      const ok = window.confirm(
-        `Restaurar a cópia? Ela tem ${data.team.length} pessoa(s) e ${data.suppliers.length} fornecedor(es) e vai substituir os dados atuais deste navegador.`,
-      )
-      if (ok) onRestore(data)
-    })
+    if (file.size > MAX_FILE_SIZE) {
+      setMessage('Esse arquivo não é uma cópia do Vésper.')
+      return
+    }
+    file
+      .text()
+      .then((json) => {
+        let data
+        try {
+          data = parseBackup(json)
+        } catch {
+          setMessage('Esse arquivo não é uma cópia do Vésper.')
+          return
+        }
+        const ok = window.confirm(
+          `Restaurar a cópia? Ela tem ${data.team.length} pessoa(s) e ${data.suppliers.length} fornecedor(es) e vai substituir os dados atuais deste navegador.`,
+        )
+        if (ok) onRestore(data)
+      })
+      .catch(() => setMessage('Não foi possível ler esse arquivo.'))
   }
 
   return (

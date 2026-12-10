@@ -7,7 +7,7 @@ import Icon from '../Icon/Icon.jsx'
 import './Suppliers.css'
 
 const errors = {
-  invalid: 'Esse CNPJ não é válido. Confira os números.',
+  invalid: 'Esse CNPJ não é válido. Confira os números e letras.',
   'not-found': 'Não encontramos esse CNPJ na Receita Federal.',
   network: 'Não foi possível consultar agora. Verifique sua conexão e tente de novo.',
 }
@@ -63,7 +63,7 @@ function Suppliers() {
           value={cnpj}
           onChange={(evt) => setCnpj(formatCnpj(evt.target.value))}
           placeholder="00.000.000/0000-00"
-          inputMode="numeric"
+          autoCapitalize="characters"
           autoComplete="off"
           required
         />

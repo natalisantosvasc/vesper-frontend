@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Modal from '../Modal/Modal.jsx'
 import { getAudiences, buildMessage, languages, whatsappLink } from '../../utils/messages.js'
 import { formatDate, weekdayName } from '../../utils/dates.js'
@@ -12,21 +12,34 @@ function MessageModal({ holiday, business, onOpenBusiness, onClose }) {
   const [lang, setLang] = useState('pt')
   // Se a pessoa editar o texto, guardamos a versão dela até trocar público/idioma.
   const [edited, setEdited] = useState(null)
-  const [copied, setCopied] = useState(false)
+  const [copyStatus, setCopyStatus] = useState('idle') // idle | copied | failed
+  const textRef = useRef(null)
 
   const text = edited ?? buildMessage({ holiday, business, audience, lang })
 
   function choose(setter, value) {
     setter(value)
     setEdited(null)
-    setCopied(false)
+    setCopyStatus('idle')
+  }
+
+  // Plano B para navegadores que não deixam usar a área de transferência moderna:
+  // seleciona o texto da caixa e copia do jeito antigo.
+  function copyBySelecting() {
+    textRef.current.select()
+    const ok = document.execCommand('copy')
+    setCopyStatus(ok ? 'copied' : 'failed')
   }
 
   function handleCopy() {
+    if (!navigator.clipboard) {
+      copyBySelecting()
+      return
+    }
     navigator.clipboard
       .writeText(text)
-      .then(() => setCopied(true))
-      .catch(() => setCopied(false))
+      .then(() => setCopyStatus('copied'))
+      .catch(copyBySelecting)
   }
 
   return (
@@ -69,12 +82,13 @@ function MessageModal({ holiday, business, onOpenBusiness, onClose }) {
         </div>
 
         <textarea
+          ref={textRef}
           className="message__text"
           rows={10}
           value={text}
           onChange={(evt) => {
             setEdited(evt.target.value)
-            setCopied(false)
+            setCopyStatus('idle')
           }}
         />
 
@@ -106,9 +120,14 @@ function MessageModal({ holiday, business, onOpenBusiness, onClose }) {
           </a>
         </div>
 
-        {copied && (
+        {copyStatus === 'copied' && (
           <p className="message__copied" role="status">
             <Icon name="check" size={18} /> Texto copiado!
+          </p>
+        )}
+        {copyStatus === 'failed' && (
+          <p className="message__copy-error" role="status">
+            Não deu para copiar automaticamente. Selecione o texto e copie com Ctrl+C.
           </p>
         )}
       </div>
