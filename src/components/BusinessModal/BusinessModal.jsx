@@ -3,7 +3,7 @@ import Modal from '../Modal/Modal.jsx'
 import TeamSection from '../TeamSection/TeamSection.jsx'
 import DataBackup from '../DataBackup/DataBackup.jsx'
 import { allCountries } from '../../utils/countries.js'
-import { businessTypes } from '../../utils/business.js'
+import { businessTypes, serviceModes } from '../../utils/business.js'
 import './BusinessModal.css'
 
 // "Meu negócio": os dados usados para preencher as mensagens.
@@ -13,6 +13,15 @@ function BusinessModal({ business, team, onSave, onTeamChange, onRestore, onClos
   function handleChange(evt) {
     const { name, value } = evt.target
     setValues((prev) => ({ ...prev, [name]: value }))
+  }
+
+  function toggleMode(value) {
+    setValues((prev) => ({
+      ...prev,
+      serviceModes: prev.serviceModes.includes(value)
+        ? prev.serviceModes.filter((item) => item !== value)
+        : [...prev.serviceModes, value],
+    }))
   }
 
   function handleSubmit(evt) {
@@ -40,19 +49,38 @@ function BusinessModal({ business, team, onSave, onTeamChange, onRestore, onClos
           />
         </label>
 
+        <label className="business-form__field">
+          O que o seu negócio faz?
+          <select
+            className="business-form__input"
+            name="type"
+            value={values.type}
+            onChange={handleChange}
+          >
+            {businessTypes.map((type) => (
+              <option key={type.value} value={type.value}>
+                {type.label}
+              </option>
+            ))}
+          </select>
+          <span className="business-form__help">
+            Assim as dicas de clima e de datas ficam certas para você.
+          </span>
+        </label>
+
         <fieldset className="business-form__group">
-          <legend className="business-form__legend">Tipo de negócio</legend>
-          {businessTypes.map((type) => (
-            <label key={type.value} className="business-form__chip">
+          <legend className="business-form__legend">
+            Como você atende? (pode marcar mais de um)
+          </legend>
+          {serviceModes.map((mode) => (
+            <label key={mode.value} className="business-form__chip">
               <input
                 className="business-form__radio"
-                type="radio"
-                name="type"
-                value={type.value}
-                checked={values.type === type.value}
-                onChange={handleChange}
+                type="checkbox"
+                checked={values.serviceModes.includes(mode.value)}
+                onChange={() => toggleMode(mode.value)}
               />
-              {type.label}
+              {mode.label}
             </label>
           ))}
         </fieldset>

@@ -4,7 +4,7 @@ const steps = [
   { title: 'Conte do seu negócio', text: 'Nome, país, horário e equipe.' },
   {
     title: 'Veja o que vem por aí',
-    text: 'Feriados, emendas, datas comerciais, aniversários, clima e fornecedores.',
+    text: 'Feriados, emendas, datas comerciais, aniversários, clima e parceiros.',
   },
   { title: 'Avise todo mundo', text: 'Copie a mensagem pronta ou mande pelo WhatsApp.' },
 ]

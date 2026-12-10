@@ -30,6 +30,12 @@
   outline: none;
 }
 
+.business-form__help {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
 .business-form__group {
   display: flex;
   flex-wrap: wrap;

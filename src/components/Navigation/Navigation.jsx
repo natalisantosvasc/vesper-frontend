@@ -10,7 +10,7 @@ const links = [
   { to: '/', label: 'Início' },
   { to: '/calendario', label: 'Calendário' },
   { to: '/clima', label: 'Clima' },
-  { to: '/fornecedores', label: 'Fornecedores' },
+  { to: '/parceiros', label: 'Parceiros' },
 ]
 
 function Navigation({ onLinkClick }) {

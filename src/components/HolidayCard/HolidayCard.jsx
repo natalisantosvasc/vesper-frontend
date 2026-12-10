@@ -1,9 +1,12 @@
 import { getCountry } from '../../utils/countries.js'
 import { countdownText, daysUntil, formatDate, getBridge, kindLabels, weekdayName } from '../../utils/dates.js'
+import { useContext } from 'react'
 import { getHolidayTip } from '../../utils/tips.js'
+import { BusinessContext } from '../../contexts/BusinessContext.js'
 import './HolidayCard.css'
 
 function HolidayCard({ holiday, onCreateMessage }) {
+  const business = useContext(BusinessContext)
   const country = getCountry(holiday.countryCode)
   const days = daysUntil(holiday.date)
   // emenda só faz sentido em feriado
@@ -29,7 +32,7 @@ function HolidayCard({ holiday, onCreateMessage }) {
         {formatDate(holiday.date)} · {weekdayName(holiday.date)} ·{' '}
         <span className="holiday-card__countdown">{countdownText(days)}</span>
       </p>
-      {!isPast && <p className="holiday-card__tip">{getHolidayTip(holiday, days, bridge)}</p>}
+      {!isPast && <p className="holiday-card__tip">{getHolidayTip(holiday, days, bridge, business.type)}</p>}
       {!isPast && (
         <button
           type="button"

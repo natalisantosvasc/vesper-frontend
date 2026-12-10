@@ -247,7 +247,7 @@ function Weather({ business }) {
                   <Icon name="snowflake" size={14} /> Frio: {COLD_LIMIT}° ou menos</li>
               </ul>
               <ul className="weather__tips-list">
-                {getWeatherTips(data.days).map((tip) => (
+                {getWeatherTips(data.days, business).map((tip) => (
                   <li key={tip} className="weather__tip">
                     {tip}
                   </li>
