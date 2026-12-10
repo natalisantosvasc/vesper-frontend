@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Modal from '../Modal/Modal.jsx'
 import { getAudiences, buildMessage, languages, whatsappLink } from '../../utils/messages.js'
 import { formatDate, weekdayName } from '../../utils/dates.js'
+import Icon from '../Icon/Icon.jsx'
 import './MessageModal.css'
 
 // "Criar mensagem": texto pronto para clientes, equipe ou fornecedores.
@@ -107,7 +108,7 @@ function MessageModal({ holiday, business, onOpenBusiness, onClose }) {
 
         {copied && (
           <p className="message__copied" role="status">
-            ✓ Texto copiado!
+            <Icon name="check" size={18} /> Texto copiado!
           </p>
         )}
       </div>

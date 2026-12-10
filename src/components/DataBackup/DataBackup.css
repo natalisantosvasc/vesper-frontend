@@ -8,8 +8,15 @@
 }
 
 .backup__privacy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 13px;
   color: var(--color-text);
+}
+
+.backup__privacy .icon {
+  color: var(--color-primary);
 }
 
 .backup__actions {

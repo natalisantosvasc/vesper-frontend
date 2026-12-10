@@ -61,7 +61,7 @@
   height: 48px;
   margin-bottom: 20px;
   border-radius: 50%;
-  font-size: 22px;
+  color: var(--card-color);
   /* fundo claro na cor do cartão */
   background: color-mix(in srgb, var(--card-color) 15%, transparent);
 }
@@ -104,6 +104,9 @@
 
 /* empurra o botão para o pé do cartão */
 .next-holiday__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   align-self: flex-start;
   margin-top: auto;
   padding: 16px 0 0;
@@ -114,8 +117,12 @@
   background: none;
 }
 
-.next-holiday__action:hover {
-  text-decoration: underline;
+.next-holiday__action .icon {
+  transition: transform 0.2s;
+}
+
+.next-holiday__action:hover .icon {
+  transform: translateX(4px);
 }
 
 @media (max-width: 767px) {

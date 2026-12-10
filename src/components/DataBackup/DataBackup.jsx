@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { downloadBackup, parseBackup } from '../../utils/backup.js'
+import Icon from '../Icon/Icon.jsx'
 import './DataBackup.css'
 
 // Aviso de privacidade + baixar/restaurar a cópia dos dados.
@@ -28,7 +29,7 @@ function DataBackup({ onRestore }) {
   return (
     <div className="backup">
       <p className="backup__privacy">
-        🔒 Seus dados ficam salvos só neste navegador. Eles não vão para nenhum servidor.
+        <Icon name="lock" size={18} /> Seus dados ficam salvos só neste navegador. Eles não vão para nenhum servidor.
       </p>
       <div className="backup__actions">
         <button type="button" className="backup__button" onClick={downloadBackup}>

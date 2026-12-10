@@ -102,7 +102,7 @@
   border-top: 1px solid var(--color-border);
 }
 
-.suppliers__item > div {
+.suppliers__info {
   flex: 1;
   min-width: 0;
 }
@@ -117,6 +117,8 @@
 }
 
 .suppliers__remove {
+  display: flex;
+  padding: 4px;
   border: 0;
   color: var(--color-muted);
   background: none;
@@ -158,6 +160,9 @@
 }
 
 .company__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   flex-shrink: 0;
   padding: 4px 12px;
   border-radius: 999px;
@@ -202,6 +207,10 @@
 }
 
 .company__save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 12px 24px;
   border: 0;
   border-radius: var(--radius-small);

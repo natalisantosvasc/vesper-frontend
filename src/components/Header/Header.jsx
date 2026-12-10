@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navigation from '../Navigation/Navigation.jsx'
+import Icon from '../Icon/Icon.jsx'
 import './Header.css'
 
 function Header({ onOpenBusiness }) {
@@ -12,9 +13,7 @@ function Header({ onOpenBusiness }) {
     <header className="header">
       <div className="header__content">
         <Link to="/" className="header__logo" onClick={closeMenu}>
-          <span className="header__star" aria-hidden="true">
-            ✦
-          </span>
+          <Icon name="star" size={22} className="header__star" />
           Vésper
         </Link>
 
@@ -25,7 +24,7 @@ function Header({ onOpenBusiness }) {
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
-          {isMenuOpen ? '✕' : '☰'}
+          <Icon name={isMenuOpen ? 'close' : 'menu'} size={26} />
         </button>
 
         <div className={isMenuOpen ? 'header__menu header__menu_open' : 'header__menu'}>

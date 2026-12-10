@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { downloadTemplate, parseBirthday, parseTeamCsv } from '../../utils/team.js'
+import Icon from '../Icon/Icon.jsx'
 import './TeamSection.css'
 
 function formatBirthday(person) {
@@ -105,7 +106,7 @@ function TeamSection({ team, onChange }) {
                 aria-label={`Remover ${person.name}`}
                 onClick={() => onChange(team.filter((item) => item.id !== person.id))}
               >
-                ✕
+                <Icon name="close" size={18} />
               </button>
             </li>
           ))}

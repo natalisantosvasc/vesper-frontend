@@ -24,9 +24,14 @@
   margin-bottom: 32px;
 }
 
-.weather__input {
+.weather__field {
+  position: relative;
   flex: 1;
   min-width: 0;
+}
+
+.weather__input {
+  width: 100%;
   height: 48px;
   padding: 0 16px;
   border: 2px solid var(--color-border);
@@ -36,6 +41,75 @@
 .weather__input:focus {
   border-color: var(--color-primary);
   outline: none;
+}
+
+.weather__suggest-status {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.weather__suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 5;
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.weather__suggestion {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.weather__suggestion:hover,
+.weather__suggestion_active {
+  background: var(--color-tint);
+}
+
+.weather__suggestion_empty {
+  display: block;
+  color: var(--color-muted);
+  cursor: default;
+}
+
+.weather__suggestion_empty:hover {
+  background: none;
+}
+
+.weather__suggestion-icon {
+  grid-row: span 2;
+  color: var(--color-primary);
+}
+
+.weather__suggestion-name {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.weather__suggestion-region {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.weather__hint {
+  margin: -20px 0 24px;
+  font-size: 14px;
+  color: var(--color-birthday);
 }
 
 .weather__button {
@@ -100,7 +174,7 @@
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  font-size: 52px;
+  color: var(--color-primary);
   background: var(--color-white);
 }
 
@@ -150,6 +224,9 @@
 }
 
 .weather__rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 2px 10px;
   border-radius: 999px;
   font-size: 12px;
@@ -214,7 +291,8 @@
 }
 
 .weather__day-icon {
-  font-size: 32px;
+  margin: 4px 0;
+  color: var(--color-primary);
 }
 
 .weather__day-temp {
@@ -229,6 +307,9 @@
 }
 
 .weather__day-rain {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   font-size: 13px;
   color: var(--color-muted);
 }

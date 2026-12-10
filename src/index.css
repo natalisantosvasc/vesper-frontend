@@ -1,5 +1,7 @@
 /* Estilos globais do Vésper: cores do Guia de estilo, fonte e reset. */
 
+@import url('./vendor/fonts.css');
+
 :root {
   /* cores (Figma > Estilo) */
   --color-primary: #3d59fa;
@@ -37,7 +39,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  font-family: 'Inter', Arial, sans-serif;
+  font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: var(--color-ink);

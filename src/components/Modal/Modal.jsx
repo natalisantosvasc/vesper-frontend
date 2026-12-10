@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
+import Icon from '../Icon/Icon.jsx'
 import './Modal.css'
 
-// Janela modal genérica: fecha no ✕, no Esc e ao clicar fora.
+// Janela modal genérica: fecha no X, no Esc e ao clicar fora.
 function Modal({ title, subtitle, onClose, children }) {
   useEffect(() => {
     function handleEsc(evt) {
@@ -19,7 +20,7 @@ function Modal({ title, subtitle, onClose, children }) {
     <div className="modal" onMouseDown={handleOverlayClick}>
       <div className="modal__container" role="dialog" aria-modal="true" aria-label={title}>
         <button type="button" className="modal__close" aria-label="Fechar" onClick={onClose}>
-          ✕
+          <Icon name="close" />
         </button>
         <h2 className="modal__title">{title}</h2>
         {subtitle && <p className="modal__subtitle">{subtitle}</p>}

@@ -14,8 +14,8 @@ function Main({ countryCode, team, onCreateMessage, onOpenBusiness }) {
             <h1 className="hero__title">Seu negócio preparado na véspera.</h1>
             <p className="hero__subtitle">
               Feriados, datas comerciais, aniversários da equipe, previsão do tempo e
-              consulta de fornecedores pelo CNPJ. Tudo antes, com mensagens prontas para
-              avisar todo mundo.
+              consulta de fornecedores pelo CNPJ, com mensagens prontas para avisar clientes,
+              equipe e fornecedores com antecedência.
             </p>
             <Link to="/calendario" className="hero__button">
               Ver o calendário

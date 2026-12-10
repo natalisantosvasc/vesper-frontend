@@ -4,14 +4,13 @@ import { businessTypes, defaultBusiness, loadBusiness } from './business.js'
 import { loadTeam } from './team.js'
 import { loadSuppliers } from './suppliers.js'
 import { countries } from './countries.js'
+import { BACKUP_APP, BACKUP_VERSION } from './constants.js'
 
-const APP = 'vesper'
-const VERSION = 1
 
 export function downloadBackup() {
   const data = {
-    app: APP,
-    version: VERSION,
+    app: BACKUP_APP,
+    version: BACKUP_VERSION,
     exportedAt: new Date().toISOString(),
     business: loadBusiness(),
     team: loadTeam(),
@@ -41,7 +40,7 @@ export function parseBackup(json) {
   } catch {
     throw new Error('invalid')
   }
-  if (!data || data.app !== APP) throw new Error('invalid')
+  if (!data || data.app !== BACKUP_APP) throw new Error('invalid')
 
   const saved = data.business ?? {}
   const business = {

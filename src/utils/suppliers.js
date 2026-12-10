@@ -1,9 +1,9 @@
 // Fornecedores salvos no navegador (localStorage).
-const STORAGE_KEY = 'vesper-suppliers'
+import { SUPPLIERS_STORAGE_KEY } from './constants.js'
 
 export function loadSuppliers() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    const saved = JSON.parse(localStorage.getItem(SUPPLIERS_STORAGE_KEY))
     return Array.isArray(saved) ? saved : []
   } catch {
     return []
@@ -11,5 +11,5 @@ export function loadSuppliers() {
 }
 
 export function saveSuppliers(suppliers) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(suppliers))
+  localStorage.setItem(SUPPLIERS_STORAGE_KEY, JSON.stringify(suppliers))
 }

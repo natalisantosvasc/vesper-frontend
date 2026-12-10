@@ -3,6 +3,7 @@ import { formatCnpj, getCompany, isValidCnpj } from '../../utils/cnpjApi.js'
 import { loadSuppliers, saveSuppliers } from '../../utils/suppliers.js'
 import { formatDate } from '../../utils/dates.js'
 import Preloader from '../Preloader/Preloader.jsx'
+import Icon from '../Icon/Icon.jsx'
 import './Suppliers.css'
 
 const errors = {
@@ -64,6 +65,7 @@ function Suppliers() {
           placeholder="00.000.000/0000-00"
           inputMode="numeric"
           autoComplete="off"
+          required
         />
         <button type="submit" className="suppliers__button" disabled={status === 'loading'}>
           Consultar
@@ -84,7 +86,13 @@ function Suppliers() {
             <span
               className={company.isActive ? 'company__status' : 'company__status company__status_off'}
             >
-              {company.isActive ? '✓ Ativa' : company.status}
+              {company.isActive ? (
+                <>
+                  <Icon name="check" size={16} /> Ativa
+                </>
+              ) : (
+                company.status
+              )}
             </span>
           </div>
 
@@ -136,7 +144,13 @@ function Suppliers() {
               ])
             }
           >
-            {isSaved ? '✓ Salvo nos seus fornecedores' : 'Salvar fornecedor'}
+            {isSaved ? (
+              <>
+                <Icon name="check" size={18} /> Salvo nos seus fornecedores
+              </>
+            ) : (
+              'Salvar fornecedor'
+            )}
           </button>
         </article>
       )}
@@ -151,7 +165,7 @@ function Suppliers() {
           <ul className="suppliers__list">
             {suppliers.map((item) => (
               <li key={item.cnpj} className="suppliers__item">
-                <div>
+                <div className="suppliers__info">
                   <p className="suppliers__name">{item.name}</p>
                   <p className="suppliers__cnpj">{item.cnpj}</p>
                 </div>
@@ -170,7 +184,7 @@ function Suppliers() {
                     updateSuppliers(suppliers.filter((saved) => saved.cnpj !== item.cnpj))
                   }
                 >
-                  ✕
+                  <Icon name="close" size={18} />
                 </button>
               </li>
             ))}

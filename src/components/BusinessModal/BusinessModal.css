@@ -58,17 +58,17 @@
   cursor: pointer;
 }
 
-.business-form__chip input {
+.business-form__radio {
   position: absolute;
   opacity: 0;
 }
 
-.business-form__chip:has(input:checked) {
+.business-form__chip:has(.business-form__radio:checked) {
   color: var(--color-white);
   background: var(--color-primary);
 }
 
-.business-form__chip:has(input:focus-visible) {
+.business-form__chip:has(.business-form__radio:focus-visible) {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }

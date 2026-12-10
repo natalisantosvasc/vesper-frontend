@@ -115,6 +115,8 @@
 }
 
 .team__remove {
+  display: flex;
+  padding: 4px;
   border: 0;
   color: var(--color-muted);
   background: none;
