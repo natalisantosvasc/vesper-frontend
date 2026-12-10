@@ -1,11 +1,20 @@
 // Mensagens prontas para avisar clientes, funcionários e fornecedores.
 import { parseDate } from './dates.js'
 
-export const audiences = [
-  { value: 'clientes', label: 'Clientes' },
-  { value: 'funcionarios', label: 'Funcionários' },
-  { value: 'fornecedores', label: 'Fornecedores' },
-]
+const allAudiences = {
+  clientes: 'Clientes',
+  funcionarios: 'Funcionários',
+  fornecedores: 'Fornecedores',
+  aniversariante: 'Aniversariante',
+  equipe: 'Equipe',
+}
+
+// Para quem dá para mandar mensagem em cada tipo de data.
+export function getAudiences(kind) {
+  const keys =
+    kind === 'birthday' ? ['aniversariante', 'equipe'] : ['clientes', 'funcionarios', 'fornecedores']
+  return keys.map((value) => ({ value, label: allAudiences[value] }))
+}
 
 export const languages = [
   { value: 'pt', label: 'PT', locale: 'pt-BR' },
@@ -17,6 +26,26 @@ const fallbackName = { pt: 'nossa empresa', en: 'our business', es: 'nuestra emp
 
 // Textos: [tipo de data][idioma][público](dados) => mensagem
 const templates = {
+  birthday: {
+    pt: {
+      aniversariante: (d) =>
+        `Feliz aniversário, ${d.person}! 🎂\n\nToda a equipe de ${d.name} deseja um dia lindo e um ano cheio de conquistas.\n\nObrigado por fazer parte do nosso time!`,
+      equipe: (d) =>
+        `Oi, equipe! 🎉\n\n${d.date} é aniversário de ${d.person}!\n\nVamos preparar uma surpresa? Quem quiser participar, me chama.`,
+    },
+    en: {
+      aniversariante: (d) =>
+        `Happy birthday, ${d.person}! 🎂\n\nEveryone at ${d.name} wishes you a wonderful day and a year full of achievements.\n\nThank you for being part of our team!`,
+      equipe: (d) =>
+        `Hi, team! 🎉\n\n${d.date} is ${d.person}'s birthday!\n\nShall we prepare a surprise? Let me know if you want to join.`,
+    },
+    es: {
+      aniversariante: (d) =>
+        `¡Feliz cumpleaños, ${d.person}! 🎂\n\nTodo el equipo de ${d.name} te desea un día hermoso y un año lleno de logros.\n\n¡Gracias por ser parte de nuestro equipo!`,
+      equipe: (d) =>
+        `¡Hola, equipo! 🎉\n\n¡El ${d.date} es el cumpleaños de ${d.person}!\n\n¿Preparamos una sorpresa? Quien quiera participar, me avisa.`,
+    },
+  },
   holiday: {
     pt: {
       clientes: (d) =>
@@ -73,7 +102,7 @@ const templates = {
 
 export function buildMessage({ holiday, business, audience, lang }) {
   const { locale } = languages.find((item) => item.value === lang)
-  const kind = holiday.kind === 'commercial' ? 'commercial' : 'holiday'
+  const kind = templates[holiday.kind] ? holiday.kind : 'holiday'
   const data = {
     name: business.name.trim() || fallbackName[lang],
     // em inglês usamos o nome em inglês; nos outros, o nome local
@@ -83,6 +112,7 @@ export function buildMessage({ holiday, business, audience, lang }) {
       day: 'numeric',
       month: 'long',
     }),
+    person: holiday.person,
     opens: business.opensAt,
     closes: business.closesAt,
   }

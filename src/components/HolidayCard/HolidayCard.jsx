@@ -1,13 +1,13 @@
 import { getCountry } from '../../utils/countries.js'
-import { countdownText, daysUntil, formatDate, getBridge, weekdayName } from '../../utils/dates.js'
+import { kindLabels, countdownText, daysUntil, formatDate, getBridge, weekdayName } from '../../utils/dates.js'
 import { getHolidayTip } from '../../utils/tips.js'
 import './HolidayCard.css'
 
 function HolidayCard({ holiday, onCreateMessage }) {
   const country = getCountry(holiday.countryCode)
   const days = daysUntil(holiday.date)
-  // emenda só faz sentido em feriado, não em data comercial
-  const bridge = holiday.kind === 'commercial' ? null : getBridge(holiday.date)
+  // emenda só faz sentido em feriado
+  const bridge = holiday.kind === 'holiday' ? getBridge(holiday.date) : null
   const isPast = days < 0
 
   return (
@@ -17,11 +17,13 @@ function HolidayCard({ holiday, onCreateMessage }) {
       style={{ '--country-color': country?.color }}
     >
       <p className="holiday-card__label">
-        {holiday.kind === 'commercial' ? 'Data comercial' : 'Feriado nacional'}
+        {kindLabels[holiday.kind]}
       </p>
-      <p className="holiday-card__country">
-        {country?.flag} {country?.name ?? holiday.countryCode}
-      </p>
+      {country && (
+        <p className="holiday-card__country">
+          {country.flag} {country.name}
+        </p>
+      )}
       <h3 className="holiday-card__name">{holiday.localName}</h3>
       <p className="holiday-card__date">
         {formatDate(holiday.date)} · {weekdayName(holiday.date)}

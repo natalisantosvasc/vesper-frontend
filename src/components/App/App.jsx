@@ -9,17 +9,21 @@ import Footer from '../Footer/Footer.jsx'
 import BusinessModal from '../BusinessModal/BusinessModal.jsx'
 import MessageModal from '../MessageModal/MessageModal.jsx'
 import { loadBusiness, saveBusiness } from '../../utils/business.js'
+import { loadTeam, saveTeam } from '../../utils/team.js'
 import './App.css'
 
 function App() {
   const [business, setBusiness] = useState(loadBusiness)
+  const [team, setTeam] = useState(loadTeam)
   const [isBusinessOpen, setIsBusinessOpen] = useState(false)
   // data escolhida para criar mensagem (null = modal fechado)
   const [messageHoliday, setMessageHoliday] = useState(null)
 
-  function handleSaveBusiness(data) {
+  function handleSaveBusiness(data, newTeam) {
     saveBusiness(data)
+    saveTeam(newTeam)
     setBusiness(data)
+    setTeam(newTeam)
     setIsBusinessOpen(false)
   }
 
@@ -35,10 +39,17 @@ function App() {
         <Route
           path="/"
           element={
-            <Main countryCode={business.countryCode} onCreateMessage={setMessageHoliday} />
+            <Main
+              countryCode={business.countryCode}
+              team={team}
+              onCreateMessage={setMessageHoliday}
+            />
           }
         />
-        <Route path="/calendario" element={<Calendar onCreateMessage={setMessageHoliday} />} />
+        <Route
+          path="/calendario"
+          element={<Calendar team={team} onCreateMessage={setMessageHoliday} />}
+        />
         <Route
           path="/clima"
           element={
@@ -64,6 +75,7 @@ function App() {
       {isBusinessOpen && (
         <BusinessModal
           business={business}
+          team={team}
           onSave={handleSaveBusiness}
           onClose={() => setIsBusinessOpen(false)}
         />
