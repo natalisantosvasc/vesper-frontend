@@ -19,8 +19,9 @@ function About() {
           <p className="about__text">
             O Vésper nasceu dessa mesma ideia: organizar a véspera de cada ação da empresa.
             Feriados, datas comerciais, aniversários da equipe, a previsão do tempo e a
-            consulta de fornecedores pelo CNPJ, tudo com antecedência, para o seu negócio
-            estar sempre a um passo do sucesso.
+            consulta de fornecedores pelo CNPJ, tudo com antecedência, porque se preparar é o
+            passo que vem antes do sucesso. O Vésper está aqui para ajudar você a dar esse
+            passo.
           </p>
           <a
             className="about__link"
