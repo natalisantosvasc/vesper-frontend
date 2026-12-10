@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import Modal from '../Modal/Modal.jsx'
 import TeamSection from '../TeamSection/TeamSection.jsx'
+import DataBackup from '../DataBackup/DataBackup.jsx'
 import { countries } from '../../utils/countries.js'
 import { businessTypes } from '../../utils/business.js'
 import './BusinessModal.css'
 
 // "Meu negócio": os dados usados para preencher as mensagens.
-function BusinessModal({ business, team, onSave, onClose }) {
+function BusinessModal({ business, team, onSave, onRestore, onClose }) {
   const [values, setValues] = useState(business)
   const [teamDraft, setTeamDraft] = useState(team)
 
@@ -120,6 +121,8 @@ function BusinessModal({ business, team, onSave, onClose }) {
             Salvar
           </button>
         </div>
+
+        <DataBackup onRestore={onRestore} />
       </form>
     </Modal>
   )
