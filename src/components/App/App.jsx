@@ -21,12 +21,17 @@ function App() {
   // data escolhida para criar mensagem (null = modal fechado)
   const [messageHoliday, setMessageHoliday] = useState(null)
 
-  function handleSaveBusiness(data, newTeam) {
+  function handleSaveBusiness(data) {
     saveBusiness(data)
-    saveTeam(newTeam)
     setBusiness(data)
-    setTeam(newTeam)
     setIsBusinessOpen(false)
+  }
+
+  // A equipe é salva na hora, a cada pessoa adicionada ou removida
+  // (não depende do botão "Salvar" do Meu negócio).
+  function handleTeamChange(newTeam) {
+    saveTeam(newTeam)
+    setTeam(newTeam)
   }
 
   // Restaurar cópia: grava tudo e recarrega a página para cada tela ler os dados novos.
@@ -78,6 +83,7 @@ function App() {
           business={business}
           team={team}
           onSave={handleSaveBusiness}
+          onTeamChange={handleTeamChange}
           onRestore={handleRestore}
           onClose={() => setIsBusinessOpen(false)}
         />

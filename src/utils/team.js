@@ -1,17 +1,44 @@
 // Aniversários da equipe: lista de pessoas salva no navegador (localStorage).
 import { TEAM_STORAGE_KEY } from './constants.js'
+import { downloadFile, readFromStorage, saveToStorage } from './download.js'
 
 export function loadTeam() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(TEAM_STORAGE_KEY))
-    return Array.isArray(saved) ? saved : []
-  } catch {
-    return []
-  }
+  return cleanTeam(readFromStorage(TEAM_STORAGE_KEY))
 }
 
 export function saveTeam(team) {
-  localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(team))
+  return saveToStorage(TEAM_STORAGE_KEY, team)
+}
+
+const daysInMonth = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+function isValidDay(day, month) {
+  return (
+    Number.isInteger(day) &&
+    Number.isInteger(month) &&
+    month >= 1 &&
+    month <= 12 &&
+    day >= 1 &&
+    day <= daysInMonth[month - 1]
+  )
+}
+
+function personId(name, day, month) {
+  return `${name}-${day}-${month}`
+}
+
+// Só deixa passar pessoas com nome e data de verdade (sem repetir).
+export function cleanTeam(list) {
+  const ids = new Set()
+  return (Array.isArray(list) ? list : [])
+    .map((person) => ({
+      name: typeof person?.name === 'string' ? person.name.trim().slice(0, 40) : '',
+      day: Number(person?.day),
+      month: Number(person?.month),
+    }))
+    .filter((person) => person.name && isValidDay(person.day, person.month))
+    .map((person) => ({ id: personId(person.name, person.day, person.month), ...person }))
+    .filter((person) => !ids.has(person.id) && ids.add(person.id))
 }
 
 // Modelo da planilha que a pessoa baixa, preenche e envia.
@@ -19,13 +46,7 @@ export const csvTemplate = 'nome;aniversario\nAna Souza;14/12\nCarlos Lima;03/05
 
 export function downloadTemplate() {
   // o "\uFEFF" faz o Excel abrir os acentos certinho
-  const blob = new Blob(['\uFEFF' + csvTemplate], { type: 'text/csv;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'modelo-aniversarios.csv'
-  link.click()
-  URL.revokeObjectURL(url)
+  downloadFile('modelo-aniversarios.csv', '\uFEFF' + csvTemplate, 'text/csv;charset=utf-8')
 }
 
 // Aceita "14/12", "14/12/1990" ou "1990-12-14". Devolve { day, month } ou null.
@@ -44,8 +65,7 @@ export function parseBirthday(text) {
   } else {
     return null
   }
-  const daysInMonth = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-  if (month < 1 || month > 12 || day < 1 || day > daysInMonth[month - 1]) return null
+  if (!isValidDay(day, month)) return null
   return { day, month }
 }
 
@@ -65,7 +85,7 @@ export function parseTeamCsv(text) {
       errors.push(index + 1)
       return
     }
-    people.push({ id: `${name}-${birthday.day}-${birthday.month}`, name, ...birthday })
+    people.push({ id: personId(name, birthday.day, birthday.month), name: name.slice(0, 40), ...birthday })
   })
 
   return { people, errors }

@@ -1,6 +1,6 @@
 // Busca feriados na API pública Nager.Date (gratuita, sem chave).
 // Documentação: https://date.nager.at/Api
-import { HOLIDAYS_API_URL } from './constants.js'
+import { HOLIDAYS_API_URL, REQUEST_TIMEOUT_MS } from './constants.js'
 
 function checkResponse(res) {
   if (res.ok) {
@@ -26,7 +26,9 @@ export function getHolidays(year, countryCode) {
 }
 
 function fetchHolidays(year, countryCode) {
-  return fetch(`${HOLIDAYS_API_URL}/PublicHolidays/${year}/${countryCode}`)
+  return fetch(`${HOLIDAYS_API_URL}/PublicHolidays/${year}/${countryCode}`, {
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  })
     .then(checkResponse)
     .then((holidays) =>
       holidays

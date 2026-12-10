@@ -7,9 +7,8 @@ import { businessTypes } from '../../utils/business.js'
 import './BusinessModal.css'
 
 // "Meu negócio": os dados usados para preencher as mensagens.
-function BusinessModal({ business, team, onSave, onRestore, onClose }) {
+function BusinessModal({ business, team, onSave, onTeamChange, onRestore, onClose }) {
   const [values, setValues] = useState(business)
-  const [teamDraft, setTeamDraft] = useState(team)
 
   function handleChange(evt) {
     const { name, value } = evt.target
@@ -18,7 +17,7 @@ function BusinessModal({ business, team, onSave, onRestore, onClose }) {
 
   function handleSubmit(evt) {
     evt.preventDefault()
-    onSave({ ...values, name: values.name.trim(), city: values.city.trim() }, teamDraft)
+    onSave({ ...values, name: values.name.trim(), city: values.city.trim() })
   }
 
   return (
@@ -112,7 +111,7 @@ function BusinessModal({ business, team, onSave, onRestore, onClose }) {
           </label>
         </div>
 
-        <TeamSection team={teamDraft} onChange={setTeamDraft} />
+        <TeamSection team={team} onChange={onTeamChange} />
 
         <div className="business-form__buttons">
           <button type="button" className="business-form__cancel" onClick={onClose}>

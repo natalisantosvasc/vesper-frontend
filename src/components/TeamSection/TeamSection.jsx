@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { downloadTemplate, parseBirthday, parseTeamCsv } from '../../utils/team.js'
 import Icon from '../Icon/Icon.jsx'
+import { MAX_FILE_SIZE } from '../../utils/constants.js'
 import './TeamSection.css'
 
 function formatBirthday(person) {
@@ -23,14 +24,21 @@ function TeamSection({ team, onChange }) {
     const file = evt.target.files[0]
     evt.target.value = '' // permite enviar o mesmo arquivo de novo
     if (!file) return
-    file.text().then((text) => {
-      const { people, errors } = parseTeamCsv(text)
-      addPeople(people)
-      const added = `${people.length} pessoa(s) lida(s) da planilha.`
-      setMessage(
-        errors.length > 0 ? `${added} Linhas com erro: ${errors.join(', ')}.` : added,
-      )
-    })
+    if (file.size > MAX_FILE_SIZE) {
+      setMessage('Essa planilha é grande demais. Envie um arquivo .csv com nomes e datas.')
+      return
+    }
+    file
+      .text()
+      .then((text) => {
+        const { people, errors } = parseTeamCsv(text)
+        addPeople(people)
+        const added = `${people.length} pessoa(s) lida(s) da planilha.`
+        setMessage(
+          errors.length > 0 ? `${added} Linhas com erro: ${errors.join(', ')}.` : added,
+        )
+      })
+      .catch(() => setMessage('Não foi possível ler esse arquivo.'))
   }
 
   function handleAdd() {
@@ -43,7 +51,15 @@ function TeamSection({ team, onChange }) {
     addPeople([{ id: `${cleanName}-${birthday.day}-${birthday.month}`, name: cleanName, ...birthday }])
     setName('')
     setDate('')
-    setMessage('')
+    setMessage(`Pronto! ${cleanName} está na equipe.`)
+  }
+
+  // Enter nos campos da equipe adiciona a pessoa (e não envia o formulário do negócio)
+  function handleKeyDown(evt) {
+    if (evt.key === 'Enter') {
+      evt.preventDefault()
+      handleAdd()
+    }
   }
 
   return (
@@ -71,6 +87,7 @@ function TeamSection({ team, onChange }) {
           className="team__input"
           value={name}
           onChange={(evt) => setName(evt.target.value)}
+          onKeyDown={handleKeyDown}
           placeholder="Nome"
           aria-label="Nome"
           maxLength={40}
@@ -79,6 +96,7 @@ function TeamSection({ team, onChange }) {
           className="team__input team__input_date"
           value={date}
           onChange={(evt) => setDate(evt.target.value)}
+          onKeyDown={handleKeyDown}
           placeholder="DD/MM"
           aria-label="Data de aniversário"
           maxLength={10}

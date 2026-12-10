@@ -33,4 +33,7 @@ export const COLD_LIMIT = 15
 // Quantas datas aparecem por vez na visão Ano
 export const CARDS_PER_PAGE = 3
 
+// Tamanho máximo dos arquivos enviados (planilha e cópia dos dados): 1 MB
+export const MAX_FILE_SIZE = 1024 * 1024
+
 export const MS_PER_DAY = 24 * 60 * 60 * 1000
