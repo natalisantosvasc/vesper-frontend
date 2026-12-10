@@ -1,0 +1,79 @@
+/* Bloco "how" (Como funciona) */
+.how {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 80px var(--page-padding);
+}
+
+.how__title {
+  margin-bottom: 48px;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.how__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how__step {
+  position: relative;
+  text-align: center;
+}
+
+/* linha tracejada ligando um número ao próximo */
+.how__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: calc(50% + 56px);
+  width: calc(100% - 80px);
+  border-top: 2px dashed var(--color-border);
+}
+
+.how__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.how__step-title {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.how__text {
+  color: var(--color-text);
+}
+
+@media (max-width: 767px) {
+  .how {
+    padding: 56px var(--page-padding);
+  }
+
+  .how__title {
+    margin-bottom: 32px;
+    font-size: 28px;
+  }
+
+  .how__list {
+    grid-template-columns: 1fr;
+  }
+
+  .how__step:not(:last-child)::after {
+    display: none;
+  }
+}

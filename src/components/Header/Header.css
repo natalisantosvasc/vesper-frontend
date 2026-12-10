@@ -1,1 +1,98 @@
-/* Bloco "header" (estilos da Nátali). */
+/* Bloco "header" */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-white);
+}
+
+.header__content {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  max-width: var(--page-width);
+  min-height: 80px;
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.header__star {
+  color: var(--color-primary);
+}
+
+.header__menu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 32px;
+}
+
+.header__business {
+  padding: 8px 20px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-white);
+  transition: background 0.2s, color 0.2s;
+}
+
+.header__business:hover {
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+/* o botão ☰ só aparece no celular */
+.header__burger {
+  display: none;
+  margin-left: auto;
+  padding: 4px 8px;
+  border: 0;
+  font-size: 24px;
+  line-height: 1;
+  background: none;
+}
+
+@media (max-width: 767px) {
+  .header__content {
+    flex-wrap: wrap;
+    min-height: 64px;
+  }
+
+  .header__logo {
+    font-size: 20px;
+  }
+
+  .header__burger {
+    display: block;
+  }
+
+  .header__menu {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .header__menu_open {
+    display: flex;
+  }
+
+  .header__business {
+    padding: 12px;
+  }
+}

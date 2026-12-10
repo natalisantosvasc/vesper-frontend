@@ -1,1 +1,15 @@
-/* Bloco "nothing-found" (estilos da Nátali). */
+/* Bloco "nothing-found" (quando a busca não acha nada) */
+.nothing-found {
+  padding: 32px 24px;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.nothing-found__title {
+  font-weight: 700;
+}
+
+.nothing-found__text {
+  color: var(--color-text);
+}

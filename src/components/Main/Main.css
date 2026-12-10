@@ -1,1 +1,96 @@
-/* Bloco "main" (estilos da Nátali). */
+/* Bloco "hero" (topo da Início) */
+.hero {
+  background: var(--color-bg-soft);
+}
+
+.hero__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 80px var(--page-padding);
+}
+
+.hero__title {
+  margin-bottom: 24px;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hero__subtitle {
+  max-width: 520px;
+  margin-bottom: 40px;
+  font-size: 20px;
+  color: var(--color-text);
+}
+
+.hero__button {
+  display: inline-block;
+  padding: 16px 40px;
+  border-radius: var(--radius-small);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-white);
+  background: var(--color-primary);
+  transition: background 0.2s;
+}
+
+.hero__button:hover {
+  background: var(--color-primary-dark);
+}
+
+.hero__art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* a estrela pisca devagar */
+.hero-art__star {
+  transform-origin: 160px 110px;
+  animation: hero-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes hero-twinkle {
+  50% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art__star {
+    animation: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero__title {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero__content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 48px var(--page-padding);
+  }
+
+  .hero__title {
+    font-size: 36px;
+  }
+
+  .hero__subtitle {
+    font-size: 18px;
+  }
+
+  .hero__button {
+    display: block;
+    text-align: center;
+  }
+}

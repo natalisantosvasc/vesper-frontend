@@ -1,20 +1,132 @@
-/* Bloco "message" (estilos da Nátali). Só o layout mínimo por enquanto. */
+/* Bloco "message" (janela Criar mensagem) */
 .message {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.message__tabs,
-.message__langs,
-.message__buttons {
+/* abas Clientes / Funcionários / Fornecedores */
+.message__tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.message__tab {
+  margin-bottom: -1px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--color-text);
+  background: none;
+}
+
+.message__tab_active {
+  border-bottom-color: var(--color-primary);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.message__langs {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+.message__label {
+  margin-right: 4px;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.message__lang {
+  min-width: 52px;
+  padding: 4px 12px;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--color-primary);
+  background: var(--color-white);
+}
+
+.message__lang_active {
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
 .message__text {
   width: 100%;
-  font: inherit;
+  min-height: 220px;
+  padding: 16px;
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  line-height: 1.6;
+  background: var(--color-bg-soft);
   resize: vertical;
+}
+
+.message__text:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.message__hint {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.message__link {
+  padding: 0;
+  border: 0;
+  font-weight: 600;
+  text-decoration: underline;
+  color: var(--color-primary);
+  background: none;
+}
+
+.message__buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.message__copy,
+.message__whatsapp {
+  padding: 12px 24px;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.message__copy {
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-white);
+}
+
+.message__copy:hover {
+  background: var(--color-tint);
+}
+
+.message__whatsapp {
+  border: 2px solid var(--color-primary);
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.message__whatsapp:hover {
+  background: var(--color-primary-dark);
+}
+
+.message__copied {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+@media (max-width: 767px) {
+  .message__buttons {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,36 +1,36 @@
 import { useEffect, useState } from 'react'
 import { getHolidays } from '../../utils/holidaysApi.js'
-import { countries, DEFAULT_COUNTRY } from '../../utils/countries.js'
+import { countries, DEFAULT_COUNTRY, getCountry } from '../../utils/countries.js'
 import { getCommercialDates, mergeByDate } from '../../utils/commercialDates.js'
 import { getBirthdays } from '../../utils/team.js'
+import CalendarMonth from '../CalendarMonth/CalendarMonth.jsx'
 import HolidayCard from '../HolidayCard/HolidayCard.jsx'
 import Preloader from '../Preloader/Preloader.jsx'
 import NothingFound from '../NothingFound/NothingFound.jsx'
 import './Calendar.css'
 
-const currentYear = new Date().getFullYear()
+const today = new Date()
+const currentYear = today.getFullYear()
 const years = [currentYear, currentYear + 1]
 
-function Calendar({ team = [], onCreateMessage }) {
+// No ano atual começa no mês de hoje; nos outros, em janeiro.
+function firstMonth(year) {
+  return year === currentYear ? today.getMonth() : 0
+}
+
+function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
   const [countryCode, setCountryCode] = useState(DEFAULT_COUNTRY)
   const [year, setYear] = useState(currentYear)
+  const [month, setMonth] = useState(firstMonth(currentYear))
+  const [view, setView] = useState('month') // 'month' (grade) ou 'list' (ano todo)
   // "key" diz de qual busca é o resultado; se não bate com a escolha atual,
   // ainda está carregando.
   const [result, setResult] = useState({ key: null, holidays: [], error: false })
-  const [showHolidays, setShowHolidays] = useState(true)
-  const [showCommercial, setShowCommercial] = useState(true)
-  const [showBirthdays, setShowBirthdays] = useState(true)
+  const [show, setShow] = useState({ holiday: true, commercial: true, birthday: true })
 
   const searchKey = `${countryCode}-${year}`
   const isLoading = result.key !== searchKey
-
-  // Datas comerciais só existem para o Brasil por enquanto.
-  const hasCommercial = countryCode === 'BR'
-  const dates = mergeByDate(
-    showHolidays ? result.holidays : [],
-    hasCommercial && showCommercial ? getCommercialDates(year) : [],
-    showBirthdays ? getBirthdays(team, year) : [],
-  )
+  const country = getCountry(countryCode)
 
   useEffect(() => {
     let ignore = false
@@ -46,78 +46,113 @@ function Calendar({ team = [], onCreateMessage }) {
     }
   }, [countryCode, year, searchKey])
 
+  // Datas comerciais só existem para o Brasil por enquanto.
+  const hasCommercial = countryCode === 'BR'
+  const dates = mergeByDate(
+    show.holiday ? result.holidays.map((item) => ({ ...item, color: country.color })) : [],
+    hasCommercial && show.commercial ? getCommercialDates(year) : [],
+    show.birthday ? getBirthdays(team, year) : [],
+  )
+  const monthKey = String(month + 1).padStart(2, '0')
+  const monthDates = dates.filter((item) => item.date.slice(5, 7) === monthKey)
+  const monthName = new Date(year, month, 1).toLocaleDateString('pt-BR', { month: 'long' })
+
+  const typeFilters = [
+    { key: 'holiday', label: 'Feriados', visible: true },
+    { key: 'commercial', label: 'Datas comerciais', visible: hasCommercial },
+    { key: 'birthday', label: 'Aniversários', visible: team.length > 0 },
+  ]
+
+  function handleYearChange(evt) {
+    const newYear = Number(evt.target.value)
+    setYear(newYear)
+    setMonth(firstMonth(newYear))
+  }
+
+  function renderCards(list, emptyText) {
+    if (list.length === 0) return <NothingFound text={emptyText} />
+    return (
+      <ul className="calendar__list">
+        {list.map((holiday) => (
+          <HolidayCard key={holiday.id} holiday={holiday} onCreateMessage={onCreateMessage} />
+        ))}
+      </ul>
+    )
+  }
+
   return (
     <main className="calendar">
       <h1 className="calendar__title">Calendário</h1>
-      <p className="calendar__subtitle">
-        Feriados, datas comerciais e aniversários da sua equipe
-      </p>
+      <p className="calendar__subtitle">Feriados, datas comerciais e aniversários da sua equipe</p>
 
       <div className="calendar__filters">
         <div className="calendar__countries" role="group" aria-label="País">
-          {countries.map((country) => (
+          {countries.map((item) => (
             <button
-              key={country.code}
+              key={item.code}
               type="button"
               className={
-                country.code === countryCode
+                item.code === countryCode
                   ? 'calendar__chip calendar__chip_active'
                   : 'calendar__chip'
               }
-              style={{ '--country-color': country.color }}
-              aria-pressed={country.code === countryCode}
-              onClick={() => setCountryCode(country.code)}
+              style={{ '--country-color': item.color }}
+              aria-pressed={item.code === countryCode}
+              onClick={() => setCountryCode(item.code)}
             >
-              {country.flag} {country.name}
+              <span className="calendar__dot" aria-hidden="true" />
+              {item.name}
             </button>
           ))}
         </div>
 
-        <label className="calendar__year">
-          Ano
-          <select
-            className="calendar__select"
-            value={year}
-            onChange={(evt) => setYear(Number(evt.target.value))}
-          >
-            {years.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
+        <div className="calendar__controls">
+          <label className="calendar__year">
+            <span className="visually-hidden">Ano</span>
+            <select className="calendar__select" value={year} onChange={handleYearChange}>
+              {years.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <div className="calendar__views" role="group" aria-label="Visualização">
+            {[
+              { value: 'month', label: 'Mês' },
+              { value: 'list', label: 'Lista' },
+            ].map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={
+                  view === option.value ? 'calendar__view calendar__view_active' : 'calendar__view'
+                }
+                aria-pressed={view === option.value}
+                onClick={() => setView(option.value)}
+              >
+                {option.label}
+              </button>
             ))}
-          </select>
-        </label>
+          </div>
+        </div>
       </div>
 
       <div className="calendar__types" role="group" aria-label="Mostrar">
-        <label className="calendar__type">
-          <input
-            type="checkbox"
-            checked={showHolidays}
-            onChange={(evt) => setShowHolidays(evt.target.checked)}
-          />
-          Feriados
-        </label>
-        {hasCommercial && (
-          <label className="calendar__type">
-            <input
-              type="checkbox"
-              checked={showCommercial}
-              onChange={(evt) => setShowCommercial(evt.target.checked)}
-            />
-            Datas comerciais
-          </label>
-        )}
-        {team.length > 0 && (
-          <label className="calendar__type">
-            <input
-              type="checkbox"
-              checked={showBirthdays}
-              onChange={(evt) => setShowBirthdays(evt.target.checked)}
-            />
-            Aniversários
-          </label>
-        )}
+        {typeFilters
+          .filter((filter) => filter.visible)
+          .map((filter) => (
+            <label key={filter.key} className="calendar__type">
+              <input
+                className="calendar__checkbox"
+                type="checkbox"
+                checked={show[filter.key]}
+                onChange={(evt) => setShow({ ...show, [filter.key]: evt.target.checked })}
+              />
+              {filter.label}
+            </label>
+          ))}
       </div>
 
       {isLoading && <Preloader />}
@@ -128,15 +163,41 @@ function Calendar({ team = [], onCreateMessage }) {
         </p>
       )}
 
-      {!isLoading && !result.error && dates.length === 0 && <NothingFound />}
-
-      {!isLoading && !result.error && dates.length > 0 && (
-        <ul className="calendar__list">
-          {dates.map((holiday) => (
-            <HolidayCard key={holiday.id} holiday={holiday} onCreateMessage={onCreateMessage} />
-          ))}
-        </ul>
+      {!isLoading && !result.error && view === 'month' && (
+        <div className="calendar__month-view">
+          <CalendarMonth
+            year={year}
+            month={month}
+            dates={dates}
+            onPrev={month > 0 ? () => setMonth(month - 1) : null}
+            onNext={month < 11 ? () => setMonth(month + 1) : null}
+          />
+          <section className="calendar__side">
+            <h2 className="calendar__side-title">Datas de {monthName}</h2>
+            {renderCards(monthDates, 'Nenhuma data neste mês.')}
+          </section>
+        </div>
       )}
+
+      {!isLoading && !result.error && view === 'list' && (
+        <div className="calendar__list-view">
+          {renderCards(dates, 'Nenhuma data encontrada para essa busca.')}
+        </div>
+      )}
+
+      <section className="calendar__team">
+        <div>
+          <h2 className="calendar__team-title">Aniversários da equipe</h2>
+          <p className="calendar__team-text">
+            {team.length > 0
+              ? `${team.length} pessoa(s) cadastrada(s). Os aniversários aparecem em rosa no calendário.`
+              : 'Envie uma planilha com nomes e datas e o Vésper lembra você de cada aniversário.'}
+          </p>
+        </div>
+        <button type="button" className="calendar__team-button" onClick={onOpenBusiness}>
+          {team.length > 0 ? 'Editar equipe' : 'Cadastrar equipe'}
+        </button>
+      </section>
     </main>
   )
 }

@@ -1,1 +1,64 @@
-/* Bloco "coming-soon" (estilos da Nátali). */
+/* Bloco "coming-soon" (páginas Clima e Fornecedores) */
+.coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 96px var(--page-padding);
+  text-align: center;
+}
+
+.coming-soon__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  font-size: 44px;
+  background: var(--color-tint);
+}
+
+.coming-soon__badge {
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-tint);
+}
+
+.coming-soon__title {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.coming-soon__text {
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.coming-soon__link {
+  margin-top: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+.coming-soon__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .coming-soon {
+    padding: 64px var(--page-padding);
+  }
+
+  .coming-soon__title {
+    font-size: 32px;
+  }
+}

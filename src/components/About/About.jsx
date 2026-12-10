@@ -1,13 +1,34 @@
+import photo from '../../assets/nati.jpg'
 import './About.css'
 
-// Texto provisório: a Nátali vai escrever a apresentação dela aqui.
 function About() {
   return (
     <section className="about">
-      <h2 className="about__title">Sobre a autora</h2>
-      <p className="about__text">
-        [Texto da Nátali sobre ela e sobre por que criou o Vésper.]
-      </p>
+      <div className="about__content">
+        <img className="about__photo" src={photo} alt="Nátali S. Vasconcellos" />
+        <div className="about__info">
+          <h2 className="about__title">Sobre a autora</h2>
+          <p className="about__text">
+            Oi, eu sou a Nátali, desenvolvedora web e criadora do Orbix, um sistema de
+            organização para microempresas. Meu objetivo é criar soluções que ajudem pequenos
+            negócios a se organizarem melhor e, com isso, a trabalharem com mais leveza.
+          </p>
+          <p className="about__text">
+            O Vésper nasceu dessa mesma ideia: organizar a véspera de cada ação da empresa.
+            Feriados, datas comerciais, aniversários da equipe, a previsão do tempo e a
+            consulta de fornecedores pelo CNPJ, tudo com antecedência, para o seu negócio
+            estar sempre um passo antes do sucesso.
+          </p>
+          <a
+            className="about__link"
+            href="https://orbixapp.co"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Conheça o Orbix →
+          </a>
+        </div>
+      </div>
     </section>
   )
 }

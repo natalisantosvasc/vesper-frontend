@@ -43,19 +43,27 @@ function App() {
               countryCode={business.countryCode}
               team={team}
               onCreateMessage={setMessageHoliday}
+              onOpenBusiness={() => setIsBusinessOpen(true)}
             />
           }
         />
         <Route
           path="/calendario"
-          element={<Calendar team={team} onCreateMessage={setMessageHoliday} />}
+          element={
+            <Calendar
+              team={team}
+              onCreateMessage={setMessageHoliday}
+              onOpenBusiness={() => setIsBusinessOpen(true)}
+            />
+          }
         />
         <Route
           path="/clima"
           element={
             <ComingSoon
+              icon="🌦️"
               title="Clima"
-              text="Em breve: a previsão da semana com dicas para o seu negócio."
+              text="A previsão do tempo da semana na sua cidade, com dicas para o seu negócio."
             />
           }
         />
@@ -63,8 +71,9 @@ function App() {
           path="/fornecedores"
           element={
             <ComingSoon
+              icon="📦"
               title="Fornecedores"
-              text="Em breve: seus fornecedores e os prazos de entrega antes de cada feriado."
+              text="Consulte o CNPJ dos seus fornecedores e veja se a empresa está ativa antes de fechar negócio."
             />
           }
         />

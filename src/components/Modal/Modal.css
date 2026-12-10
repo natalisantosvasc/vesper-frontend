@@ -1,4 +1,4 @@
-/* Bloco "modal". O básico para a janela funcionar; o visual fica com a Nátali. */
+/* Bloco "modal" (caixa usada por todas as janelas) */
 .modal {
   position: fixed;
   inset: 0;
@@ -8,25 +8,84 @@
   justify-content: center;
   padding: 16px;
   background: rgba(26, 36, 68, 0.55);
+  animation: modal-fade 0.2s ease-out;
 }
 
 .modal__container {
   position: relative;
   width: 100%;
-  max-width: 560px;
+  max-width: 600px;
   max-height: 90vh;
   overflow-y: auto;
-  padding: 32px;
-  border-radius: 16px;
-  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  background: var(--color-white);
+  box-shadow: 0 24px 64px rgba(26, 36, 68, 0.25);
+  animation: modal-up 0.25s ease-out;
 }
 
 .modal__close {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 24px;
+  right: 24px;
+  width: 36px;
+  height: 36px;
   border: 0;
+  border-radius: 50%;
+  font-size: 18px;
+  color: var(--color-text);
   background: none;
-  font-size: 20px;
-  cursor: pointer;
+}
+
+.modal__close:hover {
+  background: var(--color-tint);
+}
+
+.modal__title {
+  padding-right: 40px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.modal__subtitle {
+  margin-bottom: 24px;
+  color: var(--color-text);
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal__container {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  /* no celular a janela sobe de baixo e ocupa quase a tela toda */
+  .modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal__container {
+    max-height: 92vh;
+    padding: 32px 20px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .modal__title {
+    font-size: 24px;
+  }
 }
