@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Modal from '../Modal/Modal.jsx'
 import TeamSection from '../TeamSection/TeamSection.jsx'
 import DataBackup from '../DataBackup/DataBackup.jsx'
-import { countries } from '../../utils/countries.js'
+import { allCountries } from '../../utils/countries.js'
 import { businessTypes } from '../../utils/business.js'
 import './BusinessModal.css'
 
@@ -66,7 +66,7 @@ function BusinessModal({ business, team, onSave, onTeamChange, onRestore, onClos
               value={values.countryCode}
               onChange={handleChange}
             >
-              {countries.map((country) => (
+              {allCountries.map((country) => (
                 <option key={country.code} value={country.code}>
                   {country.name}
                 </option>
@@ -110,6 +110,25 @@ function BusinessModal({ business, team, onSave, onTeamChange, onRestore, onClos
             />
           </label>
         </div>
+
+        <fieldset className="business-form__group">
+          <legend className="business-form__legend">Nos feriados, o negócio costuma</legend>
+          {[
+            { value: false, label: 'Fechar' },
+            { value: true, label: 'Abrir' },
+          ].map((option) => (
+            <label key={option.label} className="business-form__chip">
+              <input
+                className="business-form__radio"
+                type="radio"
+                name="opensOnHolidays"
+                checked={values.opensOnHolidays === option.value}
+                onChange={() => setValues((prev) => ({ ...prev, opensOnHolidays: option.value }))}
+              />
+              {option.label}
+            </label>
+          ))}
+        </fieldset>
 
         <TeamSection team={team} onChange={onTeamChange} />
 

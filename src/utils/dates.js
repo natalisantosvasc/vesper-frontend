@@ -53,3 +53,14 @@ export function getBridge(dateKey) {
   if (weekday === 4) return 'Possível emenda com a sexta-feira'
   return null
 }
+
+// Dia que vira a emenda: segunda (feriado na terça) ou sexta (feriado na quinta).
+export function getBridgeDate(dateKey) {
+  const date = parseDate(dateKey)
+  const weekday = date.getDay()
+  if (weekday !== 2 && weekday !== 4) return null
+  date.setDate(date.getDate() + (weekday === 2 ? -1 : 1))
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day}`
+}

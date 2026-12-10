@@ -29,11 +29,13 @@
 
 .message__langs {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
 .message__label {
+  min-width: 72px;
   margin-right: 4px;
   font-size: 14px;
   color: var(--color-text);
@@ -52,6 +54,38 @@
 .message__lang_active {
   color: var(--color-white);
   background: var(--color-primary);
+}
+
+/* horário daquele dia (quando a empresa abre) */
+.message__hours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.message__time {
+  display: flex;
+}
+
+.message__time-input {
+  height: 36px;
+  padding: 0 10px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-small);
+  font: inherit;
+  font-size: 14px;
+  background: var(--color-white);
+}
+
+.message__time-input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.message__hours-sep {
+  font-size: 14px;
+  color: var(--color-text);
 }
 
 .message__text {

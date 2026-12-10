@@ -1,6 +1,6 @@
 // "Meu negócio": dados do usuário salvos no navegador (localStorage).
 import { BUSINESS_STORAGE_KEY } from './constants.js'
-import { countries } from './countries.js'
+import { allCountries } from './countries.js'
 import { readFromStorage, saveToStorage } from './download.js'
 
 export const businessTypes = [
@@ -17,6 +17,8 @@ export const defaultBusiness = {
   city: '',
   opensAt: '08:00',
   closesAt: '18:00',
+  // se o negócio costuma abrir em feriados (deixa a mensagem já no caso certo)
+  opensOnHolidays: false,
 }
 
 function text(value, max) {
@@ -32,12 +34,13 @@ export function cleanBusiness(saved) {
   return {
     name: text(data.name, 60),
     type: businessTypes.some((item) => item.value === data.type) ? data.type : defaultBusiness.type,
-    countryCode: countries.some((item) => item.code === data.countryCode)
+    countryCode: allCountries.some((item) => item.code === data.countryCode)
       ? data.countryCode
       : defaultBusiness.countryCode,
     city: text(data.city, 60),
     opensAt: isTime(data.opensAt) ? data.opensAt : defaultBusiness.opensAt,
     closesAt: isTime(data.closesAt) ? data.closesAt : defaultBusiness.closesAt,
+    opensOnHolidays: data.opensOnHolidays === true,
   }
 }
 
