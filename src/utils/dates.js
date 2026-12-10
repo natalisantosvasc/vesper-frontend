@@ -1,3 +1,10 @@
+// Nome de cada tipo de data, para as etiquetas dos cartões.
+export const kindLabels = {
+  holiday: 'Feriado nacional',
+  commercial: 'Data comercial',
+  birthday: 'Aniversário da equipe',
+}
+
 const MS_PER_DAY = 24 * 60 * 60 * 1000
 
 // "2027-04-21" -> Date no fuso local (new Date("2027-04-21") usaria UTC e

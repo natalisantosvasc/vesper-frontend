@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import Modal from '../Modal/Modal.jsx'
+import TeamSection from '../TeamSection/TeamSection.jsx'
 import { countries } from '../../utils/countries.js'
 import { businessTypes } from '../../utils/business.js'
 import './BusinessModal.css'
 
 // "Meu negócio": os dados usados para preencher as mensagens.
-function BusinessModal({ business, onSave, onClose }) {
+function BusinessModal({ business, team, onSave, onClose }) {
   const [values, setValues] = useState(business)
+  const [teamDraft, setTeamDraft] = useState(team)
 
   function handleChange(evt) {
     const { name, value } = evt.target
@@ -15,7 +17,7 @@ function BusinessModal({ business, onSave, onClose }) {
 
   function handleSubmit(evt) {
     evt.preventDefault()
-    onSave({ ...values, name: values.name.trim(), city: values.city.trim() })
+    onSave({ ...values, name: values.name.trim(), city: values.city.trim() }, teamDraft)
   }
 
   return (
@@ -107,6 +109,8 @@ function BusinessModal({ business, onSave, onClose }) {
             />
           </label>
         </div>
+
+        <TeamSection team={teamDraft} onChange={setTeamDraft} />
 
         <div className="business-form__buttons">
           <button type="button" className="business-form__cancel" onClick={onClose}>

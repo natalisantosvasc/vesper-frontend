@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { getUpcomingHolidays } from '../../utils/holidaysApi.js'
 import { DEFAULT_COUNTRY, getCountry } from '../../utils/countries.js'
 import { getCommercialDates, mergeByDate } from '../../utils/commercialDates.js'
-import { countdownText, daysUntil, formatDate, getBridge } from '../../utils/dates.js'
+import { getBirthdays } from '../../utils/team.js'
+import { kindLabels, countdownText, daysUntil, formatDate, getBridge } from '../../utils/dates.js'
 import { getHolidayTip } from '../../utils/tips.js'
 import Preloader from '../Preloader/Preloader.jsx'
 import './NextHoliday.css'
 
 // "Sua véspera": a próxima data do país do negócio, com dica.
-function NextHoliday({ countryCode = DEFAULT_COUNTRY, onCreateMessage }) {
+function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage }) {
   const [result, setResult] = useState({ status: 'loading', holiday: null })
   const country = getCountry(countryCode) ?? getCountry(DEFAULT_COUNTRY)
 
@@ -16,7 +17,7 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, onCreateMessage }) {
     let ignore = false
     getUpcomingHolidays(country.code)
       .then((holidays) => {
-        const upcoming = mergeByDate(holidays, upcomingCommercial(country.code))
+        const upcoming = mergeByDate(holidays, upcomingExtras(country.code, team))
         if (!ignore) setResult({ status: 'success', holiday: upcoming[0] ?? null })
       })
       .catch(() => {
@@ -25,7 +26,7 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, onCreateMessage }) {
     return () => {
       ignore = true
     }
-  }, [country.code])
+  }, [country.code, team])
 
   const { status, holiday } = result
 
@@ -52,27 +53,27 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, onCreateMessage }) {
   )
 }
 
-// Datas comerciais (só do Brasil por enquanto) de hoje em diante.
-function upcomingCommercial(countryCode) {
-  if (countryCode !== 'BR') return []
+// Datas comerciais (só do Brasil por enquanto) e aniversários, de hoje em diante.
+function upcomingExtras(countryCode, team) {
   const year = new Date().getFullYear()
-  return [...getCommercialDates(year), ...getCommercialDates(year + 1)].filter(
-    (item) => daysUntil(item.date) >= 0,
-  )
+  const commercial =
+    countryCode === 'BR' ? [...getCommercialDates(year), ...getCommercialDates(year + 1)] : []
+  const birthdays = [...getBirthdays(team, year), ...getBirthdays(team, year + 1)]
+  return [...commercial, ...birthdays].filter((item) => daysUntil(item.date) >= 0)
 }
 
 function NextHolidayDetails({ holiday, flag, onCreateMessage }) {
   const days = daysUntil(holiday.date)
-  // emenda só faz sentido em feriado, não em data comercial
-  const bridge = holiday.kind === 'commercial' ? null : getBridge(holiday.date)
+  // emenda só faz sentido em feriado
+  const bridge = holiday.kind === 'holiday' ? getBridge(holiday.date) : null
 
   return (
     <div className="next-holiday__card">
       <p className="next-holiday__label">
-        {holiday.kind === 'commercial' ? 'Data comercial' : 'Feriado nacional'}
+        {kindLabels[holiday.kind]}
       </p>
       <p className="next-holiday__name">
-        {flag} {holiday.localName}
+        {holiday.kind === 'birthday' ? '🎂' : flag} {holiday.localName}
       </p>
       <p className="next-holiday__date">{formatDate(holiday.date)}</p>
       <p className="next-holiday__countdown">{countdownText(days)}</p>

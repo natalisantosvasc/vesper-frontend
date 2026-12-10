@@ -1,0 +1,17 @@
+/* Bloco "team" (estilos da Nátali). Só o mínimo por enquanto. */
+.team__actions,
+.team__add,
+.team__person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* o input de arquivo fica escondido: a pessoa clica no texto "Enviar planilha" */
+.team__file {
+  display: none;
+}
+
+.team__upload {
+  cursor: pointer;
+}

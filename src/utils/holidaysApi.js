@@ -23,6 +23,7 @@ export function getHolidays(year, countryCode) {
           name: holiday.name,
           countryCode: holiday.countryCode,
           types: holiday.types,
+          kind: 'holiday',
         })),
     )
 }

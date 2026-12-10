@@ -3,7 +3,7 @@ import NextHoliday from '../NextHoliday/NextHoliday.jsx'
 import About from '../About/About.jsx'
 import './Main.css'
 
-function Main({ countryCode, onCreateMessage }) {
+function Main({ countryCode, team, onCreateMessage }) {
   return (
     <main className="main">
       <section className="hero">
@@ -16,7 +16,7 @@ function Main({ countryCode, onCreateMessage }) {
           Ver o calendário
         </Link>
       </section>
-      <NextHoliday countryCode={countryCode} onCreateMessage={onCreateMessage} />
+      <NextHoliday countryCode={countryCode} team={team} onCreateMessage={onCreateMessage} />
       <About />
     </main>
   )

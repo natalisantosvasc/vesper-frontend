@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import Modal from '../Modal/Modal.jsx'
-import { audiences, buildMessage, languages, whatsappLink } from '../../utils/messages.js'
+import { getAudiences, buildMessage, languages, whatsappLink } from '../../utils/messages.js'
 import { formatDate, weekdayName } from '../../utils/dates.js'
 import './MessageModal.css'
 
 // "Criar mensagem": texto pronto para clientes, equipe ou fornecedores.
 function MessageModal({ holiday, business, onOpenBusiness, onClose }) {
-  const [audience, setAudience] = useState('clientes')
+  const audiences = getAudiences(holiday.kind)
+  const [audience, setAudience] = useState(audiences[0].value)
   const [lang, setLang] = useState('pt')
   // Se a pessoa editar o texto, guardamos a versão dela até trocar público/idioma.
   const [edited, setEdited] = useState(null)
