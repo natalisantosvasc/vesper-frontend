@@ -22,7 +22,7 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
   const [countryCode, setCountryCode] = useState(DEFAULT_COUNTRY)
   const [year, setYear] = useState(currentYear)
   const [month, setMonth] = useState(firstMonth(currentYear))
-  const [view, setView] = useState('month') // 'month' (grade) ou 'list' (ano todo)
+  const [view, setView] = useState('month') // 'month' (grade) ou 'list' (Geral: o ano todo)
   // "key" diz de qual busca é o resultado; se não bate com a escolha atual,
   // ainda está carregando.
   const [result, setResult] = useState({ key: null, holidays: [], error: false })
@@ -121,7 +121,7 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
           <div className="calendar__views" role="group" aria-label="Visualização">
             {[
               { value: 'month', label: 'Mês' },
-              { value: 'list', label: 'Lista' },
+              { value: 'list', label: 'Geral' },
             ].map((option) => (
               <button
                 key={option.value}
