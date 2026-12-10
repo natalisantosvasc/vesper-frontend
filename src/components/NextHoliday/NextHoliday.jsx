@@ -140,12 +140,13 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
             <span className="next-holiday__icon" aria-hidden="true">
               🌦️
             </span>
-            <span className="next-holiday__badge">Em breve</span>
             <p className="next-holiday__label">Clima</p>
             <h3 className="next-holiday__name">Previsão da semana</h3>
-            <p className="next-holiday__tip">Dicas para o seu negócio conforme o tempo.</p>
+            <p className="next-holiday__tip">
+              Chuva, calor ou frio: veja o tempo e as dicas para o seu negócio.
+            </p>
             <Link to="/clima" className="next-holiday__action">
-              Saiba mais →
+              Ver previsão →
             </Link>
           </li>
         </ul>

@@ -3,7 +3,8 @@ import { Routes, Route } from 'react-router-dom'
 import Header from '../Header/Header.jsx'
 import Main from '../Main/Main.jsx'
 import Calendar from '../Calendar/Calendar.jsx'
-import ComingSoon from '../ComingSoon/ComingSoon.jsx'
+import Weather from '../Weather/Weather.jsx'
+import Suppliers from '../Suppliers/Suppliers.jsx'
 import NotFound from '../NotFound/NotFound.jsx'
 import Footer from '../Footer/Footer.jsx'
 import BusinessModal from '../BusinessModal/BusinessModal.jsx'
@@ -57,26 +58,8 @@ function App() {
             />
           }
         />
-        <Route
-          path="/clima"
-          element={
-            <ComingSoon
-              icon="🌦️"
-              title="Clima"
-              text="A previsão do tempo da semana na sua cidade, com dicas para o seu negócio."
-            />
-          }
-        />
-        <Route
-          path="/fornecedores"
-          element={
-            <ComingSoon
-              icon="📦"
-              title="Fornecedores"
-              text="Consulte o CNPJ dos seus fornecedores e veja se a empresa está ativa antes de fechar negócio."
-            />
-          }
-        />
+        <Route path="/clima" element={<Weather business={business} />} />
+        <Route path="/fornecedores" element={<Suppliers />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
