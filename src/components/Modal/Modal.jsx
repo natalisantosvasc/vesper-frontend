@@ -1,0 +1,32 @@
+import { useEffect } from 'react'
+import './Modal.css'
+
+// Janela modal genérica: fecha no ✕, no Esc e ao clicar fora.
+function Modal({ title, subtitle, onClose, children }) {
+  useEffect(() => {
+    function handleEsc(evt) {
+      if (evt.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', handleEsc)
+    return () => document.removeEventListener('keydown', handleEsc)
+  }, [onClose])
+
+  function handleOverlayClick(evt) {
+    if (evt.target === evt.currentTarget) onClose()
+  }
+
+  return (
+    <div className="modal" onMouseDown={handleOverlayClick}>
+      <div className="modal__container" role="dialog" aria-modal="true" aria-label={title}>
+        <button type="button" className="modal__close" aria-label="Fechar" onClick={onClose}>
+          ✕
+        </button>
+        <h2 className="modal__title">{title}</h2>
+        {subtitle && <p className="modal__subtitle">{subtitle}</p>}
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export default Modal

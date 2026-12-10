@@ -1,0 +1,19 @@
+/* Bloco "business-form" (estilos da Nátali). Só o layout mínimo por enquanto. */
+.business-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.business-form__field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.business-form__row,
+.business-form__buttons {
+  display: flex;
+  gap: 12px;
+}

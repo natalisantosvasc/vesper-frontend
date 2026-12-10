@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getHolidays } from '../../utils/holidaysApi.js'
 import { countries, DEFAULT_COUNTRY } from '../../utils/countries.js'
+import { getCommercialDates, mergeByDate } from '../../utils/commercialDates.js'
 import HolidayCard from '../HolidayCard/HolidayCard.jsx'
 import Preloader from '../Preloader/Preloader.jsx'
 import NothingFound from '../NothingFound/NothingFound.jsx'
@@ -9,15 +10,24 @@ import './Calendar.css'
 const currentYear = new Date().getFullYear()
 const years = [currentYear, currentYear + 1]
 
-function Calendar() {
+function Calendar({ onCreateMessage }) {
   const [countryCode, setCountryCode] = useState(DEFAULT_COUNTRY)
   const [year, setYear] = useState(currentYear)
   // "key" diz de qual busca é o resultado; se não bate com a escolha atual,
   // ainda está carregando.
   const [result, setResult] = useState({ key: null, holidays: [], error: false })
+  const [showHolidays, setShowHolidays] = useState(true)
+  const [showCommercial, setShowCommercial] = useState(true)
 
   const searchKey = `${countryCode}-${year}`
   const isLoading = result.key !== searchKey
+
+  // Datas comerciais só existem para o Brasil por enquanto.
+  const hasCommercial = countryCode === 'BR'
+  const dates = mergeByDate(
+    showHolidays ? result.holidays : [],
+    hasCommercial && showCommercial ? getCommercialDates(year) : [],
+  )
 
   useEffect(() => {
     let ignore = false
@@ -35,7 +45,8 @@ function Calendar() {
 
   return (
     <main className="calendar">
-      <h1 className="calendar__title">Calendário de feriados</h1>
+      <h1 className="calendar__title">Calendário</h1>
+      <p className="calendar__subtitle">Feriados e datas comerciais para planejar o seu negócio</p>
 
       <div className="calendar__filters">
         <div className="calendar__countries" role="group" aria-label="País">
@@ -73,6 +84,27 @@ function Calendar() {
         </label>
       </div>
 
+      <div className="calendar__types" role="group" aria-label="Mostrar">
+        <label className="calendar__type">
+          <input
+            type="checkbox"
+            checked={showHolidays}
+            onChange={(evt) => setShowHolidays(evt.target.checked)}
+          />
+          Feriados
+        </label>
+        {hasCommercial && (
+          <label className="calendar__type">
+            <input
+              type="checkbox"
+              checked={showCommercial}
+              onChange={(evt) => setShowCommercial(evt.target.checked)}
+            />
+            Datas comerciais
+          </label>
+        )}
+      </div>
+
       {isLoading && <Preloader />}
 
       {!isLoading && result.error && (
@@ -81,12 +113,12 @@ function Calendar() {
         </p>
       )}
 
-      {!isLoading && !result.error && result.holidays.length === 0 && <NothingFound />}
+      {!isLoading && !result.error && dates.length === 0 && <NothingFound />}
 
-      {!isLoading && !result.error && result.holidays.length > 0 && (
+      {!isLoading && !result.error && dates.length > 0 && (
         <ul className="calendar__list">
-          {result.holidays.map((holiday) => (
-            <HolidayCard key={holiday.id} holiday={holiday} />
+          {dates.map((holiday) => (
+            <HolidayCard key={holiday.id} holiday={holiday} onCreateMessage={onCreateMessage} />
           ))}
         </ul>
       )}
