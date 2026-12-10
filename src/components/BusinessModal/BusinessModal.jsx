@@ -67,7 +67,7 @@ function BusinessModal({ business, team, onSave, onClose }) {
             >
               {countries.map((country) => (
                 <option key={country.code} value={country.code}>
-                  {country.flag} {country.name}
+                  {country.name}
                 </option>
               ))}
             </select>

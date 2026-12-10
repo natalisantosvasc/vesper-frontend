@@ -1,1 +1,35 @@
-/* Bloco "navigation" (estilos da Nátali). */
+/* Bloco "navigation" */
+.navigation__list {
+  display: flex;
+  gap: 32px;
+}
+
+.navigation__link {
+  font-size: 16px;
+  text-decoration: none;
+  color: var(--color-ink-soft);
+  transition: color 0.2s;
+}
+
+.navigation__link:hover {
+  color: var(--color-primary);
+}
+
+.navigation__link_active {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+@media (max-width: 767px) {
+  .navigation__list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .navigation__link {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 18px;
+  }
+}

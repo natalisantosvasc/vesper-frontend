@@ -1,0 +1,165 @@
+/* Bloco "month" (grade do mês no Calendário) */
+.month {
+  padding: 24px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-white);
+}
+
+.month__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.month__title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.month__arrows {
+  display: flex;
+  gap: 4px;
+}
+
+.month__arrow {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--color-ink-soft);
+  background: none;
+}
+
+.month__arrow:hover:not(:disabled) {
+  background: var(--color-tint);
+}
+
+.month__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* 7 colunas, uma para cada dia da semana */
+.month__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.month__weekday {
+  padding-bottom: 8px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.month__day {
+  --day-color: var(--color-success);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 8px 4px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-small);
+  overflow: hidden;
+}
+
+.month__number {
+  font-size: 15px;
+}
+
+.month__name {
+  width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-ink-soft);
+}
+
+/* fundo claro na cor do país */
+.month__day_holiday {
+  background: color-mix(in srgb, var(--day-color) 15%, white);
+}
+
+.month__day_commercial {
+  background: var(--color-tint);
+}
+
+.month__day_birthday {
+  background: var(--color-birthday-tint);
+}
+
+.month__day_today {
+  border-color: var(--color-primary);
+}
+
+.month__day_today .month__number {
+  font-weight: 700;
+}
+
+.month__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.month__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.month__legend-item::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.month__legend-item_holiday::before {
+  background: color-mix(in srgb, var(--color-success) 30%, white);
+}
+
+.month__legend-item_commercial::before {
+  background: var(--color-tint);
+}
+
+.month__legend-item_birthday::before {
+  background: var(--color-birthday-tint);
+}
+
+.month__legend-item_today::before {
+  border: 2px solid var(--color-primary);
+}
+
+@media (max-width: 767px) {
+  .month {
+    padding: 16px;
+  }
+
+  .month__grid {
+    gap: 3px;
+  }
+
+  .month__day {
+    min-height: 44px;
+    padding: 6px 2px;
+  }
+
+  /* no celular não cabe o nome: fica só a cor */
+  .month__name {
+    display: none;
+  }
+}

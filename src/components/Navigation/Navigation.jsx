@@ -6,30 +6,24 @@ function linkClass({ isActive }) {
   return isActive ? 'navigation__link navigation__link_active' : 'navigation__link'
 }
 
-function Navigation() {
+const links = [
+  { to: '/', label: 'Início' },
+  { to: '/calendario', label: 'Calendário' },
+  { to: '/clima', label: 'Clima' },
+  { to: '/fornecedores', label: 'Fornecedores' },
+]
+
+function Navigation({ onLinkClick }) {
   return (
-    <nav className="navigation">
+    <nav className="navigation" aria-label="Principal">
       <ul className="navigation__list">
-        <li className="navigation__item">
-          <NavLink to="/" end className={linkClass}>
-            Início
-          </NavLink>
-        </li>
-        <li className="navigation__item">
-          <NavLink to="/calendario" className={linkClass}>
-            Calendário
-          </NavLink>
-        </li>
-        <li className="navigation__item">
-          <NavLink to="/clima" className={linkClass}>
-            Clima
-          </NavLink>
-        </li>
-        <li className="navigation__item">
-          <NavLink to="/fornecedores" className={linkClass}>
-            Fornecedores
-          </NavLink>
-        </li>
+        {links.map((link) => (
+          <li key={link.to} className="navigation__item">
+            <NavLink to={link.to} end className={linkClass} onClick={onLinkClick}>
+              {link.label}
+            </NavLink>
+          </li>
+        ))}
       </ul>
     </nav>
   )

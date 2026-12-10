@@ -5,18 +5,33 @@ function Footer() {
 
   return (
     <footer className="footer">
-      <p className="footer__copyright">© {year} Vésper</p>
-      <p className="footer__credits">
-        Feriados fornecidos pela{' '}
-        <a
-          className="footer__link"
-          href="https://date.nager.at"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Nager.Date
-        </a>
-      </p>
+      <div className="footer__content">
+        <p className="footer__copyright">© {year} Vésper</p>
+        <p className="footer__credits">
+          Feriados fornecidos pela{' '}
+          <a
+            className="footer__link"
+            href="https://date.nager.at"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Nager.Date
+          </a>
+        </p>
+        <ul className="footer__social">
+          <li>
+            <a
+              className="footer__link"
+              href="https://github.com/natalisantosvasc"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
+          </li>
+          {/* LinkedIn e Orbix: a Nátali coloca os links quando tiver */}
+        </ul>
+      </div>
     </footer>
   )
 }

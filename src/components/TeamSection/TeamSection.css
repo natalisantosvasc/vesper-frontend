@@ -1,10 +1,47 @@
-/* Bloco "team" (estilos da Nátali). Só o mínimo por enquanto. */
-.team__actions,
-.team__add,
-.team__person {
+/* Bloco "team" (Equipe, dentro do Meu negócio) */
+.team {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-bg-soft);
+}
+
+.team__title {
+  float: left; /* faz a legend ficar dentro da caixa */
+  padding: 0;
+  font-weight: 700;
+}
+
+.team__count {
+  clear: both;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.team__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.team__upload,
+.team__template {
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: none;
+  cursor: pointer;
+}
+
+.team__upload:hover,
+.team__template:hover {
+  text-decoration: underline;
 }
 
 /* o input de arquivo fica escondido: a pessoa clica no texto "Enviar planilha" */
@@ -12,6 +49,88 @@
   display: none;
 }
 
-.team__upload {
-  cursor: pointer;
+.team__add {
+  display: flex;
+  gap: 8px;
+}
+
+.team__input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-white);
+}
+
+.team__input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.team__input_date {
+  flex: 0 0 88px;
+}
+
+.team__add-button {
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-small);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.team__message {
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.team__list {
+  display: flex;
+  flex-direction: column;
+  max-height: 180px;
+  overflow-y: auto;
+  border-radius: var(--radius-small);
+  background: var(--color-white);
+}
+
+.team__person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-tint);
+}
+
+.team__name {
+  flex: 1;
+}
+
+.team__date {
+  font-size: 14px;
+  color: var(--color-birthday);
+}
+
+.team__remove {
+  border: 0;
+  color: var(--color-muted);
+  background: none;
+}
+
+.team__remove:hover {
+  color: var(--color-birthday);
+}
+
+@media (max-width: 767px) {
+  .team__add {
+    flex-wrap: wrap;
+  }
+
+  .team__add-button {
+    flex-basis: 100%;
+    height: 40px;
+  }
 }

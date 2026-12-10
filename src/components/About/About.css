@@ -1,1 +1,64 @@
-/* Bloco "about" (estilos da Nátali). */
+/* Bloco "about" (Sobre a autora) */
+.about {
+  background: var(--color-bg-soft);
+}
+
+.about__content {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 64px var(--page-padding);
+}
+
+.about__photo {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  /* garante o preto e branco, igual ao site do Orbix */
+  filter: grayscale(1);
+}
+
+.about__title {
+  margin-bottom: 12px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.about__text {
+  max-width: 680px;
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.about__link {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+.about__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .about__content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 48px var(--page-padding);
+  }
+
+  .about__photo {
+    width: 140px;
+    height: 140px;
+  }
+
+  .about__title {
+    font-size: 28px;
+  }
+}

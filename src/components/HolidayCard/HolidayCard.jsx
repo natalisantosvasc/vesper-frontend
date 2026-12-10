@@ -1,5 +1,5 @@
 import { getCountry } from '../../utils/countries.js'
-import { kindLabels, countdownText, daysUntil, formatDate, getBridge, weekdayName } from '../../utils/dates.js'
+import { countdownText, daysUntil, formatDate, getBridge, kindLabels, weekdayName } from '../../utils/dates.js'
 import { getHolidayTip } from '../../utils/tips.js'
 import './HolidayCard.css'
 
@@ -9,28 +9,27 @@ function HolidayCard({ holiday, onCreateMessage }) {
   // emenda só faz sentido em feriado
   const bridge = holiday.kind === 'holiday' ? getBridge(holiday.date) : null
   const isPast = days < 0
+  const classes = ['holiday-card', `holiday-card_${holiday.kind}`]
+  if (isPast) classes.push('holiday-card_past')
 
   return (
     <li
-      className={isPast ? 'holiday-card holiday-card_past' : 'holiday-card'}
+      className={classes.join(' ')}
       // a cor do país fica numa variável CSS: no CSS use var(--country-color)
       style={{ '--country-color': country?.color }}
     >
-      <p className="holiday-card__label">
-        {kindLabels[holiday.kind]}
-      </p>
-      {country && (
-        <p className="holiday-card__country">
-          {country.flag} {country.name}
-        </p>
-      )}
-      <h3 className="holiday-card__name">{holiday.localName}</h3>
+      <div className="holiday-card__top">
+        <p className="holiday-card__label">{kindLabels[holiday.kind]}</p>
+        {bridge && !isPast && <span className="holiday-card__bridge">Possível emenda</span>}
+      </div>
+      <h3 className="holiday-card__name">
+        {holiday.localName}
+      </h3>
       <p className="holiday-card__date">
-        {formatDate(holiday.date)} · {weekdayName(holiday.date)}
+        {formatDate(holiday.date)} · {weekdayName(holiday.date)} ·{' '}
+        <span className="holiday-card__countdown">{countdownText(days)}</span>
       </p>
-      <p className="holiday-card__countdown">{countdownText(days)}</p>
-      {bridge && !isPast && <p className="holiday-card__bridge">🌉 {bridge}</p>}
-      <p className="holiday-card__tip">💡 {getHolidayTip(holiday, days, bridge)}</p>
+      {!isPast && <p className="holiday-card__tip">{getHolidayTip(holiday, days, bridge)}</p>}
       {!isPast && (
         <button
           type="button"

@@ -1,1 +1,90 @@
-/* Estilos globais do Vésper (a Nátali define aqui: fontes, cores, reset). */
+/* Estilos globais do Vésper: cores do Guia de estilo, fonte e reset. */
+
+:root {
+  /* cores (Figma > Estilo) */
+  --color-primary: #3d59fa;
+  --color-primary-dark: #2a44d8;
+  --color-ink: #1a2444;
+  --color-ink-soft: #2e3650;
+  --color-text: #5a6380;
+  --color-muted: #7a829c;
+  --color-border: #d5dbf5;
+  --color-tint: #e8ecff;
+  --color-bg-soft: #f4f6fe;
+  --color-white: #fff;
+  --color-birthday: #e94e8a;
+  --color-birthday-tint: #ffe3ee;
+  --color-success: #009c3b;
+
+  /* medidas */
+  --radius-small: 8px;
+  --radius: 16px;
+  --page-width: 1200px;
+  --page-padding: 24px;
+  --shadow: 0 8px 24px rgba(26, 36, 68, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-ink);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* esconde da tela mas o leitor de tela ainda lê */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
