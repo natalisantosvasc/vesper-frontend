@@ -3,7 +3,7 @@ import { daysUntil, weekdayName } from './dates.js'
 // Limites das regras (aparecem também na fileira de etiquetas da página Clima).
 export const RAIN_LIMIT = 60
 export const HOT_LIMIT = 30
-export const COLD_LIMIT = 12
+export const COLD_LIMIT = 15
 
 // "hoje", "amanhã" ou o dia da semana ("sábado")
 function dayName(dateKey) {
