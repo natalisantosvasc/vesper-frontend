@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { describeWeather, getWeather } from '../../utils/weatherApi.js'
-import { getWeatherTips } from '../../utils/weatherTips.js'
+import { COLD_LIMIT, HOT_LIMIT, RAIN_LIMIT, getWeatherTips } from '../../utils/weatherTips.js'
 import { parseDate } from '../../utils/dates.js'
 import Preloader from '../Preloader/Preloader.jsx'
 import './Weather.css'
@@ -114,6 +114,11 @@ function Weather({ business }) {
 
             <section className="weather__tips">
               <h2 className="weather__tips-title">Dicas para o seu negócio</h2>
+              <ul className="weather__rules" aria-label="Quando as dicas aparecem">
+                <li className="weather__rule">🌧️ Chuva: {RAIN_LIMIT}% ou mais</li>
+                <li className="weather__rule">🔥 Calor: {HOT_LIMIT}° ou mais</li>
+                <li className="weather__rule">🧥 Frio: {COLD_LIMIT}° ou menos</li>
+              </ul>
               <ul className="weather__tips-list">
                 {getWeatherTips(data.days).map((tip) => (
                   <li key={tip} className="weather__tip">

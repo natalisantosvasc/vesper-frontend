@@ -13,12 +13,17 @@ function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
+// Limites das regras (aparecem também na fileira de etiquetas da página Clima).
+export const RAIN_LIMIT = 60
+export const HOT_LIMIT = 30
+export const COLD_LIMIT = 12
+
 // Dicas para o negócio conforme a previsão (regras simples, sem IA).
 export function getWeatherTips(days) {
   const tips = []
-  const rainyDay = days.find((day) => day.rain >= 60)
-  const hotDay = days.find((day) => day.max >= 30)
-  const coldDay = days.find((day) => day.min <= 12)
+  const rainyDay = days.find((day) => day.rain >= RAIN_LIMIT)
+  const hotDay = days.find((day) => day.max >= HOT_LIMIT)
+  const coldDay = days.find((day) => day.min <= COLD_LIMIT)
 
   if (rainyDay) {
     tips.push(

@@ -136,9 +136,25 @@
 }
 
 .weather__tips-title {
-  margin-bottom: 16px;
+  margin-bottom: 8px;
   font-size: 20px;
   font-weight: 700;
+}
+
+/* fileira de etiquetas com as regras das dicas */
+.weather__rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.weather__rule {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--color-text);
+  background: var(--color-tint);
 }
 
 .weather__tips-list {
