@@ -27,7 +27,7 @@ function DataBackup({ onRestore }) {
           return
         }
         const ok = window.confirm(
-          `Restaurar a cópia? Ela tem ${data.team.length} pessoa(s) e ${data.suppliers.length} fornecedor(es) e vai substituir os dados atuais deste navegador.`,
+          `Restaurar a cópia? Ela tem ${data.team.length} pessoa(s) e ${data.suppliers.length} parceiro(s) e vai substituir os dados atuais deste navegador.`,
         )
         if (ok) onRestore(data)
       })

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useContext } from 'react'
 import { Link } from 'react-router-dom'
 import { getUpcomingHolidays } from '../../utils/holidaysApi.js'
 import { DEFAULT_COUNTRY, getCountry } from '../../utils/countries.js'
@@ -6,6 +6,7 @@ import { getCommercialDates, mergeByDate } from '../../utils/commercialDates.js'
 import { getBirthdays } from '../../utils/team.js'
 import { countdownText, daysUntil, formatDate, getBridge, kindLabels, weekdayName } from '../../utils/dates.js'
 import { getHolidayTip } from '../../utils/tips.js'
+import { BusinessContext } from '../../contexts/BusinessContext.js'
 import Preloader from '../Preloader/Preloader.jsx'
 import Icon from '../Icon/Icon.jsx'
 import './NextHoliday.css'
@@ -21,6 +22,7 @@ function upcomingExtras(countryCode, team) {
 
 // "Sua véspera": cartões com o que vem por aí para o negócio.
 function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage, onOpenBusiness }) {
+  const business = useContext(BusinessContext)
   const [result, setResult] = useState({ status: 'loading', dates: [] })
   const country = getCountry(countryCode) ?? getCountry(DEFAULT_COUNTRY)
 
@@ -71,7 +73,7 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
               </p>
               <p className="next-holiday__countdown">{countdownText(daysUntil(nextDate.date))}</p>
               <p className="next-holiday__tip">
-                {getHolidayTip(nextDate, daysUntil(nextDate.date), null)}
+                {getHolidayTip(nextDate, daysUntil(nextDate.date), null, business.type)}
               </p>
               <button
                 type="button"

@@ -48,9 +48,10 @@ function Suppliers() {
 
   return (
     <main className="suppliers">
-      <h1 className="suppliers__title">Fornecedores</h1>
+      <h1 className="suppliers__title">Parceiros</h1>
       <p className="suppliers__subtitle">
-        Consulte o CNPJ e veja se a empresa está ativa antes de fechar negócio
+        Fornecedores, prestadores de serviço e outras empresas: consulte o CNPJ e veja se a
+        empresa está ativa antes de fechar negócio
       </p>
 
       <form className="suppliers__search" onSubmit={handleSubmit} role="search" noValidate>
@@ -146,20 +147,20 @@ function Suppliers() {
           >
             {isSaved ? (
               <>
-                <Icon name="check" size={18} /> Salvo nos seus fornecedores
+                <Icon name="check" size={18} /> Salvo nos seus parceiros
               </>
             ) : (
-              'Salvar fornecedor'
+              'Salvar parceiro'
             )}
           </button>
         </article>
       )}
 
       <section className="suppliers__saved">
-        <h2 className="suppliers__saved-title">Meus fornecedores</h2>
+        <h2 className="suppliers__saved-title">Meus parceiros</h2>
         {suppliers.length === 0 ? (
           <p className="suppliers__empty">
-            Nenhum fornecedor salvo ainda. Consulte um CNPJ e clique em “Salvar fornecedor”.
+            Nenhum parceiro salvo ainda. Consulte um CNPJ e clique em “Salvar parceiro”.
           </p>
         ) : (
           <ul className="suppliers__list">

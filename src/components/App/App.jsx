@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Header from '../Header/Header.jsx'
 import Main from '../Main/Main.jsx'
 import Calendar from '../Calendar/Calendar.jsx'
@@ -10,6 +10,7 @@ import Footer from '../Footer/Footer.jsx'
 import BusinessModal from '../BusinessModal/BusinessModal.jsx'
 import MessageModal from '../MessageModal/MessageModal.jsx'
 import { loadBusiness, saveBusiness } from '../../utils/business.js'
+import { BusinessContext } from '../../contexts/BusinessContext.js'
 import { loadTeam, saveTeam } from '../../utils/team.js'
 import { saveSuppliers } from '../../utils/suppliers.js'
 import './App.css'
@@ -48,56 +49,60 @@ function App() {
   }
 
   return (
-    <div className="page">
-      <Header onOpenBusiness={() => setIsBusinessOpen(true)} />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <Main
-              countryCode={business.countryCode}
-              team={team}
-              onCreateMessage={setMessageHoliday}
-              onOpenBusiness={() => setIsBusinessOpen(true)}
-            />
-          }
-        />
-        <Route
-          path="/calendario"
-          element={
-            <Calendar
-              team={team}
-              onCreateMessage={setMessageHoliday}
-              onOpenBusiness={() => setIsBusinessOpen(true)}
-            />
-          }
-        />
-        <Route path="/clima" element={<Weather business={business} />} />
-        <Route path="/fornecedores" element={<Suppliers />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <Footer />
+    <BusinessContext.Provider value={business}>
+      <div className="page">
+        <Header onOpenBusiness={() => setIsBusinessOpen(true)} />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Main
+                countryCode={business.countryCode}
+                team={team}
+                onCreateMessage={setMessageHoliday}
+                onOpenBusiness={() => setIsBusinessOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/calendario"
+            element={
+              <Calendar
+                team={team}
+                onCreateMessage={setMessageHoliday}
+                onOpenBusiness={() => setIsBusinessOpen(true)}
+              />
+            }
+          />
+          <Route path="/clima" element={<Weather business={business} />} />
+          <Route path="/parceiros" element={<Suppliers />} />
+          {/* endereço antigo continua funcionando */}
+          <Route path="/fornecedores" element={<Navigate to="/parceiros" replace />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        <Footer />
 
-      {isBusinessOpen && (
-        <BusinessModal
-          business={business}
-          team={team}
-          onSave={handleSaveBusiness}
-          onTeamChange={handleTeamChange}
-          onRestore={handleRestore}
-          onClose={() => setIsBusinessOpen(false)}
-        />
-      )}
+        {isBusinessOpen && (
+          <BusinessModal
+            business={business}
+            team={team}
+            onSave={handleSaveBusiness}
+            onTeamChange={handleTeamChange}
+            onRestore={handleRestore}
+            onClose={() => setIsBusinessOpen(false)}
+          />
+        )}
 
-      {messageHoliday && (
-        <MessageModal
-          holiday={messageHoliday}
-          business={business}
-          onOpenBusiness={openBusinessFromMessage}
-          onClose={() => setMessageHoliday(null)}
-        />
-      )}
-    </div>
+        {messageHoliday && (
+          <MessageModal
+            holiday={messageHoliday}
+            business={business}
+            onOpenBusiness={openBusinessFromMessage}
+            onClose={() => setMessageHoliday(null)}
+          />
+        )}
+      </div>
+    </BusinessContext.Provider>
   )
 }
 

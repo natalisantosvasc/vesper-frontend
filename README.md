@@ -2,7 +2,7 @@
 
 **Seu negócio preparado na véspera.**
 
-O Vésper é um aplicativo web para pequenos negócios se organizarem com antecedência. Ele reúne feriados, datas comerciais, aniversários da equipe, a previsão do tempo e a consulta de fornecedores pelo CNPJ, e já prepara as mensagens para avisar clientes, equipe e fornecedores.
+O Vésper é um aplicativo web para pequenos negócios se organizarem com antecedência. Ele reúne feriados, datas comerciais, aniversários da equipe, a previsão do tempo e a consulta de parceiros pelo CNPJ, e já prepara as mensagens para avisar clientes, equipe e fornecedores.
 
 Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end com API de terceiros).
 
@@ -16,10 +16,10 @@ Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end
   - Visão **Mês**, com a grade do mês e os cartões das datas.
   - Visão **Ano**, com todas as datas do ano, 3 de cada vez, no botão "Mostrar mais".
   - Filtros por país, ano e tipo de data.
-- **Mensagens prontas:** textos para clientes, funcionários e fornecedores em português, inglês e espanhol. Dá para copiar o texto ou enviar direto pelo WhatsApp.
+- **Mensagens prontas:** textos para clientes, funcionários e fornecedores em português, inglês e espanhol, com as opções "Vamos abrir", "Não vamos abrir", "Vamos emendar" e horário especial no dia. Dá para copiar o texto ou enviar direto pelo WhatsApp.
 - **Aniversários da equipe:** cadastro manual ou por planilha CSV, com modelo para baixar.
-- **Clima:** previsão de 7 dias com dicas para o negócio quando há chuva, calor ou frio. Ao digitar a cidade, aparece uma lista de sugestões com estado e país para escolher a cidade certa.
-- **Fornecedores:** consulta do CNPJ na Receita Federal, com validação do número, situação da empresa (ativa ou não) e lista de fornecedores salvos.
+- **Clima:** previsão de 7 dias com dicas feitas para o tipo de negócio (restaurante, salão, loja...) e para o jeito de atender (delivery, mesas ao ar livre, visitas) quando há chuva, calor ou frio. Ao digitar a cidade, aparece uma lista de sugestões com estado e país para escolher a cidade certa.
+- **Parceiros:** consulta do CNPJ de fornecedores, prestadores de serviço e outras empresas, com validação do número (inclusive o CNPJ com letras), situação da empresa (ativa ou não) e lista de parceiros salvos.
 - **Meu negócio:** nome, tipo, cidade e horário do negócio, usados nas mensagens e no clima.
 - **Privacidade:** os dados ficam salvos só no navegador de cada pessoa (localStorage), com opção de baixar e restaurar uma cópia em arquivo `.json`.
 
