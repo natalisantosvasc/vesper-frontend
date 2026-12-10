@@ -1,0 +1,240 @@
+/* Bloco "weather" (página Clima) */
+.weather {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 56px var(--page-padding) 80px;
+}
+
+.weather__title {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.weather__subtitle {
+  margin-bottom: 32px;
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.weather__search {
+  display: flex;
+  gap: 8px;
+  max-width: 420px;
+  margin-bottom: 32px;
+}
+
+.weather__input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-small);
+}
+
+.weather__input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.weather__button {
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.weather__button:hover {
+  background: var(--color-primary-dark);
+}
+
+.weather__error {
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--color-birthday-tint);
+}
+
+.weather__top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.weather__today {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-bg-soft);
+}
+
+.weather__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  font-size: 52px;
+  background: var(--color-white);
+}
+
+.weather__place {
+  font-weight: 600;
+}
+
+.weather__region {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.weather__temp {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.weather__desc {
+  color: var(--color-text);
+}
+
+.weather__details {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.weather__tips {
+  padding: 32px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.weather__tips-title {
+  margin-bottom: 16px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.weather__tips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.weather__tip {
+  position: relative;
+  padding-left: 20px;
+  color: var(--color-text);
+}
+
+/* bolinha azul antes de cada dica */
+.weather__tip::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.weather__week-title {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.weather__week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+
+.weather__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 8px;
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.weather__day:first-child {
+  border-color: var(--color-primary);
+}
+
+.weather__day-name {
+  font-size: 14px;
+  text-transform: capitalize;
+  color: var(--color-text);
+}
+
+.weather__day-icon {
+  font-size: 32px;
+}
+
+.weather__day-temp {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.weather__day-min {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.weather__day-rain {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.weather__credits {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 1023px) {
+  .weather__top {
+    grid-template-columns: 1fr;
+  }
+
+  .weather__week {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .weather {
+    padding-top: 40px;
+  }
+
+  .weather__title {
+    font-size: 32px;
+  }
+
+  .weather__today,
+  .weather__tips {
+    padding: 24px;
+  }
+
+  .weather__today {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .weather__week {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

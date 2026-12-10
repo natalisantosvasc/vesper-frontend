@@ -79,7 +79,7 @@ function BusinessModal({ business, team, onSave, onClose }) {
               name="city"
               value={values.city}
               onChange={handleChange}
-              placeholder="Jacareí"
+              placeholder="São Paulo"
               maxLength={60}
             />
           </label>
