@@ -46,6 +46,7 @@ function BusinessModal({ business, team, onSave, onRestore, onClose }) {
           {businessTypes.map((type) => (
             <label key={type.value} className="business-form__chip">
               <input
+                className="business-form__radio"
                 type="radio"
                 name="type"
                 value={type.value}

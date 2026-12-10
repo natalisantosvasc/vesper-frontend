@@ -4,9 +4,9 @@ import { countries, DEFAULT_COUNTRY, getCountry } from '../../utils/countries.js
 import { getCommercialDates, mergeByDate } from '../../utils/commercialDates.js'
 import { getBirthdays } from '../../utils/team.js'
 import CalendarMonth from '../CalendarMonth/CalendarMonth.jsx'
-import HolidayCard from '../HolidayCard/HolidayCard.jsx'
+import HolidayList from '../HolidayList/HolidayList.jsx'
 import Preloader from '../Preloader/Preloader.jsx'
-import NothingFound from '../NothingFound/NothingFound.jsx'
+import { CARDS_PER_PAGE } from '../../utils/constants.js'
 import './Calendar.css'
 
 const today = new Date()
@@ -67,17 +67,6 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
     const newYear = Number(evt.target.value)
     setYear(newYear)
     setMonth(firstMonth(newYear))
-  }
-
-  function renderCards(list, emptyText) {
-    if (list.length === 0) return <NothingFound text={emptyText} />
-    return (
-      <ul className="calendar__list">
-        {list.map((holiday) => (
-          <HolidayCard key={holiday.id} holiday={holiday} onCreateMessage={onCreateMessage} />
-        ))}
-      </ul>
-    )
   }
 
   return (
@@ -174,14 +163,26 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
           />
           <section className="calendar__side">
             <h2 className="calendar__side-title">Datas de {monthName}</h2>
-            {renderCards(monthDates, 'Nenhuma data neste mês.')}
+            <HolidayList
+              holidays={monthDates}
+              emptyText="Nenhuma data neste mês."
+              onCreateMessage={onCreateMessage}
+            />
           </section>
         </div>
       )}
 
       {!isLoading && !result.error && view === 'list' && (
         <div className="calendar__list-view">
-          {renderCards(dates, 'Nenhuma data encontrada para essa busca.')}
+          {/* a key faz a lista voltar para as 3 primeiras quando a busca ou os filtros mudam */}
+          <HolidayList
+            key={`${searchKey}-${show.holiday}-${show.commercial}-${show.birthday}`}
+            holidays={dates}
+            emptyText="Nenhuma data encontrada para essa busca."
+            onCreateMessage={onCreateMessage}
+            pageSize={CARDS_PER_PAGE}
+            isGrid
+          />
         </div>
       )}
 

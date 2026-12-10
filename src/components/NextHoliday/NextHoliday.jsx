@@ -7,6 +7,7 @@ import { getBirthdays } from '../../utils/team.js'
 import { countdownText, daysUntil, formatDate, getBridge, kindLabels, weekdayName } from '../../utils/dates.js'
 import { getHolidayTip } from '../../utils/tips.js'
 import Preloader from '../Preloader/Preloader.jsx'
+import Icon from '../Icon/Icon.jsx'
 import './NextHoliday.css'
 
 // Datas comerciais (só do Brasil por enquanto) e aniversários, de hoje em diante.
@@ -61,7 +62,7 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
           {nextDate ? (
             <li className={`next-holiday__card next-holiday__card_${nextDate.kind}`}>
               <span className="next-holiday__icon" aria-hidden="true">
-                {nextDate.kind === 'commercial' ? '🛍️' : '📅'}
+                <Icon name={nextDate.kind === 'commercial' ? 'bag' : 'calendar'} />
               </span>
               <p className="next-holiday__label">{kindLabels[nextDate.kind]}</p>
               <h3 className="next-holiday__name">{nextDate.localName}</h3>
@@ -77,7 +78,7 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
                 className="next-holiday__action"
                 onClick={() => onCreateMessage(nextDate)}
               >
-                Criar mensagem →
+                Criar mensagem <Icon name="arrow" size={18} />
               </button>
             </li>
           ) : (
@@ -89,7 +90,7 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
           {bridgeHoliday && (
             <li className="next-holiday__card next-holiday__card_bridge">
               <span className="next-holiday__icon" aria-hidden="true">
-                🌉
+                <Icon name="bridge" />
               </span>
               <p className="next-holiday__label">Alerta</p>
               <h3 className="next-holiday__name">Possível emenda</h3>
@@ -98,14 +99,14 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
                 {formatDate(bridgeHoliday.date)}). Planeje a escala da equipe.
               </p>
               <Link to="/calendario" className="next-holiday__action">
-                Ver no calendário →
+                Ver no calendário <Icon name="arrow" size={18} />
               </Link>
             </li>
           )}
 
           <li className="next-holiday__card next-holiday__card_birthday">
             <span className="next-holiday__icon" aria-hidden="true">
-              🎂
+              <Icon name="gift" />
             </span>
             <p className="next-holiday__label">Aniversários</p>
             {birthday ? (
@@ -120,7 +121,7 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
                   className="next-holiday__action"
                   onClick={() => onCreateMessage(birthday)}
                 >
-                  Mandar parabéns →
+                  Mandar parabéns <Icon name="arrow" size={18} />
                 </button>
               </>
             ) : (
@@ -130,7 +131,7 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
                   Envie uma planilha e o Vésper lembra você de cada aniversário.
                 </p>
                 <button type="button" className="next-holiday__action" onClick={onOpenBusiness}>
-                  Cadastrar equipe →
+                  Cadastrar equipe <Icon name="arrow" size={18} />
                 </button>
               </>
             )}
@@ -138,7 +139,7 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
 
           <li className="next-holiday__card next-holiday__card_weather">
             <span className="next-holiday__icon" aria-hidden="true">
-              🌦️
+              <Icon name="cloud-sun" />
             </span>
             <p className="next-holiday__label">Clima</p>
             <h3 className="next-holiday__name">Previsão da semana</h3>
@@ -146,7 +147,7 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
               Chuva, calor ou frio: veja o tempo e as dicas para o seu negócio.
             </p>
             <Link to="/clima" className="next-holiday__action">
-              Ver previsão →
+              Ver previsão <Icon name="arrow" size={18} />
             </Link>
           </li>
         </ul>

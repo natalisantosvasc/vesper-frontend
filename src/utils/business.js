@@ -1,5 +1,5 @@
 // "Meu negócio": dados do usuário salvos no navegador (localStorage).
-const STORAGE_KEY = 'vesper-business'
+import { BUSINESS_STORAGE_KEY } from './constants.js'
 
 export const businessTypes = [
   { value: 'comercio', label: 'Comércio' },
@@ -19,7 +19,7 @@ export const defaultBusiness = {
 
 export function loadBusiness() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    const saved = JSON.parse(localStorage.getItem(BUSINESS_STORAGE_KEY))
     return { ...defaultBusiness, ...saved }
   } catch {
     return defaultBusiness
@@ -27,5 +27,5 @@ export function loadBusiness() {
 }
 
 export function saveBusiness(business) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(business))
+  localStorage.setItem(BUSINESS_STORAGE_KEY, JSON.stringify(business))
 }

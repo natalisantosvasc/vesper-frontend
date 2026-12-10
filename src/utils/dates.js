@@ -1,3 +1,5 @@
+import { MS_PER_DAY } from './constants.js'
+
 // Nome de cada tipo de data, para as etiquetas dos cartões.
 export const kindLabels = {
   holiday: 'Feriado nacional',
@@ -5,7 +7,6 @@ export const kindLabels = {
   birthday: 'Aniversário da equipe',
 }
 
-const MS_PER_DAY = 24 * 60 * 60 * 1000
 
 // "2027-04-21" -> Date no fuso local (new Date("2027-04-21") usaria UTC e
 // no Brasil viraria o dia 20 às 21h).

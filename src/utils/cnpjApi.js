@@ -1,6 +1,6 @@
 // Consulta de CNPJ pela BrasilAPI (gratuita, sem chave).
 // Documentação: https://brasilapi.com.br/docs#tag/CNPJ
-const BASE_URL = 'https://brasilapi.com.br/api/cnpj/v1'
+import { CNPJ_API_URL } from './constants.js'
 
 // Deixa só os números: "00.000.000/0001-91" -> "00000000000191"
 export function onlyDigits(value) {
@@ -39,7 +39,7 @@ function formatPhone(phone) {
 }
 
 export function getCompany(cnpj) {
-  return fetch(`${BASE_URL}/${onlyDigits(cnpj)}`).then((res) => {
+  return fetch(`${CNPJ_API_URL}/${onlyDigits(cnpj)}`).then((res) => {
     if (res.status === 404) return Promise.reject(new Error('not-found'))
     if (!res.ok) return Promise.reject(new Error('network'))
     return res.json().then((data) => ({

@@ -1,9 +1,9 @@
 // Aniversários da equipe: lista de pessoas salva no navegador (localStorage).
-const STORAGE_KEY = 'vesper-team'
+import { TEAM_STORAGE_KEY } from './constants.js'
 
 export function loadTeam() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    const saved = JSON.parse(localStorage.getItem(TEAM_STORAGE_KEY))
     return Array.isArray(saved) ? saved : []
   } catch {
     return []
@@ -11,7 +11,7 @@ export function loadTeam() {
 }
 
 export function saveTeam(team) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(team))
+  localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(team))
 }
 
 // Modelo da planilha que a pessoa baixa, preenche e envia.

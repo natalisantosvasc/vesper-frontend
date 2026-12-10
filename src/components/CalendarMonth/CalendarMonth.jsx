@@ -1,4 +1,5 @@
 import { parseDate } from '../../utils/dates.js'
+import Icon from '../Icon/Icon.jsx'
 import './CalendarMonth.css'
 
 const weekdays = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
@@ -78,7 +79,13 @@ function CalendarMonth({ year, month, dates, onPrev, onNext }) {
               <span className="month__number">{day}</span>
               {first && (
                 <span className="month__name">
-                  {first.kind === 'birthday' ? `🎂 ${first.person}` : first.localName}
+                  {first.kind === 'birthday' ? (
+                    <>
+                      <Icon name="gift" size={12} /> {first.person}
+                    </>
+                  ) : (
+                    first.localName
+                  )}
                 </span>
               )}
             </div>

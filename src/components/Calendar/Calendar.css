@@ -139,18 +139,6 @@
   font-weight: 700;
 }
 
-.calendar__list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.calendar__list-view .calendar__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 16px;
-}
-
 .calendar__team {
   display: flex;
   flex-wrap: wrap;
@@ -210,10 +198,6 @@
 
   .calendar__chip {
     flex-shrink: 0;
-  }
-
-  .calendar__list-view .calendar__list {
-    grid-template-columns: 1fr;
   }
 
   .calendar__team {

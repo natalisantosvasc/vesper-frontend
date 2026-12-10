@@ -1,11 +1,14 @@
 import photo from '../../assets/nati.jpg'
+import Icon from '../Icon/Icon.jsx'
 import './About.css'
 
 function About() {
   return (
     <section className="about">
       <div className="about__content">
-        <img className="about__photo" src={photo} alt="Nátali S. Vasconcellos" />
+        <div className="about__photo-frame">
+          <img className="about__photo" src={photo} alt="Nátali S. Vasconcellos" />
+        </div>
         <div className="about__info">
           <h2 className="about__title">Sobre a autora</h2>
           <p className="about__text">
@@ -17,7 +20,7 @@ function About() {
             O Vésper nasceu dessa mesma ideia: organizar a véspera de cada ação da empresa.
             Feriados, datas comerciais, aniversários da equipe, a previsão do tempo e a
             consulta de fornecedores pelo CNPJ, tudo com antecedência, para o seu negócio
-            estar sempre um passo antes do sucesso.
+            estar sempre a um passo do sucesso.
           </p>
           <a
             className="about__link"
@@ -25,7 +28,7 @@ function About() {
             target="_blank"
             rel="noreferrer"
           >
-            Conheça o Orbix →
+            Conheça o Orbix <Icon name="arrow" size={18} />
           </a>
         </div>
       </div>
