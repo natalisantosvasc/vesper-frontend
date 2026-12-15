@@ -176,7 +176,7 @@ export function getHolidayName(holiday, lang, isSpanishCountry) {
 // Artigo de cada nome, para as frases ficarem naturais ("feriado da Independência").
 const articles = {
   pt: [
-    [/^(dia|anivers|tratado|halloween)/i, 'o'],
+    [/^(d[ií]a|domingo|anivers|tratado|halloween)/i, 'o'],
     [
       /^(quarta|sexta|confrat|proclam|revolu|independ|data|emancip|ades|funda|cria|eleva|imaculada|assun|v[ée]spera|black|cyber|p[áa]scoa|festa)/i,
       'a',
