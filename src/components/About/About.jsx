@@ -9,8 +9,8 @@ function About() {
         <h2 className="about__title">Sobre a autora</h2>
         <p className="about__text">
           Oi, eu sou a Nátali, desenvolvedora web e criadora do Orbix, um sistema de
-          organização para microempresas. Meu objetivo é criar soluções que ajudem pequenos
-          negócios a se organizarem melhor e, com isso, a trabalharem com mais leveza.
+          organização para empresas. Meu objetivo é criar soluções que ajudem cada negócio a se
+          organizar melhor e, com isso, a trabalhar com mais leveza.
         </p>
         <p className="about__text">
           O Vésper nasceu dessa mesma ideia: organizar a véspera de cada ação da empresa.
