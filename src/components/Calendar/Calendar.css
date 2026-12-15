@@ -206,6 +206,9 @@
 
 .calendar__month-view,
 .calendar__list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
   transition: opacity 0.25s ease;
 }
 

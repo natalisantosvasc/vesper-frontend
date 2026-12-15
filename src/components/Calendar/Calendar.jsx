@@ -7,6 +7,7 @@ import CalendarMonth from '../CalendarMonth/CalendarMonth.jsx'
 import HolidayList from '../HolidayList/HolidayList.jsx'
 import Preloader from '../Preloader/Preloader.jsx'
 import { CARDS_PER_PAGE } from '../../utils/constants.js'
+import { daysUntil } from '../../utils/dates.js'
 import Icon from '../Icon/Icon.jsx'
 import './Calendar.css'
 
@@ -64,6 +65,10 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
     hasCommercial && show.commercial ? getCommercialDates(result.year) : [],
     show.birthday ? getBirthdays(team, result.year) : [],
   )
+  // visão Ano: primeiro as datas que ainda vêm; depois, as que já passaram
+  const upcomingDates = dates.filter((item) => daysUntil(item.date) >= 0)
+  const pastDates = dates.filter((item) => daysUntil(item.date) < 0)
+  const filtersKey = `${searchKey}-${show.holiday}-${show.commercial}-${show.birthday}`
   const monthKey = String(month + 1).padStart(2, '0')
   const monthDates = dates.filter((item) => item.date.slice(5, 7) === monthKey)
   const monthName = new Date(year, month, 1).toLocaleDateString('pt-BR', { month: 'long' })
@@ -219,14 +224,31 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
           aria-busy={isLoading}
         >
           {/* a key faz a lista voltar para as 3 primeiras quando a busca ou os filtros mudam */}
-          <HolidayList
-            key={`${searchKey}-${show.holiday}-${show.commercial}-${show.birthday}`}
-            holidays={dates}
-            emptyText="Nenhuma data encontrada para essa busca."
-            onCreateMessage={onCreateMessage}
-            pageSize={CARDS_PER_PAGE}
-            isGrid
-          />
+          {(upcomingDates.length > 0 || pastDates.length === 0) && (
+            <section className="calendar__group">
+              <h2 className="calendar__side-title">Próximas datas</h2>
+              <HolidayList
+                key={filtersKey}
+                holidays={upcomingDates}
+                emptyText="Nenhuma data encontrada para essa busca."
+                onCreateMessage={onCreateMessage}
+                pageSize={CARDS_PER_PAGE}
+                isGrid
+              />
+            </section>
+          )}
+          {pastDates.length > 0 && (
+            <section className="calendar__group">
+              <h2 className="calendar__side-title">Já passaram</h2>
+              <HolidayList
+                key={filtersKey}
+                holidays={pastDates}
+                onCreateMessage={onCreateMessage}
+                pageSize={CARDS_PER_PAGE}
+                isGrid
+              />
+            </section>
+          )}
         </div>
       )}
 
