@@ -5,7 +5,7 @@ import { MAX_FILE_SIZE } from '../../utils/constants.js'
 import './DataBackup.css'
 
 // Aviso de privacidade + baixar/restaurar a cópia dos dados.
-function DataBackup({ onRestore }) {
+function DataBackup({ onRestore, isLarge = false }) {
   const [message, setMessage] = useState('')
 
   function handleFile(evt) {
@@ -35,10 +35,13 @@ function DataBackup({ onRestore }) {
   }
 
   return (
-    <div className="backup">
-      <p className="backup__privacy">
-        <Icon name="lock" size={18} /> Seus dados ficam salvos só neste navegador. Eles não vão para nenhum servidor.
-      </p>
+    <div className={isLarge ? 'backup backup_large' : 'backup'}>
+      {!isLarge && (
+        <p className="backup__privacy">
+          <Icon name="lock" size={18} /> Seus dados ficam salvos só neste navegador. Eles não vão
+          para nenhum servidor.
+        </p>
+      )}
       <div className="backup__actions">
         <button type="button" className="backup__button" onClick={downloadBackup}>
           Baixar cópia dos meus dados

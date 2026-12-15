@@ -90,3 +90,17 @@ button {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* linhas equilibradas: títulos e botões com linhas do mesmo tamanho, e
+   parágrafos sem uma palavra sozinha na última linha */
+h1,
+h2,
+h3,
+button {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}

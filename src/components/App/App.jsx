@@ -9,6 +9,7 @@ import NotFound from '../NotFound/NotFound.jsx'
 import Footer from '../Footer/Footer.jsx'
 import BusinessModal from '../BusinessModal/BusinessModal.jsx'
 import MessageModal from '../MessageModal/MessageModal.jsx'
+import TransferModal from '../TransferModal/TransferModal.jsx'
 import { loadBusiness, saveBusiness } from '../../utils/business.js'
 import { BusinessContext } from '../../contexts/BusinessContext.js'
 import { loadTeam, saveTeam } from '../../utils/team.js'
@@ -19,6 +20,7 @@ function App() {
   const [business, setBusiness] = useState(loadBusiness)
   const [team, setTeam] = useState(loadTeam)
   const [isBusinessOpen, setIsBusinessOpen] = useState(false)
+  const [isTransferOpen, setIsTransferOpen] = useState(false)
   // data escolhida para criar mensagem (null = modal fechado)
   const [messageHoliday, setMessageHoliday] = useState(null)
 
@@ -61,6 +63,7 @@ function App() {
                 team={team}
                 onCreateMessage={setMessageHoliday}
                 onOpenBusiness={() => setIsBusinessOpen(true)}
+                onOpenTransfer={() => setIsTransferOpen(true)}
               />
             }
           />
@@ -91,6 +94,10 @@ function App() {
             onRestore={handleRestore}
             onClose={() => setIsBusinessOpen(false)}
           />
+        )}
+
+        {isTransferOpen && (
+          <TransferModal onRestore={handleRestore} onClose={() => setIsTransferOpen(false)} />
         )}
 
         {messageHoliday && (

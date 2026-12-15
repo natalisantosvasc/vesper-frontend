@@ -43,6 +43,62 @@
   background: var(--color-primary-dark);
 }
 
+/* aviso de privacidade + botão "levar meus dados", embaixo do botão principal */
+.hero__privacy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 480px;
+  margin-top: 20px;
+}
+
+.hero__privacy-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.hero__privacy-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-primary);
+}
+
+.hero__transfer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-small);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-primary);
+  background: var(--color-white);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.hero__transfer:hover {
+  background: var(--color-tint);
+}
+
+.hero__transfer .icon {
+  flex-shrink: 0;
+}
+
+/* duas linhas fixas: a caixa fica do tamanho da linha maior, sem sobra */
+.hero__transfer-text {
+  display: flex;
+  flex-direction: column;
+}
+
 .hero__art {
   display: block;
   width: 100%;
