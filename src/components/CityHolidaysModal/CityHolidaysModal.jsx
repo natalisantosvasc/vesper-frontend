@@ -35,7 +35,7 @@ function CityHolidaysModal({ business, holidays, onChange, onClose }) {
   return (
     <Modal
       title="Adicionar feriado"
-      subtitle={`Falta algum feriado de ${city}, ${state}? Ele vai aparecer todo ano no mesmo dia.`}
+      subtitle={`Falta algum feriado de ${city}, ${state}? Adicione aqui e ele aparece todo ano no mesmo dia. Só você vê: fica salvo neste navegador.`}
       onClose={onClose}
     >
       <form className="city-holidays" onSubmit={handleSubmit}>
