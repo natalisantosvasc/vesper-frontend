@@ -16,14 +16,15 @@
 .option-group__button {
   min-width: 52px;
   padding: 4px 12px;
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--color-accent);
   border-radius: 999px;
   font-size: 14px;
-  color: var(--color-primary);
-  background: var(--color-white);
+  color: var(--color-accent);
+  background: var(--color-surface);
 }
 
 .option-group__button_active {
+  border-color: var(--color-primary);
   color: var(--color-white);
   background: var(--color-primary);
 }

@@ -29,14 +29,15 @@
 /* caixinha do país: azul, preenchida quando é o calendário aberto */
 .calendar__country {
   position: relative;
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--color-accent);
   border-radius: 12px;
-  color: var(--color-primary);
-  background: var(--color-white);
+  color: var(--color-accent);
+  background: var(--color-surface);
   transition: background 0.2s, color 0.2s;
 }
 
 .calendar__country_active {
+  border-color: var(--color-primary);
   color: var(--color-white);
   background: var(--color-primary);
 }
@@ -73,7 +74,7 @@
 }
 
 .calendar__country-remove:hover {
-  background: rgb(0 0 0 / 12%);
+  background: rgb(120 130 160 / 30%);
 }
 
 .calendar__controls {
@@ -86,7 +87,7 @@
   padding: 0 12px;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-small);
-  background: var(--color-white);
+  background: var(--color-surface);
 }
 
 .calendar__country-picker {
@@ -102,7 +103,7 @@
   display: flex;
   align-items: center;
   max-width: 100%;
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 /* "Mais países": mesmo formato das caixinhas de país, com globo e setinha */
@@ -114,13 +115,13 @@
   height: auto;
   min-height: 46px;
   padding: 0 40px 0 40px;
-  border: 2px dashed var(--color-primary);
+  border: 2px dashed var(--color-accent);
   border-radius: 12px;
   font: inherit;
   font-size: 15px;
   font-weight: 600;
-  color: var(--color-primary);
-  background: var(--color-white);
+  color: var(--color-accent);
+  background: var(--color-surface);
   appearance: none;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
@@ -147,7 +148,7 @@
 .calendar__select_country option {
   font-weight: 400;
   color: var(--color-ink);
-  background: var(--color-white);
+  background: var(--color-surface);
 }
 
 .calendar__views {
@@ -185,7 +186,7 @@
   padding: 4px 14px;
   border-radius: 999px;
   font-size: 14px;
-  --type-color: var(--color-primary);
+  --type-color: var(--color-accent);
   background: var(--color-tint);
   cursor: pointer;
 }

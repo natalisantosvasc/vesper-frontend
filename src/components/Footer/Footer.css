@@ -23,7 +23,7 @@
 }
 
 .footer__link:hover {
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 @media (max-width: 767px) {

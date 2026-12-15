@@ -23,15 +23,16 @@
 
 .holiday-list__more {
   padding: 12px 32px;
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--color-accent);
   border-radius: var(--radius-small);
   font-weight: 600;
-  color: var(--color-primary);
-  background: var(--color-white);
+  color: var(--color-accent);
+  background: var(--color-surface);
   cursor: pointer;
 }
 
 .holiday-list__more:hover {
+  border-color: var(--color-primary);
   color: var(--color-white);
   background: var(--color-primary);
 }

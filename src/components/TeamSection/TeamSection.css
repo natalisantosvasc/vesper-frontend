@@ -34,7 +34,7 @@
   border: 0;
   font-size: 14px;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-accent);
   background: none;
   cursor: pointer;
 }
@@ -61,11 +61,11 @@
   padding: 0 12px;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-small);
-  background: var(--color-white);
+  background: var(--color-surface);
 }
 
 .team__input:focus {
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
   outline: none;
 }
 
@@ -94,7 +94,7 @@
   max-height: 180px;
   overflow-y: auto;
   border-radius: var(--radius-small);
-  background: var(--color-white);
+  background: var(--color-surface);
 }
 
 .team__person {
