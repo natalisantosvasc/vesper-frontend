@@ -22,7 +22,7 @@ function LocalHolidaysNote({ business, city, onOpenBusiness, onOpenCityHolidays 
   const [isHelpOpen, setIsHelpOpen] = useState(false)
 
   return (
-    <div className={hasCity ? 'local-note' : 'local-note local-note_highlight'}>
+    <div className={hasCity ? 'local-note local-note_stacked' : 'local-note local-note_highlight'}>
       <p className="local-note__text">
         <Icon name="pin" size={18} className="local-note__icon" />
         {hasCity
@@ -30,13 +30,6 @@ function LocalHolidaysNote({ business, city, onOpenBusiness, onOpenCityHolidays 
           : 'Cadastre sua cidade para ver também os feriados municipais e estaduais.'}
       </p>
       <div className="local-note__actions">
-        <button
-          type="button"
-          className="local-note__button"
-          onClick={hasCity ? onOpenCityHolidays : onOpenBusiness}
-        >
-          {hasCity ? 'Adicionar feriado' : 'Cadastrar cidade'}
-        </button>
         {hasCity && (
           <button
             type="button"
@@ -46,9 +39,16 @@ function LocalHolidaysNote({ business, city, onOpenBusiness, onOpenCityHolidays 
             aria-expanded={isHelpOpen}
             onClick={() => setIsHelpOpen(!isHelpOpen)}
           >
-            <Icon name="help" size={20} />
+            <Icon name="help" size={18} />
           </button>
         )}
+        <button
+          type="button"
+          className="local-note__button"
+          onClick={hasCity ? onOpenCityHolidays : onOpenBusiness}
+        >
+          {hasCity ? 'Adicionar feriado' : 'Cadastrar cidade'}
+        </button>
       </div>
       {hasCity && isHelpOpen && (
         <p className="local-note__help">
