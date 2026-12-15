@@ -2,6 +2,7 @@
 import { BUSINESS_STORAGE_KEY } from './constants.js'
 import { allCountries } from './countries.js'
 import { readFromStorage, saveToStorage } from './download.js'
+import { weekendOptions } from './hours.js'
 
 // O que o negócio faz: deixa as dicas de clima e de datas certas para cada caso.
 export const businessTypes = [
@@ -33,10 +34,17 @@ export const defaultBusiness = {
   serviceModes: ['local'],
   countryCode: 'BR',
   city: '',
+  // horário de segunda a sexta
   opensAt: '08:00',
   closesAt: '18:00',
+  // fim de semana: none | saturday | both
+  weekendDays: 'both',
+  weekendOpensAt: '08:00',
+  weekendClosesAt: '18:00',
   // se o negócio costuma abrir em feriados (deixa a mensagem já no caso certo)
   opensOnHolidays: false,
+  holidayOpensAt: '08:00',
+  holidayClosesAt: '18:00',
 }
 
 function text(value, max) {
@@ -59,6 +67,8 @@ function cleanModes(list) {
 // usa o valor padrão em vez de quebrar o site.
 export function cleanBusiness(saved) {
   const data = saved && typeof saved === 'object' ? saved : {}
+  const opensAt = isTime(data.opensAt) ? data.opensAt : defaultBusiness.opensAt
+  const closesAt = isTime(data.closesAt) ? data.closesAt : defaultBusiness.closesAt
   return {
     name: text(data.name, 60),
     type: cleanType(data.type),
@@ -67,9 +77,18 @@ export function cleanBusiness(saved) {
       ? data.countryCode
       : defaultBusiness.countryCode,
     city: text(data.city, 60),
-    opensAt: isTime(data.opensAt) ? data.opensAt : defaultBusiness.opensAt,
-    closesAt: isTime(data.closesAt) ? data.closesAt : defaultBusiness.closesAt,
+    opensAt,
+    closesAt,
+    // quem salvou antes de existir horário de fim de semana e de feriado
+    // continua com o mesmo horário em todos os dias
+    weekendDays: weekendOptions.some((item) => item.value === data.weekendDays)
+      ? data.weekendDays
+      : defaultBusiness.weekendDays,
+    weekendOpensAt: isTime(data.weekendOpensAt) ? data.weekendOpensAt : opensAt,
+    weekendClosesAt: isTime(data.weekendClosesAt) ? data.weekendClosesAt : closesAt,
     opensOnHolidays: data.opensOnHolidays === true,
+    holidayOpensAt: isTime(data.holidayOpensAt) ? data.holidayOpensAt : opensAt,
+    holidayClosesAt: isTime(data.holidayClosesAt) ? data.holidayClosesAt : closesAt,
   }
 }
 

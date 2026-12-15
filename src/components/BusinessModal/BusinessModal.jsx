@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Modal from '../Modal/Modal.jsx'
+import HoursSection from '../HoursSection/HoursSection.jsx'
 import TeamSection from '../TeamSection/TeamSection.jsx'
 import DataBackup from '../DataBackup/DataBackup.jsx'
 import { allCountries } from '../../utils/countries.js'
@@ -114,49 +115,10 @@ function BusinessModal({ business, team, onSave, onTeamChange, onRestore, onClos
           </label>
         </div>
 
-        <div className="business-form__row">
-          <label className="business-form__field">
-            Abre às
-            <input
-              className="business-form__input"
-              type="time"
-              name="opensAt"
-              value={values.opensAt}
-              onChange={handleChange}
-              required
-            />
-          </label>
-          <label className="business-form__field">
-            Fecha às
-            <input
-              className="business-form__input"
-              type="time"
-              name="closesAt"
-              value={values.closesAt}
-              onChange={handleChange}
-              required
-            />
-          </label>
-        </div>
-
-        <fieldset className="business-form__group">
-          <legend className="business-form__legend">Nos feriados, o negócio costuma</legend>
-          {[
-            { value: false, label: 'Fechar' },
-            { value: true, label: 'Abrir' },
-          ].map((option) => (
-            <label key={option.label} className="business-form__chip">
-              <input
-                className="business-form__radio"
-                type="radio"
-                name="opensOnHolidays"
-                checked={values.opensOnHolidays === option.value}
-                onChange={() => setValues((prev) => ({ ...prev, opensOnHolidays: option.value }))}
-              />
-              {option.label}
-            </label>
-          ))}
-        </fieldset>
+        <HoursSection
+          values={values}
+          onChange={(changes) => setValues((prev) => ({ ...prev, ...changes }))}
+        />
 
         <TeamSection team={team} onChange={onTeamChange} />
 

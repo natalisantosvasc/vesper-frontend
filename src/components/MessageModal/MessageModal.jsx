@@ -10,6 +10,7 @@ import {
   whatsappLink,
 } from '../../utils/messages.js'
 import { formatDate, weekdayName } from '../../utils/dates.js'
+import { getHoursForDate } from '../../utils/hours.js'
 import Icon from '../Icon/Icon.jsx'
 import './MessageModal.css'
 
@@ -20,9 +21,9 @@ function MessageModal({ holiday, business, onOpenBusiness, onClose }) {
   const statusOptions = getStatusOptions(holiday)
   const [status, setStatus] = useState(() => getDefaultStatus(holiday, business))
   const [lang, setLang] = useState(() => languageForCountry(business.countryCode))
-  // horário daquele dia: começa com o horário normal, mas dá para mudar
-  // (ex.: no feriado abre só das 09:00 às 13:00)
-  const [hours, setHours] = useState({ opensAt: business.opensAt, closesAt: business.closesAt })
+  // horário daquele dia: começa com o do "Meu negócio" (semana, fim de semana
+  // ou feriado), mas dá para mudar só nesta mensagem
+  const [hours, setHours] = useState(() => getHoursForDate(holiday, business))
   // Se a pessoa editar o texto, guardamos a versão dela até trocar público/idioma.
   const [edited, setEdited] = useState(null)
   const [copyStatus, setCopyStatus] = useState('idle') // idle | copied | failed

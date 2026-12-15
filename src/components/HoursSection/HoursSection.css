@@ -1,0 +1,99 @@
+/* Bloco "hours" (Horário de funcionamento, dentro do Meu negócio) */
+.hours {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--color-bg-soft);
+}
+
+.hours__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hours__group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hours__legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.hours__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* o radio fica escondido; o chip inteiro é clicável */
+.hours__chip {
+  position: relative;
+  padding: 6px 16px;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--color-primary);
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.hours__radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.hours__chip:has(.hours__radio:checked) {
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.hours__chip:has(.hours__radio:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.hours__times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hours__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+.hours__input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-small);
+  font-size: 16px;
+  font-weight: 400;
+  background: var(--color-white);
+}
+
+.hours__input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
