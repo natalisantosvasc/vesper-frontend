@@ -105,6 +105,25 @@
   height: auto;
 }
 
+/* a estrela pisca devagar */
+.hero-art__star {
+  transform-origin: 160px 110px;
+  animation: hero-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes hero-twinkle {
+  50% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art__star {
+    animation: none;
+  }
+}
+
 @media (max-width: 1023px) {
   .hero__title {
     font-size: 44px;
