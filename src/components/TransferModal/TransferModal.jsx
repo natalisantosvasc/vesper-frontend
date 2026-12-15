@@ -42,7 +42,7 @@ function TransferModal({ onRestore, onClose }) {
       <DataBackup onRestore={onRestore} isLarge />
 
       <p className="transfer__tip">
-        Dica: baixe uma cópia de vez em quando. Se o histórico do navegador for apagado, os dados
+        Dica: baixe uma cópia de vez em quando, pois, se o histórico do navegador for apagado, os dados
         do Vésper somem junto.
       </p>
     </Modal>
