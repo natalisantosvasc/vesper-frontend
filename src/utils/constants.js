@@ -27,6 +27,7 @@ export const BACKUP_VERSION = 1
 // Padrões
 export const DEFAULT_COUNTRY = 'BR'
 export const DEFAULT_CITY = 'São Paulo'
+export const DEFAULT_STATE = 'SP'
 
 // Limites das dicas do clima
 export const RAIN_LIMIT = 60

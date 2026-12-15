@@ -9,10 +9,12 @@ import { getWeatherTips } from '../../utils/weatherTips.js'
 import {
   COLD_LIMIT,
   DEFAULT_CITY,
+  DEFAULT_STATE,
   HOT_LIMIT,
   RAIN_LIMIT,
   SUGGEST_DELAY_MS,
 } from '../../utils/constants.js'
+import { formatCity, getState, states } from '../../utils/states.js'
 import { parseDate } from '../../utils/dates.js'
 import Preloader from '../Preloader/Preloader.jsx'
 import Icon from '../Icon/Icon.jsx'
@@ -23,10 +25,18 @@ function shortDay(dateKey) {
   return text.replace('.', '')
 }
 
+// O que aparece na busca: "Pedro Leopoldo, MG" no Brasil; nos outros países, só a cidade.
+function placeLabel(place) {
+  const state = place.countryCode === 'BR' && states.find((item) => item.name === place.stateName)
+  return formatCity(place.name, state?.uf)
+}
+
 // Página Clima: previsão da semana com dicas para o negócio.
 function Weather({ business }) {
   const startCity = business.city || DEFAULT_CITY
-  const [query, setQuery] = useState(startCity)
+  const startState = business.city ? business.state : DEFAULT_STATE
+  const stateName = getState(startState)?.name
+  const [query, setQuery] = useState(formatCity(startCity, startState))
   // Cidade escolhida. Na abertura só temos o nome; depois, a cidade escolhida na lista.
   const [place, setPlace] = useState({ name: startCity })
   // "attempt" muda quando a pessoa clica em "Tentar de novo" (refaz a mesma busca)
@@ -41,6 +51,8 @@ function Weather({ business }) {
 
   const searchKey = `${place.id ?? place.name}-${attempt}`
   const isLoading = result.key !== searchKey
+  const { data, error } = result
+  const shownCity = place.latitude ? placeLabel(place) : formatCity(startCity, startState)
   const typed = query.trim()
   const places = suggestions.key === typed ? suggestions.places : []
   const isSuggesting = isListOpen && typed.length >= 2 && suggestions.key !== typed
@@ -48,7 +60,9 @@ function Weather({ business }) {
 
   useEffect(() => {
     let ignore = false
-    const request = place.latitude ? getForecast(place) : getWeather(place.name, business.countryCode)
+    const request = place.latitude
+      ? getForecast(place)
+      : getWeather(place.name, business.countryCode, stateName)
     request
       .then((data) => {
         if (!ignore) setResult({ key: searchKey, data, error: null })
@@ -62,7 +76,7 @@ function Weather({ business }) {
     return () => {
       ignore = true
     }
-  }, [place, searchKey, business.countryCode])
+  }, [place, searchKey, business.countryCode, stateName])
 
   // Espera a pessoa parar de digitar um pouquinho e busca as cidades parecidas.
   useEffect(() => {
@@ -92,7 +106,7 @@ function Weather({ business }) {
 
   function choosePlace(chosen) {
     setPlace(chosen)
-    setQuery(chosen.name)
+    setQuery(placeLabel(chosen))
     setIsListOpen(false)
     setActiveIndex(-1)
     setHint('')
@@ -118,6 +132,12 @@ function Weather({ business }) {
       choosePlace(places[activeIndex])
       return
     }
+    // a cidade da busca é a que já está na tela: só atualiza a previsão
+    if (data && typed === shownCity) {
+      setIsListOpen(false)
+      setAttempt((value) => value + 1)
+      return
+    }
     // Sem escolher na lista, não busca: pede para a pessoa confirmar a cidade.
     setIsListOpen(true)
     setHint(
@@ -127,7 +147,6 @@ function Weather({ business }) {
     )
   }
 
-  const { data, error } = result
   const today = data && describeWeather(data.current.code)
 
   return (

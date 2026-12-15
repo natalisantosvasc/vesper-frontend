@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Modal from '../Modal/Modal.jsx'
+import CityFields from '../CityFields/CityFields.jsx'
 import HoursSection from '../HoursSection/HoursSection.jsx'
 import TeamSection from '../TeamSection/TeamSection.jsx'
 import DataBackup from '../DataBackup/DataBackup.jsx'
@@ -14,6 +15,11 @@ function BusinessModal({ business, team, onSave, onTeamChange, onRestore, onClos
   function handleChange(evt) {
     const { name, value } = evt.target
     setValues((prev) => ({ ...prev, [name]: value }))
+  }
+
+  // trocou o país: a cidade antiga não vale mais
+  function handleCountryChange(evt) {
+    setValues((prev) => ({ ...prev, countryCode: evt.target.value, state: '', city: '' }))
   }
 
   function toggleMode(value) {
@@ -93,7 +99,7 @@ function BusinessModal({ business, team, onSave, onTeamChange, onRestore, onClos
               className="business-form__input"
               name="countryCode"
               value={values.countryCode}
-              onChange={handleChange}
+              onChange={handleCountryChange}
             >
               {allCountries.map((country) => (
                 <option key={country.code} value={country.code}>
@@ -102,18 +108,27 @@ function BusinessModal({ business, team, onSave, onTeamChange, onRestore, onClos
               ))}
             </select>
           </label>
-          <label className="business-form__field">
-            Cidade
-            <input
-              className="business-form__input"
-              name="city"
-              value={values.city}
-              onChange={handleChange}
-              placeholder="São Paulo"
-              maxLength={60}
-            />
-          </label>
+          {values.countryCode !== 'BR' && (
+            <label className="business-form__field">
+              Cidade
+              <input
+                className="business-form__input"
+                name="city"
+                value={values.city}
+                onChange={handleChange}
+                maxLength={60}
+              />
+            </label>
+          )}
         </div>
+
+        {values.countryCode === 'BR' && (
+          <CityFields
+            state={values.state}
+            city={values.city}
+            onChange={(changes) => setValues((prev) => ({ ...prev, ...changes }))}
+          />
+        )}
 
         <HoursSection
           values={values}
