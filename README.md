@@ -12,10 +12,11 @@ Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end
 ## Funcionalidades
 
 - **Início:** próxima data importante com contagem regressiva, alerta de possível emenda, próximo aniversário da equipe e atalho para o clima.
-- **Calendário:** feriados nacionais do Brasil, Estados Unidos, Portugal, Argentina e México, datas comerciais do Brasil e aniversários da equipe.
+- **Calendário:** feriados nacionais, datas comerciais e aniversários da equipe, cada tipo com a sua cor.
+  - O Brasil é fixo. Outros países entram pela lista **Mais países**, com os feriados nacionais (e as datas comerciais dos Estados Unidos, Portugal, Argentina e México).
   - Visão **Mês**, com a grade do mês e os cartões das datas.
   - Visão **Ano**, com as próximas datas primeiro e depois as que já passaram, 3 de cada vez, no botão "Mostrar mais".
-  - Filtros por país, ano e tipo de data.
+  - Filtros por ano e tipo de data.
 - **Mensagens prontas:** textos para clientes, funcionários e fornecedores em português, inglês e espanhol, com as opções "Vamos abrir", "Não vamos abrir", "Vamos emendar" e horário especial no dia. Dá para copiar o texto ou enviar direto pelo WhatsApp.
 - **Aniversários da equipe:** cadastro manual ou por planilha CSV, com modelo para visualizar e baixar.
 - **Clima:** previsão de 7 dias com dicas feitas para o tipo de negócio (restaurante, salão, loja...) e para o jeito de atender (no local, delivery, visitas, mesas ao ar livre ou on-line) quando há chuva, calor ou frio. Ao digitar a cidade, aparece uma lista de sugestões com estado e país para escolher a cidade certa.

@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react'
 import { getHolidays } from '../../utils/holidaysApi.js'
-import { countries, moreCountries, DEFAULT_COUNTRY, getCountry } from '../../utils/countries.js'
-import { getCommercialDates, mergeByDate } from '../../utils/commercialDates.js'
+import {
+  allCountries,
+  getCountry,
+  loadPickedCountries,
+  savePickedCountries,
+} from '../../utils/countries.js'
+import { getCommercialDates, hasCommercialDates, mergeByDate } from '../../utils/commercialDates.js'
 import { getBirthdays } from '../../utils/team.js'
 import CalendarMonth from '../CalendarMonth/CalendarMonth.jsx'
 import HolidayList from '../HolidayList/HolidayList.jsx'
 import Preloader from '../Preloader/Preloader.jsx'
-import { CARDS_PER_PAGE } from '../../utils/constants.js'
-import { daysUntil } from '../../utils/dates.js'
+import { CARDS_PER_PAGE, DEFAULT_COUNTRY } from '../../utils/constants.js'
+import { daysUntil, getDateType } from '../../utils/dates.js'
 import Icon from '../Icon/Icon.jsx'
 import './Calendar.css'
 
@@ -22,6 +27,8 @@ function firstMonth(year) {
 
 function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
   const [countryCode, setCountryCode] = useState(DEFAULT_COUNTRY)
+  // países que a pessoa adicionou ao lado do Brasil
+  const [pickedCountries, setPickedCountries] = useState(loadPickedCountries)
   const [year, setYear] = useState(currentYear)
   const [month, setMonth] = useState(firstMonth(currentYear))
   const [view, setView] = useState('month') // 'month' (grade) ou 'list' (Ano: todas as datas do ano)
@@ -34,15 +41,14 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
     holidays: [],
     error: false,
   })
-  const [show, setShow] = useState({ holiday: true, commercial: true, birthday: true })
+  // tipos de data que a pessoa desmarcou
+  const [hiddenTypes, setHiddenTypes] = useState([])
 
-  const isOtherCountry = !countries.some((item) => item.code === countryCode)
   const searchKey = `${countryCode}-${year}`
   const isLoading = result.key !== searchKey
   // Só mostra o "carregando" na primeira vez. Depois, o calendário continua na tela
   // com as datas anteriores (meio apagadas) até as novas chegarem.
   const isFirstLoad = result.key === null
-  const shownCountry = getCountry(result.countryCode)
 
   useEffect(() => {
     let ignore = false
@@ -58,26 +64,51 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
     }
   }, [countryCode, year, searchKey])
 
-  // Datas comerciais só existem para o Brasil por enquanto.
-  const hasCommercial = result.countryCode === 'BR'
   const dates = mergeByDate(
-    show.holiday ? result.holidays.map((item) => ({ ...item, color: shownCountry.color })) : [],
-    hasCommercial && show.commercial ? getCommercialDates(result.year) : [],
-    show.birthday ? getBirthdays(team, result.year) : [],
-  )
+    result.holidays,
+    getCommercialDates(result.year, result.countryCode),
+    getBirthdays(team, result.year),
+  ).filter((item) => !hiddenTypes.includes(getDateType(item)))
   // visão Ano: primeiro as datas que ainda vêm; depois, as que já passaram
   const upcomingDates = dates.filter((item) => daysUntil(item.date) >= 0)
   const pastDates = dates.filter((item) => daysUntil(item.date) < 0)
-  const filtersKey = `${searchKey}-${show.holiday}-${show.commercial}-${show.birthday}`
+  const filtersKey = `${searchKey}-${hiddenTypes.join()}`
   const monthKey = String(month + 1).padStart(2, '0')
   const monthDates = dates.filter((item) => item.date.slice(5, 7) === monthKey)
   const monthName = new Date(year, month, 1).toLocaleDateString('pt-BR', { month: 'long' })
 
   const typeFilters = [
-    { key: 'holiday', label: 'Feriados', visible: true },
-    { key: 'commercial', label: 'Datas comerciais', visible: hasCommercial },
+    { key: 'national', label: 'Feriados nacionais', visible: true },
+    {
+      key: 'commercial',
+      label: 'Datas comerciais',
+      visible: hasCommercialDates(result.countryCode),
+    },
     { key: 'birthday', label: 'Aniversários', visible: team.length > 0 },
   ]
+
+  function toggleType(type) {
+    setHiddenTypes((prev) =>
+      prev.includes(type) ? prev.filter((item) => item !== type) : [...prev, type],
+    )
+  }
+
+  function updatePickedCountries(codes) {
+    setPickedCountries(codes)
+    savePickedCountries(codes)
+  }
+
+  function handleAddCountry(evt) {
+    const code = evt.target.value
+    updatePickedCountries([...pickedCountries, code])
+    setCountryCode(code)
+  }
+
+  // tirou o país que estava aberto: volta para o Brasil
+  function handleRemoveCountry(code) {
+    updatePickedCountries(pickedCountries.filter((item) => item !== code))
+    if (code === countryCode) setCountryCode(DEFAULT_COUNTRY)
+  }
 
   function handleYearChange(evt) {
     const newYear = Number(evt.target.value)
@@ -91,44 +122,56 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
       <p className="calendar__subtitle">Feriados, datas comerciais e aniversários da sua equipe</p>
 
       <div className="calendar__filters">
-        <div className="calendar__country-picker">
-          <div className="calendar__countries" role="group" aria-label="País">
-            {countries.map((item) => (
-              <button
-                key={item.code}
-                type="button"
-                className={
-                  item.code === countryCode
-                    ? 'calendar__chip calendar__chip_active'
-                    : 'calendar__chip'
-                }
-                style={{ '--country-color': item.color }}
-                aria-pressed={item.code === countryCode}
-                onClick={() => setCountryCode(item.code)}
-              >
-                <span className="calendar__dot" aria-hidden="true" />
-                {item.name}
-              </button>
-            ))}
-          </div>
-          <label className={isOtherCountry ? 'calendar__more calendar__more_active' : 'calendar__more'}>
+        <div className="calendar__country-picker" role="group" aria-label="País">
+          {[DEFAULT_COUNTRY, ...pickedCountries].map((code) => {
+            const isFixed = code === DEFAULT_COUNTRY
+            const { name } = getCountry(code)
+            const classes = ['calendar__country']
+            if (code === countryCode) classes.push('calendar__country_active')
+            if (isFixed) classes.push('calendar__country_fixed')
+            return (
+              <div key={code} className={classes.join(' ')}>
+                <button
+                  type="button"
+                  className="calendar__country-button"
+                  aria-pressed={code === countryCode}
+                  onClick={() => setCountryCode(code)}
+                >
+                  {name}
+                </button>
+                {!isFixed && (
+                  <button
+                    type="button"
+                    className="calendar__country-remove"
+                    aria-label={`Remover ${name}`}
+                    title={`Remover ${name}`}
+                    onClick={() => handleRemoveCountry(code)}
+                  >
+                    <Icon name="close" size={14} />
+                  </button>
+                )}
+              </div>
+            )
+          })}
+          <label className="calendar__more">
             <span className="visually-hidden">Mais países</span>
             <Icon name="globe" size={18} className="calendar__more-icon" />
+            {/* volta sempre para "Mais países": o escolhido aparece ao lado do Brasil */}
             <select
-              className={
-                isOtherCountry
-                  ? 'calendar__select calendar__select_country calendar__select_active'
-                  : 'calendar__select calendar__select_country'
-              }
-              value={isOtherCountry ? countryCode : ''}
-              onChange={(evt) => evt.target.value && setCountryCode(evt.target.value)}
+              className="calendar__select calendar__select_country"
+              value=""
+              onChange={handleAddCountry}
             >
-              <option value="">Mais países</option>
-              {moreCountries.map((item) => (
-                <option key={item.code} value={item.code}>
-                  {item.name}
-                </option>
-              ))}
+              <option value="" disabled>
+                Mais países
+              </option>
+              {allCountries
+                .filter(({ code }) => code !== DEFAULT_COUNTRY && !pickedCountries.includes(code))
+                .map((item) => (
+                  <option key={item.code} value={item.code}>
+                    {item.name}
+                  </option>
+                ))}
             </select>
             <Icon name="chevron-down" size={16} className="calendar__more-arrow" />
           </label>
@@ -171,12 +214,15 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
         {typeFilters
           .filter((filter) => filter.visible)
           .map((filter) => (
-            <label key={filter.key} className="calendar__type">
+            <label
+              key={filter.key}
+              className={`calendar__type calendar__type_${filter.key}`}
+            >
               <input
                 className="calendar__checkbox"
                 type="checkbox"
-                checked={show[filter.key]}
-                onChange={(evt) => setShow({ ...show, [filter.key]: evt.target.checked })}
+                checked={!hiddenTypes.includes(filter.key)}
+                onChange={() => toggleType(filter.key)}
               />
               {filter.label}
             </label>

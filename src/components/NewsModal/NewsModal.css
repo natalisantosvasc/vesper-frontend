@@ -4,6 +4,10 @@
   border-top: 1px solid var(--color-border);
 }
 
+.news__empty {
+  color: var(--color-text);
+}
+
 .news__date {
   font-size: 14px;
   color: var(--color-text);

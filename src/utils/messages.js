@@ -1,5 +1,6 @@
 // Mensagens prontas para avisar clientes, funcionários e fornecedores.
-import { getBridgeDate, parseDate } from './dates.js'
+import { getBridge, getBridgeDate, parseDate } from './dates.js'
+import { getHolidayName, withArticle } from './holidayNames.js'
 import { describeWeek, getUsualHours } from './hours.js'
 
 const allAudiences = {
@@ -47,9 +48,7 @@ const bridgeOption = { value: 'bridge', label: 'Vamos emendar' }
 // Opções de cada data. Feriado na terça ou na quinta ganha "Vamos emendar".
 export function getStatusOptions(holiday) {
   const options = statusOptions[holiday.kind] ?? statusOptions.holiday
-  return holiday.kind === 'holiday' && getBridgeDate(holiday.date)
-    ? [...options, bridgeOption]
-    : options
+  return getBridge(holiday) ? [...options, bridgeOption] : options
 }
 
 // Qual opção já vem marcada: em feriado, segue o "Meu negócio"
@@ -85,30 +84,30 @@ function onDay(dateKey, lang, locale) {
 const closed = {
   pt: {
     clientes: (d) =>
-      `Olá! 😊\n\nAvisamos que ${d.name} não vai abrir ${d.onDate} (${d.holiday}).\n\nNos outros dias, atendemos normalmente ${d.week}.\n\nObrigado pela preferência!`,
+      `Olá! 😊\n\nAvisamos que ${d.name} não vai abrir ${d.onDate} (${d.holidayNote}).\n\nNos outros dias, atendemos normalmente ${d.week}.\n\nObrigado pela preferência!`,
     funcionarios: (d) =>
       `Oi, equipe! 👋\n\nLembrete: ${d.date} é ${d.holiday} e ${d.name} não vai abrir.\n\nSe a escala mudar, eu aviso por aqui. Bom descanso!`,
     fornecedores: (d) =>
-      `Olá!\n\nInformamos que ${d.name} não vai funcionar ${d.onDate} (${d.holiday}).\n\nPor favor, ajustem entregas e cobranças para outro dia. Nosso horário normal é ${d.week}.\n\nObrigado!`,
+      `Olá!\n\nInformamos que ${d.name} não vai funcionar ${d.onDate} (${d.holidayNote}).\n\nPor favor, ajustem entregas e cobranças para outro dia. Nosso horário normal é ${d.week}.\n\nObrigado!`,
     // prestadores de serviço e parcerias (página Parceiros, só em português)
     empresas: (d) =>
-      `Olá!\n\nInformamos que ${d.name} não vai funcionar ${d.onDate} (${d.holiday}).\n\nSe tivermos algo marcado para esse dia, podemos combinar outra data. Nosso horário normal é ${d.week}.\n\nObrigado!`,
+      `Olá!\n\nInformamos que ${d.name} não vai funcionar ${d.onDate} (${d.holidayNote}).\n\nSe tivermos algo marcado para esse dia, podemos combinar outra data. Nosso horário normal é ${d.week}.\n\nObrigado!`,
   },
   en: {
     clientes: (d) =>
-      `Hello! 😊\n\nPlease note that ${d.name} will be closed on ${d.date} (${d.holiday}).\n\nOn other days we are open as usual: ${d.week}.\n\nThank you!`,
+      `Hello! 😊\n\nPlease note that ${d.name} will be closed on ${d.date} (${d.holidayNote}).\n\nOn other days we are open as usual: ${d.week}.\n\nThank you!`,
     funcionarios: (d) =>
       `Hi, team! 👋\n\nReminder: ${d.date} is ${d.holiday} and ${d.name} will be closed.\n\nIf the schedule changes, I'll let you know here. Enjoy your day off!`,
     fornecedores: (d) =>
-      `Hello,\n\nPlease note that ${d.name} will be closed on ${d.date} (${d.holiday}).\n\nPlease reschedule deliveries and invoices to another day. Our regular hours are ${d.week}.\n\nThank you!`,
+      `Hello,\n\nPlease note that ${d.name} will be closed on ${d.date} (${d.holidayNote}).\n\nPlease reschedule deliveries and invoices to another day. Our regular hours are ${d.week}.\n\nThank you!`,
   },
   es: {
     clientes: (d) =>
-      `¡Hola! 😊\n\nLes informamos que ${d.name} no abrirá el ${d.date} (${d.holiday}).\n\nLos demás días atendemos normalmente ${d.week}.\n\n¡Gracias por su preferencia!`,
+      `¡Hola! 😊\n\nLes informamos que ${d.name} no abrirá el ${d.date} (${d.holidayNote}).\n\nLos demás días atendemos normalmente ${d.week}.\n\n¡Gracias por su preferencia!`,
     funcionarios: (d) =>
       `¡Hola, equipo! 👋\n\nRecordatorio: el ${d.date} es ${d.holiday} y ${d.name} no abrirá.\n\nSi cambia el turno, aviso por aquí. ¡Buen descanso!`,
     fornecedores: (d) =>
-      `¡Hola!\n\nLes informamos que ${d.name} no funcionará el ${d.date} (${d.holiday}).\n\nPor favor, ajusten entregas y cobros para otro día. Nuestro horario normal es ${d.week}.\n\n¡Gracias!`,
+      `¡Hola!\n\nLes informamos que ${d.name} no funcionará el ${d.date} (${d.holidayNote}).\n\nPor favor, ajusten entregas y cobros para otro día. Nuestro horario normal es ${d.week}.\n\n¡Gracias!`,
   },
 }
 
@@ -164,7 +163,7 @@ const templates = {
         clientes: (d) =>
           `Olá! 😊\n\nAvisamos que ${d.name} não vai abrir ${d.bothDays}, para emendar o feriado.\n\nDepois voltamos a atender normalmente, ${d.week}.\n\nObrigado pela preferência!`,
         funcionarios: (d) =>
-          `Oi, equipe! 👋\n\nBoa notícia: vamos emendar o feriado de ${d.holiday}! ${d.name} não vai abrir ${d.bothDays}.\n\nSe a escala mudar, eu aviso por aqui. Bom descanso!`,
+          `Oi, equipe! 👋\n\nBoa notícia: vamos emendar ${d.theDay}! ${d.name} não vai abrir ${d.bothDays}.\n\nSe a escala mudar, eu aviso por aqui. Bom descanso!`,
         fornecedores: (d) =>
           `Olá!\n\nInformamos que ${d.name} não vai funcionar ${d.bothDays}.\n\nPor favor, ajustem entregas e cobranças para outro dia. Nosso horário normal é ${d.week}.\n\nObrigado!`,
         empresas: (d) =>
@@ -182,7 +181,7 @@ const templates = {
         clientes: (d) =>
           `¡Hola! 😊\n\nLes informamos que ${d.name} no abrirá ${d.bothDays}, para hacer puente.\n\nDespués volvemos a atender normalmente, ${d.week}.\n\n¡Gracias por su preferencia!`,
         funcionarios: (d) =>
-          `¡Hola, equipo! 👋\n\nBuena noticia: ¡hacemos puente en ${d.holiday}! ${d.name} no abrirá ${d.bothDays}.\n\nSi cambia el turno, aviso por aquí. ¡Buen descanso!`,
+          `¡Hola, equipo! 👋\n\nBuena noticia: ¡hacemos puente por ${d.theHoliday}! ${d.name} no abrirá ${d.bothDays}.\n\nSi cambia el turno, aviso por aquí. ¡Buen descanso!`,
         fornecedores: (d) =>
           `¡Hola!\n\nLes informamos que ${d.name} no funcionará ${d.bothDays}.\n\nPor favor, ajusten entregas y cobros para otro día. Nuestro horario normal es ${d.week}.\n\n¡Gracias!`,
       },
@@ -190,13 +189,13 @@ const templates = {
     open: {
       pt: {
         clientes: (d) =>
-          `Olá! 😊\n\nNo feriado de ${d.holiday} (${d.date}), ${d.name} vai abrir ${d.openWay}, das ${d.opens} às ${d.closes}.\n\nTe esperamos!`,
+          `Olá! 😊\n\nN${d.theDay} (${d.date}), ${d.name} vai abrir ${d.openWay}, das ${d.opens} às ${d.closes}.\n\nTe esperamos!`,
         funcionarios: (d) =>
           `Oi, equipe! 👋\n\nLembrete: ${d.date} é ${d.holiday} e ${d.name} vai abrir, das ${d.opens} às ${d.closes}.\n\nVou confirmar a escala de quem trabalha nesse dia por aqui. Qualquer dúvida, me chamem!`,
         fornecedores: (d) =>
-          `Olá!\n\nInformamos que ${d.name} vai funcionar ${d.openWay} no feriado de ${d.holiday} (${d.date}), das ${d.opens} às ${d.closes}.\n\nEntregas podem ser feitas nesse horário.\n\nObrigado!`,
+          `Olá!\n\nInformamos que ${d.name} vai funcionar ${d.openWay} n${d.theDay} (${d.date}), das ${d.opens} às ${d.closes}.\n\nEntregas podem ser feitas nesse horário.\n\nObrigado!`,
         empresas: (d) =>
-          `Olá!\n\nInformamos que ${d.name} vai funcionar ${d.openWay} no feriado de ${d.holiday} (${d.date}), das ${d.opens} às ${d.closes}.\n\nSe precisarem falar com a gente, é só chamar nesse horário.\n\nObrigado!`,
+          `Olá!\n\nInformamos que ${d.name} vai funcionar ${d.openWay} n${d.theDay} (${d.date}), das ${d.opens} às ${d.closes}.\n\nSe precisarem falar com a gente, é só chamar nesse horário.\n\nObrigado!`,
       },
       en: {
         clientes: (d) =>
@@ -208,11 +207,11 @@ const templates = {
       },
       es: {
         clientes: (d) =>
-          `¡Hola! 😊\n\nEn el feriado de ${d.holiday} (${d.date}), ${d.name} abrirá ${d.openWay}, de ${d.opens} a ${d.closes}.\n\n¡Lo esperamos!`,
+          `¡Hola! 😊\n\nEn ${d.theDay} (${d.date}), ${d.name} abrirá ${d.openWay}, de ${d.opens} a ${d.closes}.\n\n¡Lo esperamos!`,
         funcionarios: (d) =>
           `¡Hola, equipo! 👋\n\nRecordatorio: el ${d.date} es ${d.holiday} y ${d.name} abrirá, de ${d.opens} a ${d.closes}.\n\nConfirmo por aquí quién trabaja ese día. ¡Cualquier duda, me avisan!`,
         fornecedores: (d) =>
-          `¡Hola!\n\nLes informamos que ${d.name} funcionará ${d.openWay} en el feriado de ${d.holiday} (${d.date}), de ${d.opens} a ${d.closes}.\n\nLas entregas se pueden hacer en ese horario.\n\n¡Gracias!`,
+          `¡Hola!\n\nLes informamos que ${d.name} funcionará ${d.openWay} en ${d.theDay} (${d.date}), de ${d.opens} a ${d.closes}.\n\nLas entregas se pueden hacer en ese horario.\n\n¡Gracias!`,
       },
     },
   },
@@ -221,11 +220,11 @@ const templates = {
     open: {
         pt: {
           clientes: (d) =>
-            `Olá! ✨\n\n${d.holiday} está chegando (${d.date}) e ${d.name} preparou tudo para você.\n\nEstamos abertos das ${d.opens} às ${d.closes}. Te esperamos!`,
+            `Olá! ✨\n\n${d.holidayStart} está chegando (${d.date}) e ${d.name} preparou tudo para você.\n\nEstamos abertos das ${d.opens} às ${d.closes}. Te esperamos!`,
           funcionarios: (d) =>
-            `Oi, equipe! 👋\n\n${d.holiday} é ${d.date}. Vamos reforçar estoque e atendimento nos dias anteriores.\n\nQualquer dúvida, me chamem!`,
+            `Oi, equipe! 👋\n\n${d.holidayStart} é ${d.date}. Vamos reforçar estoque e atendimento nos dias anteriores.\n\nQualquer dúvida, me chamem!`,
           fornecedores: (d) =>
-            `Olá!\n\nPor causa de ${d.holiday} (${d.date}), ${d.name} vai precisar reforçar os pedidos.\n\nPodemos conversar sobre quantidades e prazos de entrega?\n\nObrigado!`,
+            `Olá!\n\nPor causa ${d.ofHoliday} (${d.date}), ${d.name} vai precisar reforçar os pedidos.\n\nPodemos conversar sobre quantidades e prazos de entrega?\n\nObrigado!`,
         },
         en: {
           clientes: (d) =>
@@ -237,11 +236,11 @@ const templates = {
         },
         es: {
           clientes: (d) =>
-            `¡Hola! ✨\n\n${d.holiday} se acerca (${d.date}) y ${d.name} preparó todo para usted.\n\nEstamos abiertos de ${d.opens} a ${d.closes}. ¡Lo esperamos!`,
+            `¡Hola! ✨\n\n${d.holidayStart} se acerca (${d.date}) y ${d.name} preparó todo para usted.\n\nEstamos abiertos de ${d.opens} a ${d.closes}. ¡Lo esperamos!`,
           funcionarios: (d) =>
-            `¡Hola, equipo! 👋\n\n${d.holiday} es el ${d.date}. Vamos a reforzar stock y atención en los días anteriores.\n\n¡Cualquier duda, me avisan!`,
+            `¡Hola, equipo! 👋\n\n${d.holidayStart} es el ${d.date}. Vamos a reforzar stock y atención en los días anteriores.\n\n¡Cualquier duda, me avisan!`,
           fornecedores: (d) =>
-            `¡Hola!\n\nPor ${d.holiday} (${d.date}), ${d.name} necesitará reforzar los pedidos.\n\n¿Podemos hablar de cantidades y plazos de entrega?\n\n¡Gracias!`,
+            `¡Hola!\n\nPor ${d.theHoliday} (${d.date}), ${d.name} necesitará reforzar los pedidos.\n\n¿Podemos hablar de cantidades y plazos de entrega?\n\n¡Gracias!`,
         },
     },
   },
@@ -255,9 +254,29 @@ const openWay = {
 
 const joinWord = { pt: 'nem', en: 'and', es: 'ni' }
 
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
+function holidayName(holiday, lang) {
+  return getHolidayName(holiday, lang, spanishCountries.includes(holiday.countryCode))
+}
+
+// "the feast of Our Lady..." -> "(feast of Our Lady...)"
+function nameInParentheses(holiday, lang) {
+  const name = holidayName(holiday, lang)
+  return lang === 'en' ? name.replace(/^the /, '') : name
+}
+
+// "o feriado do Dia da Independência"
+function describeDay(name, lang) {
+  const { of } = withArticle(name, lang)
+  return lang === 'es' ? `el feriado ${of}` : `o feriado ${of}`
+}
+
 // "na segunda-feira, 8 de fevereiro, nem na terça-feira, 9 de fevereiro (Carnaval)"
 function bothDays(holiday, bridgeDate, lang, locale) {
-  const name = lang === 'en' ? holiday.name : holiday.localName
+  const name = nameInParentheses(holiday, lang)
   const holidayDay = `${onDay(holiday.date, lang, locale)} (${name})`
   const bridgeDay = onDay(bridgeDate, lang, locale)
   const [first, second] =
@@ -274,18 +293,25 @@ export function buildMessage({ holiday, business, audience, lang, status, hours 
     day: 'numeric',
     month: 'long',
   })
-  const bridgeDate = getBridgeDate(holiday.date)
+  const bridgeDate = getBridgeDate(holiday)
   // "especial" = diferente do horário normal daquele dia da semana
   const usual = getUsualHours(holiday.date, business)
   const isSpecialHours =
     !usual || hours.opensAt !== usual.opensAt || hours.closesAt !== usual.closesAt
+  const name = holidayName(holiday, lang)
+  const { of: ofHoliday, the: theHoliday } = withArticle(name, lang)
   const data = {
     name: business.name.trim() || fallbackName[lang],
-    // em inglês usamos o nome em inglês; nos outros, o nome local
-    holiday: lang === 'en' ? holiday.name : holiday.localName,
+    // nome da data no idioma da mensagem, sozinho e dentro das frases
+    holiday: name,
+    holidayNote: nameInParentheses(holiday, lang),
+    ofHoliday,
+    theHoliday,
+    holidayStart: capitalize(theHoliday),
+    theDay: describeDay(name, lang),
     date,
     // data no começo da frase: com letra maiúscula ("Sexta-feira, 25 de...")
-    dateStart: date.charAt(0).toUpperCase() + date.slice(1),
+    dateStart: capitalize(date),
     onDate: onDay(holiday.date, lang, locale),
     // emenda: os dois dias em ordem, com o nome do feriado no dia certo
     bothDays: bridgeDate ? bothDays(holiday, bridgeDate, lang, locale) : '',

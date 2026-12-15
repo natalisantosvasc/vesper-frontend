@@ -58,7 +58,6 @@
 }
 
 .month__day {
-  --day-color: var(--color-success);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -85,9 +84,9 @@
   color: var(--color-ink-soft);
 }
 
-/* fundo claro na cor do país */
-.month__day_holiday {
-  background: color-mix(in srgb, var(--day-color) 15%, white);
+/* fundo claro na cor do tipo de data (as mesmas cores dos filtros) */
+.month__day_national {
+  background: var(--color-success-tint);
 }
 
 .month__day_commercial {
@@ -104,44 +103,6 @@
 
 .month__day_today .month__number {
   font-weight: 700;
-}
-
-.month__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 16px;
-  font-size: 13px;
-  color: var(--color-muted);
-}
-
-.month__legend-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.month__legend-item::before {
-  content: '';
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-}
-
-.month__legend-item_holiday::before {
-  background: color-mix(in srgb, var(--color-success) 30%, white);
-}
-
-.month__legend-item_commercial::before {
-  background: var(--color-tint);
-}
-
-.month__legend-item_birthday::before {
-  background: var(--color-birthday-tint);
-}
-
-.month__legend-item_today::before {
-  border: 2px solid var(--color-primary);
 }
 
 @media (max-width: 767px) {

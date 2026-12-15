@@ -41,7 +41,7 @@
   box-shadow: var(--shadow);
 }
 
-.next-holiday__card_holiday {
+.next-holiday__card_national {
   --card-color: var(--color-success);
 }
 

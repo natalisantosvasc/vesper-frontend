@@ -26,40 +26,54 @@
   margin-bottom: 16px;
 }
 
-.calendar__countries {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* chip do país: borda na cor do país; quando escolhido, fica preenchido */
-.calendar__chip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border: 2px solid var(--country-color);
-  border-radius: 999px;
-  font-size: 15px;
+/* caixinha do país: azul, preenchida quando é o calendário aberto */
+.calendar__country {
+  position: relative;
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+  color: var(--color-primary);
   background: var(--color-white);
   transition: background 0.2s, color 0.2s;
 }
 
-.calendar__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--country-color);
-}
-
-.calendar__chip_active {
-  font-weight: 600;
+.calendar__country_active {
   color: var(--color-white);
-  background: var(--country-color);
+  background: var(--color-primary);
 }
 
-.calendar__chip_active .calendar__dot {
-  background: var(--color-white);
+.calendar__country-button {
+  min-height: 42px;
+  padding: 0 34px 0 18px;
+  border: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+}
+
+/* o Brasil é fixo: não tem o "x" */
+.calendar__country_fixed .calendar__country-button {
+  padding: 0 18px;
+}
+
+/* "x" no canto de cima, à direita */
+.calendar__country-remove {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  background: none;
+}
+
+.calendar__country-remove:hover {
+  background: rgb(0 0 0 / 12%);
 }
 
 .calendar__controls {
@@ -91,17 +105,17 @@
   color: var(--color-primary);
 }
 
-/* "Mais países": mesmo formato dos botões de país, com globo e setinha */
+/* "Mais países": mesmo formato das caixinhas de país, com globo e setinha */
 .calendar__select_country {
   /* largura fixa: sem isso o seletor fica do tamanho do nome de país mais longo */
-  width: 210px;
+  width: 180px;
   max-width: 100%;
   text-overflow: ellipsis;
   height: auto;
-  min-height: 42px;
+  min-height: 46px;
   padding: 0 40px 0 40px;
-  border: 2px solid var(--color-primary);
-  border-radius: 999px;
+  border: 2px dashed var(--color-primary);
+  border-radius: 12px;
   font: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -128,16 +142,6 @@
 
 .calendar__more-arrow {
   right: 16px;
-}
-
-/* país escolhido na lista: preenchido, igual ao botão ativo */
-.calendar__more_active {
-  color: var(--color-white);
-}
-
-.calendar__more_active .calendar__select_country {
-  color: var(--color-white);
-  background: var(--color-primary);
 }
 
 .calendar__select_country option {
@@ -181,12 +185,24 @@
   padding: 4px 14px;
   border-radius: 999px;
   font-size: 14px;
+  --type-color: var(--color-primary);
   background: var(--color-tint);
   cursor: pointer;
 }
 
 .calendar__checkbox {
-  accent-color: var(--color-primary);
+  accent-color: var(--type-color);
+}
+
+/* cada tipo de data tem a sua cor, a mesma no mês e nos cartões */
+.calendar__type_national {
+  --type-color: var(--color-success);
+  background: var(--color-success-tint);
+}
+
+.calendar__type_birthday {
+  --type-color: var(--color-birthday);
+  background: var(--color-birthday-tint);
 }
 
 .calendar__error {
@@ -208,6 +224,7 @@
 .calendar__list-view {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 48px;
   transition: opacity 0.25s ease;
 }
@@ -271,23 +288,6 @@
 
   .calendar__title {
     font-size: 32px;
-  }
-
-  /* chips de país rolam para o lado no celular */
-  .calendar__country-picker {
-    width: 100%;
-  }
-
-  .calendar__countries {
-    width: calc(100% + var(--page-padding) * 2);
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: 0 calc(var(--page-padding) * -1);
-    padding: 0 var(--page-padding) 4px;
-  }
-
-  .calendar__chip {
-    flex-shrink: 0;
   }
 
   .calendar__team {

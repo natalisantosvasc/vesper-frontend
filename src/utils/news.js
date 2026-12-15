@@ -10,32 +10,19 @@ import {
 import { readFromStorage, saveToStorage } from './download.js'
 
 // action.to = página que abre; sem "to", o botão abre o Meu negócio
-export const news = [
-  {
-    id: 'mensagens-parceiros',
-    date: '2026-12-15',
-    title: 'Mensagens para parceiros',
-    text: 'Escreva para fornecedores, clientes e prestadores de serviço em poucos cliques.',
-    action: { label: 'Experimentar', to: '/parceiros' },
-  },
-  {
-    id: 'modelo-planilha',
-    date: '2026-12-15',
-    title: 'Aniversários por planilha',
-    text: 'Veja o modelo, baixe, preencha e envie os aniversários da equipe de uma vez.',
-    action: { label: 'Adicionar equipe' },
-  },
-  {
-    id: 'horarios-separados',
-    date: '2026-12-15',
-    title: 'Horários separados',
-    text: 'Defina um horário para a semana, outro para o fim de semana e outro para os feriados.',
-    action: { label: 'Configurar' },
-  },
-]
+//
+// Vazia de propósito: o Vésper ainda não foi lançado. Exemplo de item:
+// {
+//   id: 'nome-da-novidade',
+//   date: '2027-01-15',
+//   title: 'Título curto',
+//   text: 'O que mudou e como usar.',
+//   action: { label: 'Cadastrar equipe' },
+// }
+export const news = []
 
 export function markNewsAsSeen() {
-  saveToStorage(NEWS_STORAGE_KEY, news[0].id)
+  saveToStorage(NEWS_STORAGE_KEY, news[0]?.id ?? '')
 }
 
 // Quantas novidades a pessoa ainda não viu.

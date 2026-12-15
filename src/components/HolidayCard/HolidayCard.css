@@ -1,6 +1,6 @@
 /* Bloco "holiday-card" (cartão de cada data no Calendário) */
 .holiday-card {
-  --card-color: var(--country-color, var(--color-success));
+  --card-color: var(--color-success);
   display: flex;
   flex-direction: column;
   gap: 4px;

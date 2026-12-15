@@ -1,6 +1,7 @@
 // Busca feriados na API pública Nager.Date (gratuita, sem chave).
 // Documentação: https://date.nager.at/Api
 import { HOLIDAYS_API_URL, REQUEST_TIMEOUT_MS } from './constants.js'
+import { toDateKey } from './dates.js'
 
 function checkResponse(res) {
   if (res.ok) {
@@ -50,6 +51,7 @@ function fetchHolidays(year, countryCode) {
           countryCode: holiday.countryCode,
           types: holiday.types,
           kind: 'holiday',
+          scope: 'national',
         })),
     )
 }
@@ -66,8 +68,3 @@ export function getUpcomingHolidays(countryCode, today = new Date()) {
   })
 }
 
-function toDateKey(date) {
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${date.getFullYear()}-${month}-${day}`
-}
