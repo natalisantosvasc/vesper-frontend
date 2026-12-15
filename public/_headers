@@ -1,0 +1,9 @@
+# Proteções que a Cloudflare envia junto com todas as páginas.
+# Se uma API nova for usada, o endereço dela precisa entrar no "connect-src".
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://date.nager.at https://geocoding-api.open-meteo.com https://api.open-meteo.com https://brasilapi.com.br; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=15552000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

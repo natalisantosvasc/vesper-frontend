@@ -21,7 +21,7 @@ Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end
 - **Clima:** previsão de 7 dias com dicas feitas para o tipo de negócio (restaurante, salão, loja...) e para o jeito de atender (no local, delivery, visitas, mesas ao ar livre ou on-line) quando há chuva, calor ou frio. Ao digitar a cidade, aparece uma lista de sugestões com estado e país para escolher a cidade certa.
 - **Parceiros:** consulta do CNPJ de fornecedores, prestadores de serviço e outras empresas, com validação do número (inclusive o CNPJ com letras), situação da empresa (ativa ou não) e lista de parceiros salvos.
 - **Meu negócio:** nome, tipo, cidade e horários do negócio (segunda a sexta, fim de semana e feriados), usados nas mensagens e no clima.
-- **Privacidade:** os dados ficam salvos só no navegador de cada pessoa (localStorage), com opção de baixar e restaurar uma cópia em arquivo `.json`. A página inicial tem o passo a passo para levar os dados para outro navegador ou aparelho.
+- **Privacidade:** os dados ficam salvos só no navegador de cada pessoa (localStorage); só a cidade (Open-Meteo) e o CNPJ digitado (BrasilAPI) são enviados para as consultas. Há opção de baixar e restaurar uma cópia em arquivo `.json`. A página inicial tem o passo a passo para levar os dados para outro navegador ou aparelho.
 
 ## APIs usadas
 
@@ -32,6 +32,12 @@ Todas são gratuitas e não precisam de chave.
 | [Nager.Date](https://date.nager.at) | Feriados nacionais de cada país |
 | [Open-Meteo](https://open-meteo.com) | Busca de cidades e previsão do tempo |
 | [BrasilAPI](https://brasilapi.com.br) | Dados do CNPJ na Receita Federal |
+
+## Segurança
+
+- Sem login, sem senhas e sem chaves de API no código.
+- Arquivos enviados (planilha e cópia dos dados) são conferidos campo por campo.
+- Cabeçalhos de proteção no arquivo `public/_headers`: o site só roda código próprio, só conversa com as APIs da lista e não abre dentro de outros sites.
 
 ## Tecnologias
 

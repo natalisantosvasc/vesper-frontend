@@ -38,8 +38,8 @@ function DataBackup({ onRestore, isLarge = false }) {
     <div className={isLarge ? 'backup backup_large' : 'backup'}>
       {!isLarge && (
         <p className="backup__privacy">
-          <Icon name="lock" size={18} /> Seus dados ficam salvos só neste navegador. Eles não vão
-          para nenhum servidor.
+          <Icon name="lock" size={18} /> Seus dados ficam salvos só neste navegador. Para fazer as
+          consultas, só a cidade (clima) e o CNPJ digitado são enviados.
         </p>
       )}
       <div className="backup__actions">
