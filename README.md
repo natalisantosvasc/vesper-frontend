@@ -17,9 +17,9 @@ Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end
   - Visão **Mês**, com a grade do mês e os cartões das datas.
   - Visão **Ano**, com as próximas datas primeiro e depois as que já passaram, 3 de cada vez, no botão "Mostrar mais".
   - Filtros por ano e tipo de data.
-- **Mensagens prontas:** textos para clientes, funcionários e fornecedores em português, inglês e espanhol, com as opções "Vamos abrir", "Não vamos abrir", "Vamos emendar" e horário especial no dia. Dá para copiar o texto ou enviar direto pelo WhatsApp.
+- **Mensagens prontas:** textos para clientes, funcionários e fornecedores em português, inglês e espanhol, com as opções "Vamos abrir", "Não vamos abrir", "Vamos emendar" e horário especial no dia. Festas e startups têm textos próprios, que falam em "atender" no lugar de "abrir". Dá para copiar o texto ou enviar direto pelo WhatsApp.
 - **Aniversários da equipe:** cadastro manual ou por planilha CSV, com modelo para visualizar e baixar.
-- **Clima:** previsão de 7 dias com dicas feitas para o tipo de negócio (restaurante, salão, loja, festas e recreação...) e para o jeito de atender (no local, delivery, visitas, mesas ao ar livre ou on-line) quando há chuva, calor ou frio. Ao digitar a cidade, aparece uma lista de sugestões com estado e país para escolher a cidade certa.
+- **Clima:** previsão de 7 dias com dicas feitas para o tipo de negócio (restaurante, salão, loja, festas e recreação, startup...) e para o jeito de atender (no local, delivery, visitas, mesas ao ar livre ou on-line) quando há chuva, calor ou frio. Ao digitar a cidade, aparece uma lista de sugestões com estado e país para escolher a cidade certa.
 - **Parceiros:** consulta do CNPJ de fornecedores, prestadores de serviço e outras empresas, com validação do número (inclusive o CNPJ com letras), situação da empresa (ativa ou não), lista de parceiros salvos e mensagens prontas para fornecedores, prestadores de serviço, clientes e parcerias (orçamento, dados da nota fiscal, proposta de parceria e aviso do próximo feriado).
 - **Meu negócio:** nome, tipo, cidade e horários do negócio (segunda a sexta, fim de semana e feriados), usados nas mensagens e no clima.
 - **Tela clara ou escura:** botão com sol e lua no topo; a escolha fica salva no navegador.

@@ -15,6 +15,7 @@ export const businessTypes = [
   { value: 'farmacia', label: 'Farmácia ou drogaria' },
   { value: 'domicilio', label: 'Serviços na casa do cliente (reformas, limpeza, manutenção)' },
   { value: 'eventos', label: 'Festas, eventos e recreação (pintura facial, decoração, buffet)' },
+  { value: 'tecnologia', label: 'Startup, tecnologia ou agência' },
   { value: 'escritorio', label: 'Escritório ou serviço com hora marcada' },
   { value: 'outro', label: 'Outro' },
 ]

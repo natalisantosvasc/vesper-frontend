@@ -2,6 +2,7 @@
 import { getBridge, getBridgeDate, parseDate } from './dates.js'
 import { getHolidayName, withArticle } from './holidayNames.js'
 import { describeWeek, getUsualHours } from './hours.js'
+import { buildServiceMessage, isServiceType } from './serviceMessages.js'
 
 const allAudiences = {
   clientes: 'Clientes',
@@ -45,9 +46,15 @@ const statusOptions = {
 
 const bridgeOption = { value: 'bridge', label: 'Vamos emendar' }
 
+// festas e startups não "abrem": elas atendem
+const serviceLabels = { open: 'Vamos atender', closed: 'Não vamos atender' }
+
 // Opções de cada data. Feriado na terça ou na quinta ganha "Vamos emendar".
-export function getStatusOptions(holiday) {
-  const options = statusOptions[holiday.kind] ?? statusOptions.holiday
+export function getStatusOptions(holiday, business) {
+  let options = statusOptions[holiday.kind] ?? statusOptions.holiday
+  if (isServiceType(business?.type)) {
+    options = options.map((item) => ({ ...item, label: serviceLabels[item.value] ?? item.label }))
+  }
   return getBridge(holiday) ? [...options, bridgeOption] : options
 }
 
@@ -325,7 +332,10 @@ export function buildMessage({ holiday, business, audience, lang, status, hours 
   }
   const byStatus = templates[kind]
   const chosen = byStatus[status] ? status : getStatusOptions(holiday)[0].value
-  return byStatus[chosen][lang][audience](data)
+  return (
+    buildServiceMessage({ type: business.type, kind, status: chosen, lang, audience, data }) ??
+    byStatus[chosen][lang][audience](data)
+  )
 }
 
 export function whatsappLink(text) {

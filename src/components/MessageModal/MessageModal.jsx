@@ -18,7 +18,7 @@ import './MessageModal.css'
 function MessageModal({ holiday, business, onOpenBusiness, onClose }) {
   const audiences = getAudiences(holiday.kind)
   const [audience, setAudience] = useState(audiences[0].value)
-  const statusOptions = getStatusOptions(holiday)
+  const statusOptions = getStatusOptions(holiday, business)
   const [status, setStatus] = useState(() => getDefaultStatus(holiday, business))
   const [lang, setLang] = useState(() => languageForCountry(business.countryCode))
   // horário daquele dia: começa com o do "Meu negócio" (semana, fim de semana
