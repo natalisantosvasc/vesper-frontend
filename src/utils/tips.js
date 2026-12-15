@@ -16,6 +16,7 @@ const commercialTips = {
   saude: 'Data comercial: avise os pacientes se os horários mudarem nesses dias.',
   farmacia: 'Data comercial: monte kits de presente com perfumaria e cuidados pessoais.',
   domicilio: 'Data comercial: organize a agenda, porque muita gente quer a casa pronta antes da data.',
+  eventos: 'Data comercial: divulgue pacotes e abra a agenda cedo, porque essas datas enchem rápido.',
   escritorio: 'Data comercial: avise os clientes sobre prazos e horários nesses dias.',
   outro: 'Data comercial: prepare-se para mais procura e divulgue suas ofertas com antecedência.',
 }
@@ -33,6 +34,7 @@ const soonTips = {
   saude: 'Falta menos de uma semana: remarque os atendimentos do feriado e avise os pacientes.',
   farmacia: 'Falta menos de uma semana: confirme o horário, a escala e os itens mais procurados.',
   domicilio: 'Falta menos de uma semana: remarque as visitas do feriado e avise os clientes.',
+  eventos: 'Falta menos de uma semana: confirme endereço, horário e materiais das festas marcadas.',
   escritorio: 'Falta menos de uma semana: avise os prazos e o horário de atendimento.',
   outro: 'Falta menos de uma semana: confirme os horários e avise os clientes.',
 }

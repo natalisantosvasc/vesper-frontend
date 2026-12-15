@@ -6,7 +6,7 @@
 .about__content {
   display: flex;
   align-items: center;
-  gap: 48px;
+  gap: 40px;
   max-width: var(--page-width);
   margin: 0 auto;
   padding: 64px var(--page-padding);
@@ -14,8 +14,8 @@
 
 .about__photo-frame {
   flex-shrink: 0;
-  width: 200px;
-  height: 200px;
+  width: 144px;
+  height: 144px;
   overflow: hidden;
   border-radius: 50%;
 }
@@ -67,8 +67,8 @@
   }
 
   .about__photo-frame {
-    width: 140px;
-    height: 140px;
+    width: 112px;
+    height: 112px;
   }
 
   .about__title {
