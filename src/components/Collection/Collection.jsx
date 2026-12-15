@@ -1,12 +1,15 @@
 import './Collection.css'
 
-// Números contados no código em dezembro de 2026 (107 mensagens, 115 dicas, 3.844 cidades).
+// Números contados no código em dezembro de 2026: 107 modelos, 115 dicas e 3.844 cidades.
+// Mensagens: 3.325 textos diferentes em 2026 e 3.418 em 2027, juntando os feriados nacionais
+// e as datas comerciais de Brasil, Estados Unidos, Portugal, Argentina e México com o público,
+// a situação (abre, fecha, emenda), o idioma e o tipo de negócio.
 // Se os textos mudarem, conte de novo antes de atualizar.
 const numbers = [
   {
-    value: '+100',
-    label: 'modelos de mensagem',
-    text: 'Para clientes, equipe, fornecedores e parceiros.',
+    value: '+3.000',
+    label: 'mensagens diferentes por ano',
+    text: 'Mais de 100 modelos, que mudam com a data, o público, o idioma e o negócio.',
   },
   {
     value: '+100',
