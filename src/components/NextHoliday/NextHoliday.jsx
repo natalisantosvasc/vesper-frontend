@@ -73,7 +73,7 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
               </p>
               <p className="next-holiday__countdown">{countdownText(daysUntil(nextDate.date))}</p>
               <p className="next-holiday__tip">
-                {getHolidayTip(nextDate, daysUntil(nextDate.date), null, business.type)}
+                {getHolidayTip(nextDate, daysUntil(nextDate.date), null, business)}
               </p>
               <button
                 type="button"

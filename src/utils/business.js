@@ -11,7 +11,8 @@ export const businessTypes = [
   { value: 'mercado', label: 'Mercado, açougue ou conveniência' },
   { value: 'loja', label: 'Loja de roupas, calçados ou acessórios' },
   { value: 'beleza', label: 'Salão, barbearia ou estética' },
-  { value: 'saude', label: 'Clínica, consultório ou farmácia' },
+  { value: 'saude', label: 'Clínica ou consultório' },
+  { value: 'farmacia', label: 'Farmácia ou drogaria' },
   { value: 'domicilio', label: 'Serviços na casa do cliente (reformas, limpeza, manutenção)' },
   { value: 'escritorio', label: 'Escritório ou serviço com hora marcada' },
   { value: 'outro', label: 'Outro' },
@@ -23,7 +24,17 @@ export const serviceModes = [
   { value: 'delivery', label: 'Delivery' },
   { value: 'visita', label: 'Na casa do cliente' },
   { value: 'externa', label: 'Mesas ao ar livre' },
+  { value: 'online', label: 'On-line' },
 ]
+
+// Escolhe a dica do tipo de negócio. Se ela tiver duas versões, usa "local" para quem
+// recebe clientes e "away" para quem não recebe (só delivery, visitas ou on-line).
+export function pickTip(tips, business) {
+  const tip = tips[business.type] ?? tips.outro
+  if (typeof tip === 'string') return tip
+  const receivesClients = ['local', 'externa'].some((mode) => business.serviceModes.includes(mode))
+  return receivesClients ? tip.local : tip.away
+}
 
 // tipos da primeira versão do Vésper -> tipos novos (para quem já tinha salvo)
 const oldTypes = { comercio: 'loja', servicos: 'escritorio', alimentacao: 'restaurante' }

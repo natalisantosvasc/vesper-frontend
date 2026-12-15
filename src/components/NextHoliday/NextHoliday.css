@@ -66,17 +66,6 @@
   background: color-mix(in srgb, var(--card-color) 15%, transparent);
 }
 
-.next-holiday__badge {
-  position: absolute;
-  top: 32px;
-  right: 24px;
-  padding: 2px 12px;
-  border-radius: 14px;
-  font-size: 13px;
-  color: var(--color-text);
-  background: var(--color-tint);
-}
-
 .next-holiday__label {
   font-size: 13px;
   font-weight: 600;

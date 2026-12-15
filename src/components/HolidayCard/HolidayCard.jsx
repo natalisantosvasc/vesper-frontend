@@ -32,7 +32,7 @@ function HolidayCard({ holiday, onCreateMessage }) {
         {formatDate(holiday.date)} · {weekdayName(holiday.date)} ·{' '}
         <span className="holiday-card__countdown">{countdownText(days)}</span>
       </p>
-      {!isPast && <p className="holiday-card__tip">{getHolidayTip(holiday, days, bridge, business.type)}</p>}
+      {!isPast && <p className="holiday-card__tip">{getHolidayTip(holiday, days, bridge, business)}</p>}
       {!isPast && (
         <button
           type="button"

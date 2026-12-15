@@ -1,4 +1,4 @@
-/* Preloader básico (gira) para funcionar já; a Nátali pode redesenhar. */
+/* Bloco "preloader": círculo que gira enquanto a API responde. */
 .preloader {
   display: flex;
   justify-content: center;

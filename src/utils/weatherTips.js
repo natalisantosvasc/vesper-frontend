@@ -1,4 +1,5 @@
 import { daysUntil, weekdayName } from './dates.js'
+import { pickTip } from './business.js'
 import { COLD_LIMIT, HOT_LIMIT, RAIN_LIMIT } from './constants.js'
 
 // "hoje", "amanhã" ou o dia da semana ("sábado")
@@ -22,67 +23,138 @@ function capitalize(text) {
 }
 
 // O que fazer em cada tempo, conforme o que o negócio faz.
+// Quando a dica muda para quem não recebe clientes no local, ela tem duas versões:
+// "local" (recebe clientes) e "away" (só delivery, visitas ou on-line).
 const typeTips = {
   rain: {
-    restaurante: 'reforce o delivery e deixe um tapete na entrada para ninguém escorregar',
-    padaria: 'prepare mais pedidos para retirar e café para viagem',
-    mercado: 'deixe guarda-chuvas, capas e itens de última hora perto do caixa',
-    loja: 'a rua esvazia com chuva: aposte em vendas pelo WhatsApp e pelas redes',
+    restaurante: {
+      local: 'o movimento pode cair: ajuste as compras e deixe um tapete na entrada para ninguém escorregar',
+      away: 'adiante os preparos e use embalagens que aguentem a umidade',
+    },
+    padaria: {
+      local: 'prepare mais pedidos para retirar e café para viagem',
+      away: 'adiante as encomendas e use embalagens que aguentem a umidade',
+    },
+    mercado: {
+      local: 'deixe guarda-chuvas, capas e itens de última hora perto do caixa',
+      away: 'separe os pedidos mais cedo e proteja as embalagens da chuva',
+    },
+    loja: {
+      local: 'a rua esvazia com chuva: aposte em vendas pelo WhatsApp e pelas redes',
+      away: 'com mais gente em casa, aproveite para mostrar novidades no WhatsApp e nas redes',
+    },
     beleza: 'confirme os horários na véspera, porque chuva costuma causar faltas',
-    saude: 'confirme as consultas na véspera e ofereça remarcar sem custo',
+    saude: {
+      local: 'confirme os atendimentos na véspera e ofereça remarcar sem custo',
+      away: 'confirme os atendimentos na véspera e deixe uma folga entre eles',
+    },
+    farmacia: {
+      local: 'deixe guarda-chuvas e lenços perto do caixa e um tapete na entrada',
+      away: 'separe os pedidos mais cedo e proteja as embalagens da chuva',
+    },
     domicilio: 'confirme as visitas na véspera e proteja ferramentas e materiais',
-    escritorio: 'ofereça atendimento on-line para quem preferir não sair de casa',
-    outro: 'avise os clientes e deixe guarda-chuvas na entrada',
+    escritorio: {
+      local: 'ofereça atendimento on-line para quem preferir não sair de casa',
+      away: 'confirme os horários marcados e tenha um plano B se a internet cair',
+    },
+    outro: {
+      local: 'avise os clientes e deixe um lugar para os guarda-chuvas na entrada',
+      away: 'avise os clientes se algum prazo puder mudar',
+    },
   },
   hot: {
     restaurante: 'reforce bebidas geladas, sucos e pratos leves',
     padaria: 'destaque sucos, sorvetes e salgados leves, e cuidado com doces que derretem',
     mercado: 'reforce gelo, água e bebidas geladas',
-    loja: 'destaque roupas leves e acessórios de verão na vitrine',
-    beleza: 'climatize o espaço e ofereça água a quem chegar',
-    saude: 'deixe água na recepção e lembre os pacientes de se hidratarem',
+    loja: {
+      local: 'destaque roupas leves e acessórios de verão na vitrine',
+      away: 'destaque roupas leves e acessórios de verão nas suas publicações',
+    },
+    beleza: {
+      local: 'climatize o espaço e ofereça água a quem chegar',
+      away: 'guarde os produtos longe do sol e do calor',
+    },
+    saude: {
+      local: 'deixe água na recepção e lembre os pacientes de se hidratarem',
+      away: 'lembre os pacientes de se hidratarem',
+    },
+    farmacia: 'destaque protetor solar, repelente e soro, e guarde os remédios longe do calor',
     domicilio: 'leve água e deixe o serviço mais pesado para longe do horário mais quente',
-    escritorio: 'mantenha o ambiente fresco e ofereça água a quem vier',
-    outro: 'reforce a ventilação do espaço e ofereça água',
+    escritorio: {
+      local: 'mantenha o ambiente fresco e ofereça água a quem vier',
+      away: 'deixe o seu espaço de trabalho ventilado',
+    },
+    outro: {
+      local: 'deixe o espaço ventilado e ofereça água a quem chegar',
+      away: 'guarde produtos e materiais longe do sol e do calor',
+    },
   },
   cold: {
     restaurante: 'aposte em sopas, caldos e bebidas quentes',
     padaria: 'reforce café, chocolate quente e pães saindo do forno',
     mercado: 'destaque itens para sopa, chás e bebidas quentes',
-    loja: 'coloque casacos, malhas e acessórios de frio na vitrine',
-    beleza: 'ofereça chá ou café e deixe o espaço aquecido',
-    saude: 'reforce na recepção os cuidados contra gripes e resfriados',
+    loja: {
+      local: 'coloque casacos, malhas e acessórios de frio na vitrine',
+      away: 'destaque casacos, malhas e acessórios de frio nas suas publicações',
+    },
+    beleza: {
+      local: 'ofereça chá ou café e deixe o espaço aquecido',
+      away: 'divulgue cuidados com a pele e o cabelo para os dias frios',
+    },
+    saude: {
+      local: 'reforce na recepção os cuidados contra gripes e resfriados',
+      away: 'lembre os pacientes dos cuidados contra gripes e resfriados',
+    },
+    farmacia: 'reforce vitaminas, pastilhas, hidratantes e itens para gripes e resfriados',
     domicilio: 'marque os serviços externos nos horários mais quentes do dia',
-    escritorio: 'ofereça café e chá a quem vier ao escritório',
-    outro: 'ofereça bebidas quentes e deixe o espaço aconchegante',
+    escritorio: {
+      local: 'ofereça café e chá a quem vier ao escritório',
+      away: 'deixe o seu espaço de trabalho aquecido',
+    },
+    outro: {
+      local: 'ofereça bebidas quentes e deixe o espaço aconchegante',
+      away: 'divulgue o que combina com os dias frios',
+    },
   },
   calm: {
-    restaurante: 'bom momento para mesas na calçada e promoções de fim de tarde',
-    padaria: 'aproveite para caprichar na vitrine e vender na porta',
+    restaurante: 'bom momento para testar uma promoção ou um prato novo',
+    padaria: {
+      local: 'aproveite para caprichar na vitrine e vender na porta',
+      away: 'aproveite para divulgar encomendas e novidades',
+    },
     mercado: 'bom momento para receber os fornecedores e repor o estoque',
-    loja: 'aproveite o movimento na rua para ações na calçada',
+    loja: {
+      local: 'aproveite o movimento na rua para ações na calçada',
+      away: 'bom momento para adiantar envios e mostrar novidades nas redes',
+    },
     beleza: 'bom momento para divulgar os horários livres da semana',
-    saude: 'aproveite para encaixar consultas e exames',
+    saude: 'aproveite para encaixar novos atendimentos',
+    farmacia: 'bom momento para conferir as validades e repor o estoque',
     domicilio: 'ótimo para adiantar os serviços externos',
-    escritorio: 'bom momento para visitas e reuniões presenciais',
-    outro: 'bom momento para ações na calçada e entregas sem atraso',
+    escritorio: {
+      local: 'bom momento para visitas e reuniões presenciais',
+      away: 'bom momento para adiantar prazos e entregas',
+    },
+    outro: {
+      local: 'bom momento para atrair quem passa na rua',
+      away: 'bom momento para adiantar prazos e entregas',
+    },
   },
 }
 
 // Dica extra conforme o jeito de atender ("Como você atende?").
 const modeTips = {
   rain: {
-    delivery: 'combine prazos maiores com os entregadores',
+    delivery: 'combine prazos maiores para as entregas',
     externa: 'cubra ou recolha as mesas de fora',
     visita: 'avise que as visitas podem atrasar um pouco',
   },
   hot: {
-    delivery: 'use bolsas térmicas nas entregas',
+    delivery: 'evite entregas no horário mais quente',
     externa: 'garanta sombra nas mesas de fora',
     visita: 'leve água e protetor solar para as visitas',
   },
   cold: {
-    delivery: 'embale bem para tudo chegar quentinho',
     externa: 'ofereça mantas ou leve as mesas para dentro',
   },
   calm: {
@@ -90,16 +162,37 @@ const modeTips = {
   },
 }
 
+// Em alguns negócios a dica de entrega é outra (roupa não precisa chegar quentinha).
+const deliveryTips = {
+  hot: {
+    restaurante: 'use bolsas térmicas nas entregas',
+    padaria: 'use bolsas térmicas nas entregas',
+    mercado: 'use bolsas térmicas para os itens gelados',
+    farmacia: 'use bolsas térmicas para os itens que precisam de refrigeração',
+  },
+  cold: {
+    restaurante: 'embale bem para tudo chegar quentinho',
+    padaria: 'embale bem para tudo chegar quentinho',
+  },
+}
+
+function getModeTip(weather, mode, type) {
+  // quem já vai à casa do cliente recebe isso na dica do tipo
+  if (mode === 'visita' && type === 'domicilio') return null
+  const deliveryTip = mode === 'delivery' ? deliveryTips[weather]?.[type] : null
+  return deliveryTip ?? modeTips[weather][mode]
+}
+
 // Junta a dica do tipo com as dicas do jeito de atender, em frases.
 function actions(weather, business) {
-  const list = [typeTips[weather][business.type] ?? typeTips[weather].outro]
-  business.serviceModes.forEach((mode) => {
-    // quem já vai à casa do cliente recebe isso na dica do tipo
-    if (mode === 'visita' && business.type === 'domicilio') return
-    const tip = modeTips[weather][mode]
-    if (tip) list.push(tip)
-  })
-  return list.map((text) => `${capitalize(text)}.`).join(' ')
+  const list = [
+    pickTip(typeTips[weather], business),
+    ...business.serviceModes.map((mode) => getModeTip(weather, mode, business.type)),
+  ]
+  return list
+    .filter(Boolean)
+    .map((text) => `${capitalize(text)}.`)
+    .join(' ')
 }
 
 // Dicas para o negócio conforme a previsão (regras simples, sem IA).
