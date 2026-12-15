@@ -1,0 +1,10 @@
+{
+  // Publicação na Cloudflare: envia a pasta dist, gerada pelo "npm run build".
+  "name": "vesper-frontend",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Abrir /calendario direto (ou dar F5) também carrega o app, sem erro 404.
+    "not_found_handling": "single-page-application"
+  }
+}
