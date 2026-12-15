@@ -21,7 +21,7 @@ Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end
 - **Clima:** previsão de 7 dias com dicas feitas para o tipo de negócio (restaurante, salão, loja...) e para o jeito de atender (delivery, mesas ao ar livre, visitas) quando há chuva, calor ou frio. Ao digitar a cidade, aparece uma lista de sugestões com estado e país para escolher a cidade certa.
 - **Parceiros:** consulta do CNPJ de fornecedores, prestadores de serviço e outras empresas, com validação do número (inclusive o CNPJ com letras), situação da empresa (ativa ou não) e lista de parceiros salvos.
 - **Meu negócio:** nome, tipo, cidade e horário do negócio, usados nas mensagens e no clima.
-- **Privacidade:** os dados ficam salvos só no navegador de cada pessoa (localStorage), com opção de baixar e restaurar uma cópia em arquivo `.json`.
+- **Privacidade:** os dados ficam salvos só no navegador de cada pessoa (localStorage), com opção de baixar e restaurar uma cópia em arquivo `.json`. A página inicial tem o passo a passo para levar os dados para outro navegador ou aparelho.
 
 ## APIs usadas
 
@@ -73,6 +73,5 @@ Outros comandos:
 
 ## Próximos passos
 
-- Login com a conta do [Orbix](https://orbixapp.co), para os dados ficarem salvos em qualquer aparelho
 - Feriados estaduais e municipais
 - Lembretes antes de cada data
