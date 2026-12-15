@@ -54,10 +54,46 @@
   background: var(--color-primary);
 }
 
+/* sininho de novidades: no computador fica depois do menu */
+.header__news {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  order: 1;
+  width: 44px;
+  height: 44px;
+  margin-left: -16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-ink);
+  background: none;
+}
+
+.header__news:hover {
+  color: var(--color-primary);
+  background: var(--color-tint);
+}
+
+.header__badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
 /* o botão ☰ só aparece no celular */
 .header__burger {
   display: none;
-  margin-left: auto;
   padding: 4px;
   border: 0;
   color: var(--color-ink);
@@ -74,8 +110,15 @@
     font-size: 20px;
   }
 
+  /* no celular o sininho fica ao lado do ☰ */
+  .header__news {
+    order: 0;
+    margin-left: auto;
+  }
+
   .header__burger {
     display: flex;
+    margin-left: -20px;
   }
 
   .header__menu {

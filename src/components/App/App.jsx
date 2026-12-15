@@ -10,10 +10,12 @@ import Footer from '../Footer/Footer.jsx'
 import BusinessModal from '../BusinessModal/BusinessModal.jsx'
 import MessageModal from '../MessageModal/MessageModal.jsx'
 import TransferModal from '../TransferModal/TransferModal.jsx'
+import NewsModal from '../NewsModal/NewsModal.jsx'
 import { loadBusiness, saveBusiness } from '../../utils/business.js'
 import { BusinessContext } from '../../contexts/BusinessContext.js'
 import { loadTeam, saveTeam } from '../../utils/team.js'
 import { saveSuppliers } from '../../utils/suppliers.js'
+import { countUnseenNews, markNewsAsSeen } from '../../utils/news.js'
 import './App.css'
 
 function App() {
@@ -21,6 +23,8 @@ function App() {
   const [team, setTeam] = useState(loadTeam)
   const [isBusinessOpen, setIsBusinessOpen] = useState(false)
   const [isTransferOpen, setIsTransferOpen] = useState(false)
+  const [isNewsOpen, setIsNewsOpen] = useState(false)
+  const [unseenNews, setUnseenNews] = useState(countUnseenNews)
   // data escolhida para criar mensagem (null = modal fechado)
   const [messageHoliday, setMessageHoliday] = useState(null)
 
@@ -45,6 +49,18 @@ function App() {
     window.location.reload()
   }
 
+  // Abrir o sininho já conta como visto: o número some.
+  function openNews() {
+    markNewsAsSeen()
+    setUnseenNews(0)
+    setIsNewsOpen(true)
+  }
+
+  function openBusinessFromNews() {
+    setIsNewsOpen(false)
+    setIsBusinessOpen(true)
+  }
+
   function openBusinessFromMessage() {
     setMessageHoliday(null)
     setIsBusinessOpen(true)
@@ -53,7 +69,11 @@ function App() {
   return (
     <BusinessContext.Provider value={business}>
       <div className="page">
-        <Header onOpenBusiness={() => setIsBusinessOpen(true)} />
+        <Header
+          unseenNews={unseenNews}
+          onOpenNews={openNews}
+          onOpenBusiness={() => setIsBusinessOpen(true)}
+        />
         <Routes>
           <Route
             path="/"
@@ -94,6 +114,10 @@ function App() {
             onRestore={handleRestore}
             onClose={() => setIsBusinessOpen(false)}
           />
+        )}
+
+        {isNewsOpen && (
+          <NewsModal onOpenBusiness={openBusinessFromNews} onClose={() => setIsNewsOpen(false)} />
         )}
 
         {isTransferOpen && (

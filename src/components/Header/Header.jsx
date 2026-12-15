@@ -4,7 +4,7 @@ import Navigation from '../Navigation/Navigation.jsx'
 import Icon from '../Icon/Icon.jsx'
 import './Header.css'
 
-function Header({ onOpenBusiness }) {
+function Header({ unseenNews, onOpenNews, onOpenBusiness }) {
   // menu do celular (no computador ele fica sempre aberto)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const closeMenu = () => setIsMenuOpen(false)
@@ -16,6 +16,19 @@ function Header({ onOpenBusiness }) {
           <Icon name="star" size={22} className="header__star" />
           Vésper
         </Link>
+
+        <button
+          type="button"
+          className="header__news"
+          aria-label={unseenNews > 0 ? `Novidades (${unseenNews} sem ver)` : 'Novidades'}
+          onClick={() => {
+            closeMenu()
+            onOpenNews()
+          }}
+        >
+          <Icon name="bell" />
+          {unseenNews > 0 && <span className="header__badge">{unseenNews}</span>}
+        </button>
 
         <button
           type="button"

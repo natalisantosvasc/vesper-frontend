@@ -16,6 +16,7 @@ export const SUGGEST_DELAY_MS = 300
 export const BUSINESS_STORAGE_KEY = 'vesper-business'
 export const TEAM_STORAGE_KEY = 'vesper-team'
 export const SUPPLIERS_STORAGE_KEY = 'vesper-suppliers'
+export const NEWS_STORAGE_KEY = 'vesper-news'
 
 // Cópia dos dados (backup)
 export const BACKUP_APP = 'vesper'
