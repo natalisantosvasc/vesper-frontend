@@ -17,7 +17,7 @@
 }
 
 .message-editor__text:focus {
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
   outline: none;
 }
 
@@ -31,7 +31,7 @@
   border: 0;
   font-weight: 600;
   text-decoration: underline;
-  color: var(--color-primary);
+  color: var(--color-accent);
   background: none;
 }
 
@@ -51,9 +51,9 @@
 }
 
 .message-editor__copy {
-  border: 2px solid var(--color-primary);
-  color: var(--color-primary);
-  background: var(--color-white);
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-surface);
 }
 
 .message-editor__copy:hover {

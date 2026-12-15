@@ -53,6 +53,11 @@ const typeTips = {
       away: 'separe os pedidos mais cedo e proteja as embalagens da chuva',
     },
     domicilio: 'confirme as visitas na véspera e proteja ferramentas e materiais',
+    eventos: 'se a festa for ao ar livre, combine um lugar coberto com o cliente e proteja tintas e materiais',
+    tecnologia: {
+      local: 'libere o trabalho remoto para quem mora longe',
+      away: 'tenha um plano B se a internet ou a luz cair',
+    },
     escritorio: {
       local: 'ofereça atendimento on-line para quem preferir não sair de casa',
       away: 'confirme os horários marcados e tenha um plano B se a internet cair',
@@ -80,6 +85,11 @@ const typeTips = {
     },
     farmacia: 'destaque protetor solar, repelente e soro, e guarde os remédios longe do calor',
     domicilio: 'leve água e deixe o serviço mais pesado para longe do horário mais quente',
+    eventos: 'monte tudo na sombra, leve água e guarde as tintas longe do sol',
+    tecnologia: {
+      local: 'mantenha o escritório fresco e deixe água à vontade para a equipe',
+      away: 'deixe o computador e o seu espaço de trabalho ventilados',
+    },
     escritorio: {
       local: 'mantenha o ambiente fresco e ofereça água a quem vier',
       away: 'deixe o seu espaço de trabalho ventilado',
@@ -107,6 +117,11 @@ const typeTips = {
     },
     farmacia: 'reforce vitaminas, pastilhas, hidratantes e itens para gripes e resfriados',
     domicilio: 'marque os serviços externos nos horários mais quentes do dia',
+    eventos: 'prefira lugares fechados e brincadeiras que aqueçam as crianças',
+    tecnologia: {
+      local: 'ofereça café e chá para a equipe',
+      away: 'deixe o seu espaço de trabalho aquecido',
+    },
     escritorio: {
       local: 'ofereça café e chá a quem vier ao escritório',
       away: 'deixe o seu espaço de trabalho aquecido',
@@ -131,6 +146,11 @@ const typeTips = {
     saude: 'aproveite para encaixar novos atendimentos',
     farmacia: 'bom momento para conferir as validades e repor o estoque',
     domicilio: 'ótimo para adiantar os serviços externos',
+    eventos: 'ótimo para festas ao ar livre: aproveite para divulgar as datas livres',
+    tecnologia: {
+      local: 'bom momento para juntar a equipe e planejar as próximas entregas',
+      away: 'bom momento para planejar as próximas entregas',
+    },
     escritorio: {
       local: 'bom momento para visitas e reuniões presenciais',
       away: 'bom momento para adiantar prazos e entregas',
@@ -177,8 +197,8 @@ const deliveryTips = {
 }
 
 function getModeTip(weather, mode, type) {
-  // quem já vai à casa do cliente recebe isso na dica do tipo
-  if (mode === 'visita' && type === 'domicilio') return null
+  // quem já trabalha fora recebe isso na dica do tipo
+  if (mode === 'visita' && ['domicilio', 'eventos'].includes(type)) return null
   const deliveryTip = mode === 'delivery' ? deliveryTips[weather]?.[type] : null
   return deliveryTip ?? modeTips[weather][mode]
 }

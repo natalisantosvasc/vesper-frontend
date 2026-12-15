@@ -1,0 +1,45 @@
+/* Bloco "theme-toggle": sol e lua no mesmo botão, com uma bolinha azul no escolhido. */
+.theme-toggle {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  width: 60px;
+  height: 32px;
+  padding: 0 7px;
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-muted);
+  background: var(--color-surface);
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+}
+
+.theme-toggle::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  transition: transform 0.2s;
+}
+
+.theme-toggle_dark::before {
+  transform: translateX(26px);
+}
+
+.theme-toggle .icon {
+  position: relative;
+}
+
+/* o ícone escolhido fica branco, em cima da bolinha */
+.theme-toggle:not(.theme-toggle_dark) .icon:first-child,
+.theme-toggle_dark .icon:last-child {
+  color: var(--color-white);
+}

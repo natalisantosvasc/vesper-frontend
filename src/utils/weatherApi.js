@@ -28,7 +28,7 @@ function toPlace(result) {
 // As cidades do país do negócio aparecem primeiro.
 export function searchCities(text, countryCode) {
   const params = new URLSearchParams({
-    name: text,
+    name: text.split(',')[0].trim(), // "Pedro Leopoldo, MG" -> "Pedro Leopoldo"
     count: String(CITY_SUGGESTIONS),
     language: 'pt',
     format: 'json',

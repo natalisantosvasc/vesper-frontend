@@ -3,7 +3,7 @@
   padding: 24px;
   border: 2px solid var(--color-border);
   border-radius: var(--radius);
-  background: var(--color-white);
+  background: var(--color-surface);
 }
 
 .month__header {
@@ -110,7 +110,7 @@
 }
 
 .month__day_today {
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
 }
 
 .month__day_today .month__number {

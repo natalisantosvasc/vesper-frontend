@@ -28,11 +28,11 @@
   border-radius: var(--radius-small);
   font-size: 16px;
   font-weight: 400;
-  background: var(--color-white);
+  background: var(--color-surface);
 }
 
 .city-holidays__input:focus {
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
   outline: none;
 }
 

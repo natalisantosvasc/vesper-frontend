@@ -36,7 +36,7 @@
 }
 
 .suppliers__input:focus {
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
   outline: none;
 }
 
@@ -121,7 +121,7 @@
   border: 0;
   font-size: 14px;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-accent);
   background: none;
 }
 
@@ -150,7 +150,7 @@
 /* Bloco "company" (resultado da consulta) */
 .company {
   padding: 32px;
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--color-accent);
   border-radius: var(--radius);
   background: var(--color-bg-soft);
 }
@@ -182,12 +182,12 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--color-success);
-  background: color-mix(in srgb, var(--color-success) 12%, white);
+  background: color-mix(in srgb, var(--color-success) 12%, var(--color-surface));
 }
 
 .company__status_off {
-  color: #c0392b;
-  background: #fde8e6;
+  color: var(--color-danger);
+  background: var(--color-danger-tint);
 }
 
 .company__data {
@@ -215,8 +215,8 @@
   margin-bottom: 24px;
   padding: 12px 16px;
   border-radius: var(--radius-small);
-  color: #c0392b;
-  background: #fde8e6;
+  color: var(--color-danger);
+  background: var(--color-danger-tint);
 }
 
 .company__actions {
@@ -227,11 +227,11 @@
 
 .company__message {
   padding: 12px 24px;
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--color-accent);
   border-radius: var(--radius-small);
   font-weight: 600;
-  color: var(--color-primary);
-  background: var(--color-white);
+  color: var(--color-accent);
+  background: var(--color-surface);
 }
 
 .company__message:hover {
@@ -257,7 +257,7 @@
 
 .company__save:disabled {
   color: var(--color-success);
-  background: color-mix(in srgb, var(--color-success) 12%, white);
+  background: color-mix(in srgb, var(--color-success) 12%, var(--color-surface));
   cursor: default;
 }
 

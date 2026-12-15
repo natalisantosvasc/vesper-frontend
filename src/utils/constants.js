@@ -19,6 +19,7 @@ export const SUPPLIERS_STORAGE_KEY = 'vesper-suppliers'
 export const OWN_HOLIDAYS_STORAGE_KEY = 'vesper-own-holidays'
 export const COUNTRIES_STORAGE_KEY = 'vesper-countries'
 export const NEWS_STORAGE_KEY = 'vesper-news'
+export const THEME_STORAGE_KEY = 'vesper-theme' // também está em public/theme.js
 
 // Cópia dos dados (backup)
 export const BACKUP_APP = 'vesper'
@@ -27,6 +28,7 @@ export const BACKUP_VERSION = 1
 // Padrões
 export const DEFAULT_COUNTRY = 'BR'
 export const DEFAULT_CITY = 'São Paulo'
+export const DEFAULT_STATE = 'SP'
 
 // Limites das dicas do clima
 export const RAIN_LIMIT = 60

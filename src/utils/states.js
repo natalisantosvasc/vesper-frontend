@@ -90,3 +90,8 @@ export const states = [
 export function getState(uf) {
   return states.find((state) => state.uf === uf)
 }
+
+// "Pedro Leopoldo, MG" (sem estado, fica só a cidade)
+export function formatCity(city, uf) {
+  return uf ? `${city}, ${uf}` : city
+}

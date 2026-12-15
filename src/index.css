@@ -3,6 +3,8 @@
 @import url('./vendor/fonts.css');
 
 :root {
+  color-scheme: light;
+
   /* cores (Figma > Estilo) */
   --color-primary: #3d59fa;
   --color-primary-dark: #2a44d8;
@@ -14,6 +16,9 @@
   --color-tint: #e8ecff;
   --color-bg-soft: #f4f6fe;
   --color-white: #fff;
+  /* na tela clara são iguais ao branco e ao azul; na escura mudam */
+  --color-surface: #fff;
+  --color-accent: #3d59fa;
   --color-birthday: #e94e8a;
   --color-birthday-tint: #ffe3ee;
   --color-success: #009c3b;
@@ -23,6 +28,8 @@
   --color-city: #c25700;
   --color-city-tint: #ffe6cf;
   --color-optional-tint: #e6e8ee;
+  --color-danger: #c0392b;
+  --color-danger-tint: #fde8e6;
 
   /* medidas */
   --radius-small: 8px;
@@ -30,6 +37,33 @@
   --page-width: 1200px;
   --page-padding: 24px;
   --shadow: 0 8px 24px rgba(26, 36, 68, 0.08);
+}
+
+/* tela escura: só as cores mudam (o azul dos botões continua o mesmo) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-ink: #f1f4ff;
+  --color-ink-soft: #d3daf2;
+  --color-text: #b3bdd9;
+  --color-muted: #9aa5c6;
+  --color-border: #34406a;
+  --color-tint: #26326a;
+  --color-bg-soft: #18223f;
+  --color-surface: #111a35;
+  --color-accent: #9babff;
+  --color-birthday: #ff85b4;
+  --color-birthday-tint: #4a2440;
+  --color-success: #4fd67f;
+  --color-success-tint: #17402f;
+  --color-state: #b794ff;
+  --color-state-tint: #38285f;
+  --color-city: #ffa45c;
+  --color-city-tint: #4d3018;
+  --color-optional-tint: #2c3552;
+  --color-danger: #ff9d92;
+  --color-danger-tint: #4a2329;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 *,
@@ -48,7 +82,7 @@ body {
   font-size: 16px;
   line-height: 1.5;
   color: var(--color-ink);
-  background: var(--color-white);
+  background: var(--color-surface);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -77,6 +111,12 @@ textarea {
   color: inherit;
 }
 
+input,
+select,
+textarea {
+  background: var(--color-surface);
+}
+
 /* microanimação: a cor muda aos poucos em botões, links e campos */
 a,
 button,
@@ -91,7 +131,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
 

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navigation from '../Navigation/Navigation.jsx'
 import Icon from '../Icon/Icon.jsx'
+import ThemeToggle from '../ThemeToggle/ThemeToggle.jsx'
 import './Header.css'
 
 function Header({ unseenNews, onOpenNews, onOpenBusiness }) {
@@ -17,18 +18,21 @@ function Header({ unseenNews, onOpenNews, onOpenBusiness }) {
           Vésper
         </Link>
 
-        <button
-          type="button"
-          className="header__news"
-          aria-label={unseenNews > 0 ? `Novidades (${unseenNews} sem ver)` : 'Novidades'}
-          onClick={() => {
-            closeMenu()
-            onOpenNews()
-          }}
-        >
-          <Icon name="bell" />
-          {unseenNews > 0 && <span className="header__badge">{unseenNews}</span>}
-        </button>
+        <div className="header__tools">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="header__news"
+            aria-label={unseenNews > 0 ? `Novidades (${unseenNews} sem ver)` : 'Novidades'}
+            onClick={() => {
+              closeMenu()
+              onOpenNews()
+            }}
+          >
+            <Icon name="bell" />
+            {unseenNews > 0 && <span className="header__badge">{unseenNews}</span>}
+          </button>
+        </div>
 
         <button
           type="button"

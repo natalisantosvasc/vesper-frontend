@@ -12,7 +12,7 @@
 }
 
 .navigation__link:hover {
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 .navigation__link_active {
@@ -20,7 +20,7 @@
   color: var(--color-ink);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .navigation__list {
     flex-direction: column;
     gap: 0;
