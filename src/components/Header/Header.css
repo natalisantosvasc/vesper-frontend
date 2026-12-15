@@ -27,10 +27,6 @@
   color: var(--color-ink);
 }
 
-.header__star {
-  color: var(--color-primary);
-}
-
 .header__menu {
   display: flex;
   flex: 1;

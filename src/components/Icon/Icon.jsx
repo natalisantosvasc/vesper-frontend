@@ -52,20 +52,9 @@ const icons = {
   arrow: ['M5 12h14', 'M13 6l6 6-6 6'],
 }
 
-// A estrela do logo é preenchida (as outras são só traço).
-const star = 'M12 2c.6 5.2 2.8 7.4 8 8-5.2.6-7.4 2.8-8 8-.6-5.2-2.8-7.4-8-8 5.2-.6 7.4-2.8 8-8Z'
-
 function Icon({ name, size = 24, className, label }) {
   const classes = className ? `icon ${className}` : 'icon'
   const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true }
-
-  if (name === 'star') {
-    return (
-      <svg className={classes} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" {...a11y}>
-        <path d={star} />
-      </svg>
-    )
-  }
 
   return (
     <svg
