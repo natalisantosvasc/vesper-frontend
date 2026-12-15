@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { downloadTemplate, parseBirthday, parseTeamCsv } from '../../utils/team.js'
+import { parseBirthday, parseTeamCsv } from '../../utils/team.js'
 import Icon from '../Icon/Icon.jsx'
+import TemplateModal from '../TemplateModal/TemplateModal.jsx'
 import { MAX_FILE_SIZE } from '../../utils/constants.js'
 import './TeamSection.css'
 
@@ -13,6 +14,7 @@ function TeamSection({ team, onChange }) {
   const [name, setName] = useState('')
   const [date, setDate] = useState('')
   const [message, setMessage] = useState('')
+  const [isTemplateOpen, setIsTemplateOpen] = useState(false)
 
   // junta sem repetir a mesma pessoa no mesmo dia
   function addPeople(people) {
@@ -68,6 +70,9 @@ function TeamSection({ team, onChange }) {
       <p className="team__count">{team.length} pessoa(s) cadastrada(s)</p>
 
       <div className="team__actions">
+        <button type="button" className="team__template" onClick={() => setIsTemplateOpen(true)}>
+          Visualizar modelo de planilha
+        </button>
         <label className="team__upload">
           Enviar planilha
           <input
@@ -77,9 +82,6 @@ function TeamSection({ team, onChange }) {
             onChange={handleFile}
           />
         </label>
-        <button type="button" className="team__template" onClick={downloadTemplate}>
-          Baixar modelo
-        </button>
       </div>
 
       <div className="team__add">
@@ -130,6 +132,8 @@ function TeamSection({ team, onChange }) {
           ))}
         </ul>
       )}
+
+      {isTemplateOpen && <TemplateModal onClose={() => setIsTemplateOpen(false)} />}
     </fieldset>
   )
 }

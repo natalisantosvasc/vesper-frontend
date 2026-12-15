@@ -17,7 +17,7 @@ Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end
   - Visão **Ano**, com todas as datas do ano, 3 de cada vez, no botão "Mostrar mais".
   - Filtros por país, ano e tipo de data.
 - **Mensagens prontas:** textos para clientes, funcionários e fornecedores em português, inglês e espanhol, com as opções "Vamos abrir", "Não vamos abrir", "Vamos emendar" e horário especial no dia. Dá para copiar o texto ou enviar direto pelo WhatsApp.
-- **Aniversários da equipe:** cadastro manual ou por planilha CSV, com modelo para baixar.
+- **Aniversários da equipe:** cadastro manual ou por planilha CSV, com modelo para visualizar e baixar.
 - **Clima:** previsão de 7 dias com dicas feitas para o tipo de negócio (restaurante, salão, loja...) e para o jeito de atender (delivery, mesas ao ar livre, visitas) quando há chuva, calor ou frio. Ao digitar a cidade, aparece uma lista de sugestões com estado e país para escolher a cidade certa.
 - **Parceiros:** consulta do CNPJ de fornecedores, prestadores de serviço e outras empresas, com validação do número (inclusive o CNPJ com letras), situação da empresa (ativa ou não) e lista de parceiros salvos.
 - **Meu negócio:** nome, tipo, cidade e horários do negócio (segunda a sexta, fim de semana e feriados), usados nas mensagens e no clima.

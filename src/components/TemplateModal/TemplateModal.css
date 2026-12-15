@@ -1,0 +1,47 @@
+/* Bloco "template" (janela Modelo de planilha) */
+.template {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.template__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.template__cell {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.template__cell_header {
+  font-weight: 700;
+  background: var(--color-tint);
+}
+
+.template__download {
+  padding: 14px 24px;
+  border: 0;
+  border-radius: var(--radius-small);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-white);
+  background: var(--color-primary);
+  cursor: pointer;
+}
+
+.template__download:hover {
+  background: var(--color-primary-dark);
+}
+
+.template__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--color-text);
+}

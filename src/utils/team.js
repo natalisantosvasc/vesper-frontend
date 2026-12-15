@@ -44,24 +44,37 @@ export function cleanTeam(list) {
 // Modelo da planilha que a pessoa baixa, preenche e envia.
 export const csvTemplate = 'nome;aniversario\nAna Souza;14/12\nCarlos Lima;03/05\n'
 
+// O mesmo modelo em linhas e colunas, para mostrar na tela.
+export const templateRows = csvTemplate
+  .trim()
+  .split('\n')
+  .map((line) => line.split(';'))
+
 export function downloadTemplate() {
   // o "\uFEFF" faz o Excel abrir os acentos certinho
   downloadFile('modelo-aniversarios.csv', '\uFEFF' + csvTemplate, 'text/csv;charset=utf-8')
 }
 
-// Aceita "14/12", "14/12/1990" ou "1990-12-14". Devolve { day, month } ou null.
+const monthNames = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+
+// Aceita "14/12", "14/12/1990", "1990-12-14" ou "14/dez" (o Excel troca
+// "14/12" por "14/dez" ao salvar). Devolve { day, month } ou null.
 export function parseBirthday(text) {
   const value = text.trim()
   let day
   let month
   const br = value.match(/^(\d{1,2})[/.-](\d{1,2})(?:[/.-]\d{2,4})?$/)
   const iso = value.match(/^\d{4}-(\d{1,2})-(\d{1,2})$/)
+  const named = value.toLowerCase().match(/^(\d{1,2})[/.-]([a-z]{3})\.?(?:[/.-]\d{2,4})?$/)
   if (iso) {
     month = Number(iso[1])
     day = Number(iso[2])
   } else if (br) {
     day = Number(br[1])
     month = Number(br[2])
+  } else if (named) {
+    day = Number(named[1])
+    month = monthNames.indexOf(named[2]) + 1 // nome desconhecido vira 0 (inválido)
   } else {
     return null
   }
