@@ -2,7 +2,7 @@
 
 **Seu negócio preparado na véspera.**
 
-O Vésper é um aplicativo web para pequenos negócios se organizarem com antecedência. Ele reúne feriados, datas comerciais, aniversários da equipe, a previsão do tempo e a consulta de parceiros pelo CNPJ, e já prepara as mensagens para avisar clientes, equipe e fornecedores.
+O Vésper é um aplicativo web para empresas se organizarem com antecedência. Ele reúne feriados, datas comerciais, aniversários da equipe, a previsão do tempo e a consulta de parceiros pelo CNPJ, e já prepara as mensagens para avisar clientes, equipe e fornecedores.
 
 Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end com API de terceiros).
 

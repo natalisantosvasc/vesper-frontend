@@ -29,10 +29,10 @@ function Collection() {
     <section className="collection">
       <h2 className="collection__title">De onde vêm as mensagens prontas?</h2>
       <p className="collection__text">
-        O Vésper já vem com um acervo de mensagens e dicas escritas para pequenos negócios. Você
-        escolhe a data, e ele pega a mensagem certa e completa com o nome e o horário da sua
-        empresa. As dicas seguem a mesma ideia: mudam conforme a data, o clima e o que o seu
-        negócio faz.
+        O Vésper já vem com um acervo de mensagens e dicas escritas para o dia a dia das
+        empresas. Você escolhe a data, e ele pega a mensagem certa e completa com o nome e o
+        horário do seu negócio. As dicas seguem a mesma ideia: mudam conforme a data, o clima e o
+        que você faz.
       </p>
       <ul className="collection__list">
         {numbers.map((item) => (
