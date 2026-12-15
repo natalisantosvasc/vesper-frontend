@@ -9,7 +9,7 @@ const numbers = [
   {
     value: '+3.000',
     label: 'mensagens diferentes',
-    text: 'Mais de 100 modelos, que mudam com a data, o público, o idioma e o negócio.',
+    text: 'Para clientes, equipe, fornecedores e parceiros, conforme a data e o seu negócio.',
   },
   {
     value: '+100',
