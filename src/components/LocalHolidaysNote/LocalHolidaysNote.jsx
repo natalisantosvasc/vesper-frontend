@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Icon from '../Icon/Icon.jsx'
 import './LocalHolidaysNote.css'
 
@@ -18,6 +19,7 @@ function getText(business, city) {
 // Aviso do Calendário: pede a cidade ou mostra de qual cidade são os feriados.
 function LocalHolidaysNote({ business, city, onOpenBusiness, onOpenCityHolidays }) {
   const hasCity = city.status !== 'none'
+  const [isHelpOpen, setIsHelpOpen] = useState(false)
 
   return (
     <div className={hasCity ? 'local-note' : 'local-note local-note_highlight'}>
@@ -27,13 +29,34 @@ function LocalHolidaysNote({ business, city, onOpenBusiness, onOpenCityHolidays 
           ? getText(business, city)
           : 'Cadastre sua cidade para ver também os feriados municipais e estaduais.'}
       </p>
-      <button
-        type="button"
-        className="local-note__button"
-        onClick={hasCity ? onOpenCityHolidays : onOpenBusiness}
-      >
-        {hasCity ? 'Adicionar feriado' : 'Cadastrar cidade'}
-      </button>
+      <div className="local-note__actions">
+        <button
+          type="button"
+          className="local-note__button"
+          onClick={hasCity ? onOpenCityHolidays : onOpenBusiness}
+        >
+          {hasCity ? 'Adicionar feriado' : 'Cadastrar cidade'}
+        </button>
+        {hasCity && (
+          <button
+            type="button"
+            className="local-note__help-button"
+            aria-label="Para que serve o botão Adicionar feriado?"
+            title="Para que serve?"
+            aria-expanded={isHelpOpen}
+            onClick={() => setIsHelpOpen(!isHelpOpen)}
+          >
+            <Icon name="help" size={20} />
+          </button>
+        )}
+      </div>
+      {hasCity && isHelpOpen && (
+        <p className="local-note__help">
+          <strong>Para que serve?</strong> Cada cidade tem os seus feriados, e algum pode faltar na
+          nossa lista. Se faltar, adicione aqui: ele entra no seu calendário todo ano e já vem com
+          as mensagens prontas. Só você vê. Para aniversários da equipe, use o Meu negócio.
+        </p>
+      )}
     </div>
   )
 }
