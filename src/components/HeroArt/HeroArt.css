@@ -1,0 +1,67 @@
+/* Bloco "hero-art" (ilustração do topo: dia na tela clara, noite na escura) */
+.hero-art__night {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.hero-art__hill {
+  fill: #8c9df2;
+  transition: fill 0.6s;
+}
+
+.hero-art__building {
+  fill: #b3c0fb;
+  transition: fill 0.6s;
+}
+
+.hero-art__window {
+  fill: #fff4d6;
+  transition: fill 0.6s;
+}
+
+/* o dia some só depois que a noite cobriu tudo */
+:root[data-theme='dark'] .hero-art__day {
+  visibility: hidden;
+  transition: visibility 0s 0.6s;
+}
+
+:root[data-theme='dark'] .hero-art__night {
+  opacity: 1;
+}
+
+:root[data-theme='dark'] .hero-art__hill {
+  fill: #1a2444;
+}
+
+:root[data-theme='dark'] .hero-art__building {
+  fill: #2b3a6b;
+}
+
+:root[data-theme='dark'] .hero-art__window {
+  fill: #ffd27a;
+}
+
+.hero-art__star {
+  transform-origin: 160px 110px;
+  animation: hero-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes hero-twinkle {
+  50% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art__star {
+    animation: none;
+  }
+
+  .hero-art__night,
+  .hero-art__hill,
+  .hero-art__building,
+  .hero-art__window {
+    transition: none;
+  }
+}
