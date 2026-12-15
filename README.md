@@ -6,7 +6,6 @@ O Vésper é um aplicativo web para pequenos negócios se organizarem com antece
 
 Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end com API de terceiros).
 
-- Site: https://vesperapp.co
 - Autora: [Nátali S. Vasconcellos](https://github.com/natalisantosvasc)
 
 ## Funcionalidades
