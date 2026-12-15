@@ -13,7 +13,7 @@ function Header({ unseenNews, onOpenNews, onOpenBusiness }) {
     <header className="header">
       <div className="header__content">
         <Link to="/" className="header__logo" onClick={closeMenu}>
-          <Icon name="star" size={22} className="header__star" />
+          <img src="/logo.svg" alt="" width="32" height="32" />
           Vésper
         </Link>
 
