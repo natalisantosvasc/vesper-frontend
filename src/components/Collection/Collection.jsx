@@ -8,7 +8,7 @@ import './Collection.css'
 const numbers = [
   {
     value: '+3.000',
-    label: 'mensagens diferentes por ano',
+    label: 'mensagens diferentes',
     text: 'Mais de 100 modelos, que mudam com a data, o público, o idioma e o negócio.',
   },
   {
