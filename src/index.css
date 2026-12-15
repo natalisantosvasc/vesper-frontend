@@ -17,6 +17,12 @@
   --color-birthday: #e94e8a;
   --color-birthday-tint: #ffe3ee;
   --color-success: #009c3b;
+  --color-success-tint: #d9f0e2;
+  --color-state: #7a3fd1;
+  --color-state-tint: #ece2fb;
+  --color-city: #c25700;
+  --color-city-tint: #ffe6cf;
+  --color-optional-tint: #e6e8ee;
 
   /* medidas */
   --radius-small: 8px;

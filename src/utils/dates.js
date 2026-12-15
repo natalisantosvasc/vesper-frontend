@@ -1,12 +1,20 @@
 import { MS_PER_DAY } from './constants.js'
 
 // Nome de cada tipo de data, para as etiquetas dos cartões.
-export const kindLabels = {
-  holiday: 'Feriado nacional',
+export const typeLabels = {
+  national: 'Feriado nacional',
+  state: 'Feriado estadual',
+  city: 'Feriado municipal',
+  optional: 'Ponto facultativo',
   commercial: 'Data comercial',
   birthday: 'Aniversário da equipe',
 }
 
+// Tipo da data, que define a etiqueta e a cor: nos feriados é a abrangência
+// (national, state, city, optional); nas outras, commercial ou birthday.
+export function getDateType(item) {
+  return item.scope ?? item.kind
+}
 
 // "2027-04-21" -> Date no fuso local (new Date("2027-04-21") usaria UTC e
 // no Brasil viraria o dia 20 às 21h).
@@ -17,6 +25,12 @@ export function parseDate(dateKey) {
 
 function startOfDay(date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate())
+}
+
+export function toDateKey(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day}`
 }
 
 // Quantos dias faltam (negativo = já passou).
@@ -47,20 +61,19 @@ export function weekdayName(dateKey) {
 }
 
 // Feriado na terça ou na quinta costuma virar "emenda" (ponte).
-export function getBridge(dateKey) {
-  const weekday = parseDate(dateKey).getDay()
+// Só vale para feriados (e não para os dias em que quase todo mundo trabalha).
+export function getBridge(item) {
+  if (item.kind !== 'holiday' || item.isWorkday) return null
+  const weekday = parseDate(item.date).getDay()
   if (weekday === 2) return 'Possível emenda com a segunda-feira'
   if (weekday === 4) return 'Possível emenda com a sexta-feira'
   return null
 }
 
 // Dia que vira a emenda: segunda (feriado na terça) ou sexta (feriado na quinta).
-export function getBridgeDate(dateKey) {
-  const date = parseDate(dateKey)
-  const weekday = date.getDay()
-  if (weekday !== 2 && weekday !== 4) return null
-  date.setDate(date.getDate() + (weekday === 2 ? -1 : 1))
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${date.getFullYear()}-${month}-${day}`
+export function getBridgeDate(item) {
+  if (!getBridge(item)) return null
+  const date = parseDate(item.date)
+  date.setDate(date.getDate() + (date.getDay() === 2 ? -1 : 1))
+  return toDateKey(date)
 }

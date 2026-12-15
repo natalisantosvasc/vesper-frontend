@@ -3,6 +3,7 @@ import { BUSINESS_STORAGE_KEY } from './constants.js'
 import { allCountries } from './countries.js'
 import { readFromStorage, saveToStorage } from './download.js'
 import { weekendOptions } from './hours.js'
+import { getState } from './states.js'
 
 // O que o negócio faz: deixa as dicas de clima e de datas certas para cada caso.
 export const businessTypes = [
@@ -44,6 +45,8 @@ export const defaultBusiness = {
   type: 'outro',
   serviceModes: ['local'],
   countryCode: 'BR',
+  // estado (sigla), só para o Brasil
+  state: '',
   city: '',
   // horário de segunda a sexta
   opensAt: '08:00',
@@ -80,13 +83,15 @@ export function cleanBusiness(saved) {
   const data = saved && typeof saved === 'object' ? saved : {}
   const opensAt = isTime(data.opensAt) ? data.opensAt : defaultBusiness.opensAt
   const closesAt = isTime(data.closesAt) ? data.closesAt : defaultBusiness.closesAt
+  const countryCode = allCountries.some((item) => item.code === data.countryCode)
+    ? data.countryCode
+    : defaultBusiness.countryCode
   return {
     name: text(data.name, 60),
     type: cleanType(data.type),
     serviceModes: cleanModes(data.serviceModes),
-    countryCode: allCountries.some((item) => item.code === data.countryCode)
-      ? data.countryCode
-      : defaultBusiness.countryCode,
+    countryCode,
+    state: countryCode === 'BR' && getState(data.state) ? data.state : '',
     city: text(data.city, 60),
     opensAt,
     closesAt,

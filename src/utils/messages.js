@@ -1,5 +1,5 @@
 // Mensagens prontas para avisar clientes, funcionários e fornecedores.
-import { getBridgeDate, parseDate } from './dates.js'
+import { getBridge, getBridgeDate, parseDate } from './dates.js'
 import { describeWeek, getUsualHours } from './hours.js'
 
 const allAudiences = {
@@ -47,15 +47,15 @@ const bridgeOption = { value: 'bridge', label: 'Vamos emendar' }
 // Opções de cada data. Feriado na terça ou na quinta ganha "Vamos emendar".
 export function getStatusOptions(holiday) {
   const options = statusOptions[holiday.kind] ?? statusOptions.holiday
-  return holiday.kind === 'holiday' && getBridgeDate(holiday.date)
-    ? [...options, bridgeOption]
-    : options
+  return getBridge(holiday) ? [...options, bridgeOption] : options
 }
 
 // Qual opção já vem marcada: em feriado, segue o "Meu negócio"
 // ("Nos feriados, o negócio costuma abrir/fechar"). Data comercial em dia que o
 // negócio não abre (ex.: domingo) já vem como fechado; nas outras, a mais comum.
 export function getDefaultStatus(holiday, business) {
+  // ponto facultativo em que quase todo mundo trabalha
+  if (holiday.isWorkday) return 'open'
   if (holiday.kind === 'holiday') return business.opensOnHolidays ? 'open' : 'closed'
   if (holiday.kind === 'commercial' && !getUsualHours(holiday.date, business)) return 'closed'
   return getStatusOptions(holiday)[0].value
@@ -274,7 +274,7 @@ export function buildMessage({ holiday, business, audience, lang, status, hours 
     day: 'numeric',
     month: 'long',
   })
-  const bridgeDate = getBridgeDate(holiday.date)
+  const bridgeDate = getBridgeDate(holiday)
   // "especial" = diferente do horário normal daquele dia da semana
   const usual = getUsualHours(holiday.date, business)
   const isSpecialHours =
@@ -299,7 +299,11 @@ export function buildMessage({ holiday, business, audience, lang, status, hours 
   }
   const byStatus = templates[kind]
   const chosen = byStatus[status] ? status : getStatusOptions(holiday)[0].value
-  return byStatus[chosen][lang][audience](data)
+  const text = byStatus[chosen][lang][audience](data)
+  // feriado da cidade sem nome na lista: evita "feriado de Feriado municipal"
+  return text
+    .replaceAll('feriado de Feriado municipal', 'feriado municipal')
+    .replaceAll('Feriado municipal', lang === 'en' ? 'local holiday' : 'feriado municipal')
 }
 
 export function whatsappLink(text) {

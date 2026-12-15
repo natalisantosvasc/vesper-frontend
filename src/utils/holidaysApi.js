@@ -1,6 +1,8 @@
 // Busca feriados na API pública Nager.Date (gratuita, sem chave).
 // Documentação: https://date.nager.at/Api
 import { HOLIDAYS_API_URL, REQUEST_TIMEOUT_MS } from './constants.js'
+import { toDateKey } from './dates.js'
+import { getOptionalDays } from './localHolidays.js'
 
 function checkResponse(res) {
   if (res.ok) {
@@ -34,6 +36,19 @@ function readableName(holiday) {
   return LATIN_TEXT.test(holiday.localName) ? holiday.localName : holiday.name
 }
 
+// No Brasil, a API mistura feriados nacionais com Carnaval e Corpus Christi, que por
+// lei são pontos facultativos, e com a Páscoa, que está nas datas comerciais.
+function fixBrazil(holidays, year) {
+  const list = holidays
+    .filter((holiday) => holiday.name !== 'Easter Sunday')
+    .map((holiday) =>
+      holiday.types.includes('Optional') || holiday.name === 'Corpus Christi'
+        ? { ...holiday, types: ['Optional'], scope: 'optional' }
+        : holiday,
+    )
+  return [...list, ...getOptionalDays(year)].sort((a, b) => a.date.localeCompare(b.date))
+}
+
 function fetchHolidays(year, countryCode) {
   return fetch(`${HOLIDAYS_API_URL}/PublicHolidays/${year}/${countryCode}`, {
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -50,8 +65,10 @@ function fetchHolidays(year, countryCode) {
           countryCode: holiday.countryCode,
           types: holiday.types,
           kind: 'holiday',
+          scope: 'national',
         })),
     )
+    .then((holidays) => (countryCode === 'BR' ? fixBrazil(holidays, year) : holidays))
 }
 
 // Próximos feriados a partir de hoje (procura no ano atual e no próximo).
@@ -66,8 +83,3 @@ export function getUpcomingHolidays(countryCode, today = new Date()) {
   })
 }
 
-function toDateKey(date) {
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${date.getFullYear()}-${month}-${day}`
-}

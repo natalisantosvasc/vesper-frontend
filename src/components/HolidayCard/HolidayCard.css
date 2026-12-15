@@ -1,6 +1,6 @@
 /* Bloco "holiday-card" (cartão de cada data no Calendário) */
 .holiday-card {
-  --card-color: var(--country-color, var(--color-success));
+  --card-color: var(--color-success);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -10,6 +10,18 @@
   border-left: 6px solid var(--card-color);
   border-radius: var(--radius-small);
   background: var(--color-white);
+}
+
+.holiday-card_state {
+  --card-color: var(--color-state);
+}
+
+.holiday-card_city {
+  --card-color: var(--color-city);
+}
+
+.holiday-card_optional {
+  --card-color: var(--color-muted);
 }
 
 .holiday-card_commercial {

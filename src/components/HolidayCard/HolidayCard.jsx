@@ -1,5 +1,12 @@
-import { getCountry } from '../../utils/countries.js'
-import { countdownText, daysUntil, formatDate, getBridge, kindLabels, weekdayName } from '../../utils/dates.js'
+import {
+  countdownText,
+  daysUntil,
+  formatDate,
+  getBridge,
+  getDateType,
+  typeLabels,
+  weekdayName,
+} from '../../utils/dates.js'
 import { useContext } from 'react'
 import { getHolidayTip } from '../../utils/tips.js'
 import { BusinessContext } from '../../contexts/BusinessContext.js'
@@ -7,22 +14,17 @@ import './HolidayCard.css'
 
 function HolidayCard({ holiday, onCreateMessage }) {
   const business = useContext(BusinessContext)
-  const country = getCountry(holiday.countryCode)
+  const type = getDateType(holiday)
   const days = daysUntil(holiday.date)
-  // emenda só faz sentido em feriado
-  const bridge = holiday.kind === 'holiday' ? getBridge(holiday.date) : null
+  const bridge = getBridge(holiday)
   const isPast = days < 0
-  const classes = ['holiday-card', `holiday-card_${holiday.kind}`]
+  const classes = ['holiday-card', `holiday-card_${type}`]
   if (isPast) classes.push('holiday-card_past')
 
   return (
-    <li
-      className={classes.join(' ')}
-      // a cor do país fica numa variável CSS: no CSS use var(--country-color)
-      style={{ '--country-color': country?.color }}
-    >
+    <li className={classes.join(' ')}>
       <div className="holiday-card__top">
-        <p className="holiday-card__label">{kindLabels[holiday.kind]}</p>
+        <p className="holiday-card__label">{typeLabels[type]}</p>
         {bridge && !isPast && <span className="holiday-card__bridge">Possível emenda</span>}
       </div>
       <h3 className="holiday-card__name">

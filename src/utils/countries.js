@@ -1,17 +1,18 @@
-// Países com cor própria no Vésper (as cores foram escolhidas pela Nátali).
-// Para mudar a cor de um país, basta mudar aqui: chips e cartões leem deste arquivo.
-export { DEFAULT_COUNTRY } from './constants.js'
+import { COUNTRIES_STORAGE_KEY, DEFAULT_COUNTRY } from './constants.js'
+import { readFromStorage, saveToStorage } from './download.js'
 
+export { DEFAULT_COUNTRY }
+
+// Países mais usados: aparecem primeiro na lista "Mais países" do Calendário.
 export const countries = [
-  { code: 'BR', name: 'Brasil', flag: '🇧🇷', color: '#009C3B' },
-  { code: 'US', name: 'Estados Unidos', flag: '🇺🇸', color: '#0A3161' },
-  { code: 'PT', name: 'Portugal', flag: '🇵🇹', color: '#F28C28' },
-  { code: 'AR', name: 'Argentina', flag: '🇦🇷', color: '#74ACDF' },
-  { code: 'MX', name: 'México', flag: '🇲🇽', color: '#CE1126' },
+  { code: 'BR', name: 'Brasil', flag: '🇧🇷' },
+  { code: 'US', name: 'Estados Unidos', flag: '🇺🇸' },
+  { code: 'PT', name: 'Portugal', flag: '🇵🇹' },
+  { code: 'AR', name: 'Argentina', flag: '🇦🇷' },
+  { code: 'MX', name: 'México', flag: '🇲🇽' },
 ]
 
 // Todos os países que a API de feriados (Nager.Date) atende.
-// Os 5 de cima aparecem como botões; os outros ficam no seletor "Outro país".
 const HOLIDAY_API_CODES = [
   'AD', 'AG', 'AI', 'AL', 'AM', 'AO', 'AR', 'AT', 'AU', 'AW', 'AX', 'BA', 'BB', 'BD', 'BE', 'BF',
   'BG', 'BH', 'BI', 'BJ', 'BL', 'BM', 'BO', 'BQ', 'BR', 'BS', 'BW', 'BY', 'BZ', 'CA', 'CC', 'CD',
@@ -28,19 +29,28 @@ const HOLIDAY_API_CODES = [
   'VC', 'VE', 'VG', 'VI', 'VN', 'VU', 'WF', 'WS', 'YE', 'ZA', 'ZM', 'ZW',
 ]
 
-// cor dos países do seletor: a cor principal do Vésper
-const OTHER_COUNTRY_COLOR = '#3D59FA'
-
 const regionNames = new Intl.DisplayNames(['pt-BR'], { type: 'region' })
 
 export const moreCountries = HOLIDAY_API_CODES.filter(
   (code) => !countries.some((country) => country.code === code),
 )
-  .map((code) => ({ code, name: regionNames.of(code) ?? code, color: OTHER_COUNTRY_COLOR }))
+  .map((code) => ({ code, name: regionNames.of(code) ?? code }))
   .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'))
 
 export const allCountries = [...countries, ...moreCountries]
 
 export function getCountry(code) {
   return allCountries.find((country) => country.code === code)
+}
+
+// Países que a pessoa adicionou ao Calendário (o Brasil é fixo, não entra aqui).
+export function loadPickedCountries() {
+  const codes = readFromStorage(COUNTRIES_STORAGE_KEY)
+  return [...new Set(Array.isArray(codes) ? codes : [])].filter(
+    (code) => code !== DEFAULT_COUNTRY && getCountry(code),
+  )
+}
+
+export function savePickedCountries(codes) {
+  return saveToStorage(COUNTRIES_STORAGE_KEY, codes)
 }

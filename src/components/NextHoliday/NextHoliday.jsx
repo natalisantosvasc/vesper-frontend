@@ -4,46 +4,72 @@ import { getUpcomingHolidays } from '../../utils/holidaysApi.js'
 import { DEFAULT_COUNTRY, getCountry } from '../../utils/countries.js'
 import { getCommercialDates, mergeByDate } from '../../utils/commercialDates.js'
 import { getBirthdays } from '../../utils/team.js'
-import { countdownText, daysUntil, formatDate, getBridge, kindLabels, weekdayName } from '../../utils/dates.js'
+import {
+  countdownText,
+  daysUntil,
+  formatDate,
+  getBridge,
+  getDateType,
+  typeLabels,
+  weekdayName,
+} from '../../utils/dates.js'
+import { getLocalHolidays, joinHolidays } from '../../utils/localHolidays.js'
+import { useCity } from '../../hooks/useCity.js'
 import { getHolidayTip } from '../../utils/tips.js'
 import { BusinessContext } from '../../contexts/BusinessContext.js'
 import Preloader from '../Preloader/Preloader.jsx'
 import Icon from '../Icon/Icon.jsx'
 import './NextHoliday.css'
 
-// Datas comerciais (só do Brasil por enquanto) e aniversários, de hoje em diante.
+// Datas comerciais e aniversários, de hoje em diante.
 function upcomingExtras(countryCode, team) {
   const year = new Date().getFullYear()
-  const commercial =
-    countryCode === 'BR' ? [...getCommercialDates(year), ...getCommercialDates(year + 1)] : []
+  const commercial = [
+    ...getCommercialDates(year, countryCode),
+    ...getCommercialDates(year + 1, countryCode),
+  ]
   const birthdays = [...getBirthdays(team, year), ...getBirthdays(team, year + 1)]
   return [...commercial, ...birthdays].filter((item) => daysUntil(item.date) >= 0)
 }
 
 // "Sua véspera": cartões com o que vem por aí para o negócio.
-function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage, onOpenBusiness }) {
+function NextHoliday({
+  countryCode = DEFAULT_COUNTRY,
+  team = [],
+  ownHolidays = [],
+  onCreateMessage,
+  onOpenBusiness,
+}) {
   const business = useContext(BusinessContext)
-  const [result, setResult] = useState({ status: 'loading', dates: [] })
+  const city = useCity(business)
+  const [result, setResult] = useState({ status: 'loading', holidays: [] })
   const country = getCountry(countryCode) ?? getCountry(DEFAULT_COUNTRY)
 
   useEffect(() => {
     let ignore = false
     getUpcomingHolidays(country.code)
       .then((holidays) => {
-        const dates = mergeByDate(holidays, upcomingExtras(country.code, team))
-        if (!ignore) setResult({ status: 'success', dates })
+        if (!ignore) setResult({ status: 'success', holidays })
       })
       .catch(() => {
-        if (!ignore) setResult({ status: 'error', dates: [] })
+        if (!ignore) setResult({ status: 'error', holidays: [] })
       })
     return () => {
       ignore = true
     }
-  }, [country.code, team])
+  }, [country.code])
 
-  const { status, dates } = result
+  const { status, holidays } = result
+  const year = new Date().getFullYear()
+  const localHolidays = [year, year + 1]
+    .flatMap((item) => getLocalHolidays(item, business, city.data, ownHolidays))
+    .filter((item) => daysUntil(item.date) >= 0)
+  const dates = mergeByDate(
+    joinHolidays(holidays, localHolidays),
+    upcomingExtras(country.code, team),
+  )
   const nextDate = dates.find((item) => item.kind !== 'birthday')
-  const bridgeHoliday = dates.find((item) => item.kind === 'holiday' && getBridge(item.date))
+  const bridgeHoliday = dates.find((item) => getBridge(item))
   const birthday = dates.find((item) => item.kind === 'birthday')
 
   return (
@@ -62,11 +88,11 @@ function NextHoliday({ countryCode = DEFAULT_COUNTRY, team = [], onCreateMessage
       {status === 'success' && (
         <ul className="next-holiday__cards">
           {nextDate ? (
-            <li className={`next-holiday__card next-holiday__card_${nextDate.kind}`}>
+            <li className={`next-holiday__card next-holiday__card_${getDateType(nextDate)}`}>
               <span className="next-holiday__icon" aria-hidden="true">
                 <Icon name={nextDate.kind === 'commercial' ? 'bag' : 'calendar'} />
               </span>
-              <p className="next-holiday__label">{kindLabels[nextDate.kind]}</p>
+              <p className="next-holiday__label">{typeLabels[getDateType(nextDate)]}</p>
               <h3 className="next-holiday__name">{nextDate.localName}</h3>
               <p className="next-holiday__date">
                 {formatDate(nextDate.date)} · {weekdayName(nextDate.date)}

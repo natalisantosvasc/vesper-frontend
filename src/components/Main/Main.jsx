@@ -6,7 +6,14 @@ import About from '../About/About.jsx'
 import Icon from '../Icon/Icon.jsx'
 import './Main.css'
 
-function Main({ countryCode, team, onCreateMessage, onOpenBusiness, onOpenTransfer }) {
+function Main({
+  countryCode,
+  team,
+  ownHolidays,
+  onCreateMessage,
+  onOpenBusiness,
+  onOpenTransfer,
+}) {
   return (
     <main className="main">
       <section className="hero">
@@ -42,6 +49,7 @@ function Main({ countryCode, team, onCreateMessage, onOpenBusiness, onOpenTransf
       <NextHoliday
         countryCode={countryCode}
         team={team}
+        ownHolidays={ownHolidays}
         onCreateMessage={onCreateMessage}
         onOpenBusiness={onOpenBusiness}
       />

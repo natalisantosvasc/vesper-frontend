@@ -1,0 +1,43 @@
+/* Bloco "local-note" (aviso dos feriados da cidade, no Calendário) */
+.local-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-bottom: 32px;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+/* sem cidade cadastrada: fica em destaque */
+.local-note_highlight {
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-radius: var(--radius-small);
+  font-size: 15px;
+  color: var(--color-ink-soft);
+  background: var(--color-tint);
+}
+
+.local-note__text {
+  display: flex;
+  gap: 8px;
+}
+
+.local-note__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-primary);
+}
+
+.local-note__button {
+  padding: 4px 0;
+  border: 0;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: none;
+}
+
+.local-note__button:hover {
+  text-decoration: underline;
+}

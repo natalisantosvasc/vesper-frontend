@@ -29,7 +29,8 @@ function PartnerMessageModal({ partner, business, onOpenBusiness, onClose }) {
     getUpcomingHolidays(business.countryCode)
       .then((holidays) => {
         if (ignore) return
-        setResult({ status: holidays.length > 0 ? 'success' : 'empty', holiday: holidays[0] ?? null })
+        const holiday = holidays.find((item) => !item.isWorkday) ?? null
+        setResult({ status: holiday ? 'success' : 'empty', holiday })
       })
       .catch(() => {
         if (!ignore) setResult({ status: 'error', holiday: null })

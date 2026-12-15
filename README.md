@@ -12,10 +12,12 @@ Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end
 ## Funcionalidades
 
 - **Início:** próxima data importante com contagem regressiva, alerta de possível emenda, próximo aniversário da equipe e atalho para o clima.
-- **Calendário:** feriados nacionais do Brasil, Estados Unidos, Portugal, Argentina e México, datas comerciais do Brasil e aniversários da equipe.
+- **Calendário:** feriados nacionais, estaduais e municipais, pontos facultativos, datas comerciais e aniversários da equipe, cada tipo com a sua cor.
+  - Os feriados do estado e da cidade seguem a cidade cadastrada em **Meu negócio**. Se faltar algum, dá para adicionar.
+  - O Brasil é fixo. Outros países entram pela lista **Mais países**, com feriados nacionais e, em alguns, datas comerciais.
   - Visão **Mês**, com a grade do mês e os cartões das datas.
   - Visão **Ano**, com as próximas datas primeiro e depois as que já passaram, 3 de cada vez, no botão "Mostrar mais".
-  - Filtros por país, ano e tipo de data.
+  - Filtros por ano e tipo de data.
 - **Mensagens prontas:** textos para clientes, funcionários e fornecedores em português, inglês e espanhol, com as opções "Vamos abrir", "Não vamos abrir", "Vamos emendar" e horário especial no dia. Dá para copiar o texto ou enviar direto pelo WhatsApp.
 - **Aniversários da equipe:** cadastro manual ou por planilha CSV, com modelo para visualizar e baixar.
 - **Clima:** previsão de 7 dias com dicas feitas para o tipo de negócio (restaurante, salão, loja...) e para o jeito de atender (no local, delivery, visitas, mesas ao ar livre ou on-line) quando há chuva, calor ou frio. Ao digitar a cidade, aparece uma lista de sugestões com estado e país para escolher a cidade certa.
@@ -33,11 +35,19 @@ Todas são gratuitas e não precisam de chave.
 | [Open-Meteo](https://open-meteo.com) | Busca de cidades e previsão do tempo |
 | [BrasilAPI](https://brasilapi.com.br) | Dados do CNPJ na Receita Federal |
 
+### Feriados estaduais e municipais
+
+Não há uma API gratuita e oficial para eles, então os dados ficam no projeto:
+
+- **Estaduais:** `src/utils/states.js`, conferidos em decretos e tribunais dos estados.
+- **Municipais:** `public/feriados`, um arquivo por estado (o navegador baixa só o do estado escolhido). A base é o projeto aberto [feriados-brasil](https://github.com/joaopbini/feriados-brasil) (licença MIT), com 3.844 das 5.570 cidades. Em 612 cidades de Minas Gerais, São Paulo e no Distrito Federal, as datas seguem as listas dos tribunais para 2026.
+- As cidades podem mudar os seus feriados, por isso o Calendário pede para conferir no site da prefeitura.
+
 ## Segurança
 
 - Sem login, sem senhas e sem chaves de API no código.
 - Arquivos enviados (planilha e cópia dos dados) são conferidos campo por campo.
-- Cabeçalhos de proteção no arquivo `public/_headers`: o site só roda código próprio, só conversa com as APIs da lista e não abre dentro de outros sites.
+- Cabeçalhos de proteção no arquivo `public/_headers`: o site só roda código próprio, só conversa com ele mesmo e com as APIs da lista e não abre dentro de outros sites.
 
 ## Tecnologias
 

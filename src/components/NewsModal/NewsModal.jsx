@@ -8,6 +8,11 @@ import './NewsModal.css'
 function NewsModal({ onOpenBusiness, onClose }) {
   return (
     <Modal title="Novidades" subtitle="O que chegou de novo no Vésper." onClose={onClose}>
+      {news.length === 0 && (
+        <p className="news__empty">
+          Nenhuma novidade por enquanto. Quando chegar algo novo, você vê aqui.
+        </p>
+      )}
       <ul className="news">
         {news.map((item) => (
           <li key={item.id} className="news__item">

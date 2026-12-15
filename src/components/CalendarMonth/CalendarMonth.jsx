@@ -1,4 +1,4 @@
-import { parseDate } from '../../utils/dates.js'
+import { getDateType, parseDate } from '../../utils/dates.js'
 import Icon from '../Icon/Icon.jsx'
 import './CalendarMonth.css'
 
@@ -66,14 +66,13 @@ function CalendarMonth({ year, month, dates, onPrev, onNext }) {
           const dayDates = dates.filter((item) => item.date === key)
           const first = dayDates[0]
           const classes = ['month__day']
-          if (first) classes.push(`month__day_${first.kind}`)
+          if (first) classes.push(`month__day_${getDateType(first)}`)
           if (key === todayKey) classes.push('month__day_today')
 
           return (
             <div
               key={key}
               className={classes.join(' ')}
-              style={first?.kind === 'holiday' ? { '--day-color': first.color } : undefined}
               title={dayDates.map((item) => item.localName).join(', ') || undefined}
             >
               <span className="month__number">{day}</span>
@@ -92,13 +91,6 @@ function CalendarMonth({ year, month, dates, onPrev, onNext }) {
           )
         })}
       </div>
-
-      <ul className="month__legend">
-        <li className="month__legend-item month__legend-item_holiday">Feriado</li>
-        <li className="month__legend-item month__legend-item_commercial">Data comercial</li>
-        <li className="month__legend-item month__legend-item_birthday">Aniversário</li>
-        <li className="month__legend-item month__legend-item_today">Hoje</li>
-      </ul>
     </div>
   )
 }

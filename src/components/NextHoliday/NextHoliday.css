@@ -41,8 +41,20 @@
   box-shadow: var(--shadow);
 }
 
-.next-holiday__card_holiday {
+.next-holiday__card_national {
   --card-color: var(--color-success);
+}
+
+.next-holiday__card_state {
+  --card-color: var(--color-state);
+}
+
+.next-holiday__card_city {
+  --card-color: var(--color-city);
+}
+
+.next-holiday__card_optional {
+  --card-color: var(--color-text);
 }
 
 .next-holiday__card_birthday {

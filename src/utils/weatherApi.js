@@ -16,6 +16,7 @@ function toPlace(result) {
   return {
     id: result.id,
     name: result.name,
+    stateName: result.admin1,
     region: [result.admin1, result.country].filter(Boolean).join(', '),
     countryCode: result.country_code,
     latitude: result.latitude,
@@ -43,16 +44,18 @@ export function searchCities(text, countryCode) {
     })
 }
 
-// Nome da cidade -> a primeira cidade encontrada (usado só na abertura da página).
-function findCity(city, countryCode) {
-  const params = new URLSearchParams({ name: city, count: '1', language: 'pt', format: 'json' })
+// Nome da cidade -> a cidade encontrada (usado só na abertura da página). Com o estado,
+// escolhe a certa entre as cidades de mesmo nome (ex.: Bom Jesus existe em vários).
+function findCity(city, countryCode, stateName) {
+  const count = stateName ? '50' : '1'
+  const params = new URLSearchParams({ name: city, count, language: 'pt', format: 'json' })
   if (countryCode) params.set('countryCode', countryCode)
   return request(`${GEO_API_URL}?${params}`)
     .then(checkResponse)
     .then((data) => {
-      const result = data.results?.[0]
-      if (!result) return Promise.reject(new Error('not-found'))
-      return toPlace(result)
+      const places = (data.results ?? []).map(toPlace)
+      const place = places.find((item) => item.stateName === stateName) ?? places[0]
+      return place ?? Promise.reject(new Error('not-found'))
     })
 }
 
@@ -85,8 +88,8 @@ export function getForecast(place) {
 }
 
 // Previsão a partir do nome (abertura da página, com a cidade do "Meu negócio").
-export function getWeather(city, countryCode) {
-  return findCity(city, countryCode).then(getForecast)
+export function getWeather(city, countryCode, stateName) {
+  return findCity(city, countryCode, stateName).then(getForecast)
 }
 
 // Código do tempo (padrão WMO) -> texto e ícone.

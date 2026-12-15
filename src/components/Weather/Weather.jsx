@@ -13,6 +13,7 @@ import {
   RAIN_LIMIT,
   SUGGEST_DELAY_MS,
 } from '../../utils/constants.js'
+import { getState } from '../../utils/states.js'
 import { parseDate } from '../../utils/dates.js'
 import Preloader from '../Preloader/Preloader.jsx'
 import Icon from '../Icon/Icon.jsx'
@@ -26,6 +27,7 @@ function shortDay(dateKey) {
 // Página Clima: previsão da semana com dicas para o negócio.
 function Weather({ business }) {
   const startCity = business.city || DEFAULT_CITY
+  const stateName = getState(business.state)?.name
   const [query, setQuery] = useState(startCity)
   // Cidade escolhida. Na abertura só temos o nome; depois, a cidade escolhida na lista.
   const [place, setPlace] = useState({ name: startCity })
@@ -48,7 +50,9 @@ function Weather({ business }) {
 
   useEffect(() => {
     let ignore = false
-    const request = place.latitude ? getForecast(place) : getWeather(place.name, business.countryCode)
+    const request = place.latitude
+      ? getForecast(place)
+      : getWeather(place.name, business.countryCode, stateName)
     request
       .then((data) => {
         if (!ignore) setResult({ key: searchKey, data, error: null })
@@ -62,7 +66,7 @@ function Weather({ business }) {
     return () => {
       ignore = true
     }
-  }, [place, searchKey, business.countryCode])
+  }, [place, searchKey, business.countryCode, stateName])
 
   // Espera a pessoa parar de digitar um pouquinho e busca as cidades parecidas.
   useEffect(() => {

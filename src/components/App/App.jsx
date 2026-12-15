@@ -14,6 +14,7 @@ import NewsModal from '../NewsModal/NewsModal.jsx'
 import { loadBusiness, saveBusiness } from '../../utils/business.js'
 import { BusinessContext } from '../../contexts/BusinessContext.js'
 import { loadTeam, saveTeam } from '../../utils/team.js'
+import { loadOwnHolidays, saveOwnHolidays } from '../../utils/ownHolidays.js'
 import { saveSuppliers } from '../../utils/suppliers.js'
 import { countUnseenNews, markNewsAsSeen } from '../../utils/news.js'
 import './App.css'
@@ -21,6 +22,7 @@ import './App.css'
 function App() {
   const [business, setBusiness] = useState(loadBusiness)
   const [team, setTeam] = useState(loadTeam)
+  const [ownHolidays, setOwnHolidays] = useState(loadOwnHolidays)
   const [isBusinessOpen, setIsBusinessOpen] = useState(false)
   const [isTransferOpen, setIsTransferOpen] = useState(false)
   const [isNewsOpen, setIsNewsOpen] = useState(false)
@@ -41,11 +43,17 @@ function App() {
     setTeam(newTeam)
   }
 
+  function handleOwnHolidaysChange(newHolidays) {
+    saveOwnHolidays(newHolidays)
+    setOwnHolidays(newHolidays)
+  }
+
   // Restaurar cópia: grava tudo e recarrega a página para cada tela ler os dados novos.
   function handleRestore(data) {
     saveBusiness(data.business)
     saveTeam(data.team)
     saveSuppliers(data.suppliers)
+    saveOwnHolidays(data.ownHolidays)
     window.location.reload()
   }
 
@@ -81,6 +89,7 @@ function App() {
               <Main
                 countryCode={business.countryCode}
                 team={team}
+                ownHolidays={ownHolidays}
                 onCreateMessage={setMessageHoliday}
                 onOpenBusiness={() => setIsBusinessOpen(true)}
                 onOpenTransfer={() => setIsTransferOpen(true)}
@@ -91,7 +100,10 @@ function App() {
             path="/calendario"
             element={
               <Calendar
+                business={business}
                 team={team}
+                ownHolidays={ownHolidays}
+                onOwnHolidaysChange={handleOwnHolidaysChange}
                 onCreateMessage={setMessageHoliday}
                 onOpenBusiness={() => setIsBusinessOpen(true)}
               />
