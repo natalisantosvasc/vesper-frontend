@@ -116,6 +116,19 @@
   color: var(--color-muted);
 }
 
+.suppliers__message {
+  padding: 4px 0;
+  border: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: none;
+}
+
+.suppliers__message:hover {
+  text-decoration: underline;
+}
+
 .suppliers__remove {
   display: flex;
   padding: 4px;
@@ -206,6 +219,25 @@
   background: #fde8e6;
 }
 
+.company__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.company__message {
+  padding: 12px 24px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-white);
+}
+
+.company__message:hover {
+  background: var(--color-tint);
+}
+
 .company__save {
   display: inline-flex;
   align-items: center;
@@ -238,6 +270,20 @@
     font-size: 32px;
   }
 
+  .suppliers__item {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  /* o nome ocupa a linha toda; situação e botões ficam embaixo */
+  .suppliers__info {
+    flex-basis: 100%;
+  }
+
+  .suppliers__remove {
+    margin-left: auto;
+  }
+
   .company {
     padding: 24px;
   }
@@ -250,7 +296,8 @@
     grid-template-columns: 1fr;
   }
 
-  .company__save {
+  .company__save,
+  .company__message {
     width: 100%;
   }
 }

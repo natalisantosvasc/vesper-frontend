@@ -1,0 +1,16 @@
+/* Bloco "partner-message" (janela Mensagem para parceiro) */
+.partner-message {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.partner-message__holiday {
+  color: var(--color-text);
+}
+
+.partner-message__notice {
+  padding: 16px;
+  border-radius: var(--radius-small);
+  background: var(--color-birthday-tint);
+}

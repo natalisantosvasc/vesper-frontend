@@ -1,0 +1,29 @@
+/* Bloco "option-group" (botões de escolher uma opção) */
+.option-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.option-group__label {
+  min-width: 72px;
+  margin-right: 4px;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.option-group__button {
+  min-width: 52px;
+  padding: 4px 12px;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--color-primary);
+  background: var(--color-white);
+}
+
+.option-group__button_active {
+  color: var(--color-white);
+  background: var(--color-primary);
+}

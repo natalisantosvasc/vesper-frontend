@@ -14,12 +14,12 @@ Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end
 - **Início:** próxima data importante com contagem regressiva, alerta de possível emenda, próximo aniversário da equipe e atalho para o clima.
 - **Calendário:** feriados nacionais do Brasil, Estados Unidos, Portugal, Argentina e México, datas comerciais do Brasil e aniversários da equipe.
   - Visão **Mês**, com a grade do mês e os cartões das datas.
-  - Visão **Ano**, com todas as datas do ano, 3 de cada vez, no botão "Mostrar mais".
+  - Visão **Ano**, com as próximas datas primeiro e depois as que já passaram, 3 de cada vez, no botão "Mostrar mais".
   - Filtros por país, ano e tipo de data.
 - **Mensagens prontas:** textos para clientes, funcionários e fornecedores em português, inglês e espanhol, com as opções "Vamos abrir", "Não vamos abrir", "Vamos emendar" e horário especial no dia. Dá para copiar o texto ou enviar direto pelo WhatsApp.
 - **Aniversários da equipe:** cadastro manual ou por planilha CSV, com modelo para visualizar e baixar.
 - **Clima:** previsão de 7 dias com dicas feitas para o tipo de negócio (restaurante, salão, loja...) e para o jeito de atender (no local, delivery, visitas, mesas ao ar livre ou on-line) quando há chuva, calor ou frio. Ao digitar a cidade, aparece uma lista de sugestões com estado e país para escolher a cidade certa.
-- **Parceiros:** consulta do CNPJ de fornecedores, prestadores de serviço e outras empresas, com validação do número (inclusive o CNPJ com letras), situação da empresa (ativa ou não) e lista de parceiros salvos.
+- **Parceiros:** consulta do CNPJ de fornecedores, prestadores de serviço e outras empresas, com validação do número (inclusive o CNPJ com letras), situação da empresa (ativa ou não), lista de parceiros salvos e mensagens prontas para fornecedores, prestadores de serviço, clientes e parcerias (orçamento, dados da nota fiscal, proposta de parceria e aviso do próximo feriado).
 - **Meu negócio:** nome, tipo, cidade e horários do negócio (segunda a sexta, fim de semana e feriados), usados nas mensagens e no clima.
 - **Privacidade:** os dados ficam salvos só no navegador de cada pessoa (localStorage); só a cidade (Open-Meteo) e o CNPJ digitado (BrasilAPI) são enviados para as consultas. Há opção de baixar e restaurar uma cópia em arquivo `.json`. A página inicial tem o passo a passo para levar os dados para outro navegador ou aparelho.
 

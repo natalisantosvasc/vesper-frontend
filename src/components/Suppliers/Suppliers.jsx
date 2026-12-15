@@ -4,6 +4,7 @@ import { loadSuppliers, saveSuppliers } from '../../utils/suppliers.js'
 import { formatDate } from '../../utils/dates.js'
 import Preloader from '../Preloader/Preloader.jsx'
 import Icon from '../Icon/Icon.jsx'
+import PartnerMessageModal from '../PartnerMessageModal/PartnerMessageModal.jsx'
 import './Suppliers.css'
 
 const errors = {
@@ -12,13 +13,15 @@ const errors = {
   network: 'Não foi possível consultar agora. Verifique sua conexão e tente de novo.',
 }
 
-// Página Fornecedores: consulta o CNPJ e guarda os fornecedores.
-function Suppliers() {
+// Página Parceiros: consulta o CNPJ, guarda os parceiros e cria mensagens para eles.
+function Suppliers({ business, onOpenBusiness }) {
   const [cnpj, setCnpj] = useState('')
   const [status, setStatus] = useState('idle') // idle | loading | success | error
   const [company, setCompany] = useState(null)
   const [error, setError] = useState(null)
   const [suppliers, setSuppliers] = useState(loadSuppliers)
+  // parceiro escolhido para criar mensagem (null = janela fechada)
+  const [messagePartner, setMessagePartner] = useState(null)
 
   function updateSuppliers(list) {
     setSuppliers(list)
@@ -129,30 +132,43 @@ function Suppliers() {
             </p>
           )}
 
-          <button
-            type="button"
-            className="company__save"
-            disabled={isSaved}
-            onClick={() =>
-              updateSuppliers([
-                ...suppliers,
-                {
-                  cnpj: company.cnpj,
-                  name: company.tradeName || company.name,
-                  isActive: company.isActive,
-                  status: company.status,
-                },
-              ])
-            }
-          >
-            {isSaved ? (
-              <>
-                <Icon name="check" size={18} /> Salvo nos seus parceiros
-              </>
-            ) : (
-              'Salvar parceiro'
+          <div className="company__actions">
+            <button
+              type="button"
+              className="company__save"
+              disabled={isSaved}
+              onClick={() =>
+                updateSuppliers([
+                  ...suppliers,
+                  {
+                    cnpj: company.cnpj,
+                    name: company.tradeName || company.name,
+                    isActive: company.isActive,
+                    status: company.status,
+                  },
+                ])
+              }
+            >
+              {isSaved ? (
+                <>
+                  <Icon name="check" size={18} /> Salvo nos seus parceiros
+                </>
+              ) : (
+                'Salvar parceiro'
+              )}
+            </button>
+            {company.isActive && (
+              <button
+                type="button"
+                className="company__message"
+                onClick={() =>
+                  setMessagePartner({ cnpj: company.cnpj, name: company.tradeName || company.name })
+                }
+              >
+                Criar mensagem
+              </button>
             )}
-          </button>
+          </div>
         </article>
       )}
 
@@ -177,6 +193,16 @@ function Suppliers() {
                 >
                   {item.isActive ? 'Ativa' : item.status}
                 </span>
+                {item.isActive && (
+                  <button
+                    type="button"
+                    className="suppliers__message"
+                    aria-label={`Criar mensagem para ${item.name}`}
+                    onClick={() => setMessagePartner(item)}
+                  >
+                    Criar mensagem
+                  </button>
+                )}
                 <button
                   type="button"
                   className="suppliers__remove"
@@ -199,6 +225,18 @@ function Suppliers() {
           BrasilAPI
         </a>
       </p>
+
+      {messagePartner && (
+        <PartnerMessageModal
+          partner={messagePartner}
+          business={business}
+          onOpenBusiness={() => {
+            setMessagePartner(null)
+            onOpenBusiness()
+          }}
+          onClose={() => setMessagePartner(null)}
+        />
+      )}
     </main>
   )
 }

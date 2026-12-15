@@ -90,6 +90,9 @@ const closed = {
       `Oi, equipe! 👋\n\nLembrete: ${d.date} é ${d.holiday} e ${d.name} não vai abrir.\n\nSe a escala mudar, eu aviso por aqui. Bom descanso!`,
     fornecedores: (d) =>
       `Olá!\n\nInformamos que ${d.name} não vai funcionar ${d.onDate} (${d.holiday}).\n\nPor favor, ajustem entregas e cobranças para outro dia. Nosso horário normal é ${d.week}.\n\nObrigado!`,
+    // prestadores de serviço e parcerias (página Parceiros, só em português)
+    empresas: (d) =>
+      `Olá!\n\nInformamos que ${d.name} não vai funcionar ${d.onDate} (${d.holiday}).\n\nSe tivermos algo marcado para esse dia, podemos combinar outra data. Nosso horário normal é ${d.week}.\n\nObrigado!`,
   },
   en: {
     clientes: (d) =>
@@ -164,6 +167,8 @@ const templates = {
           `Oi, equipe! 👋\n\nBoa notícia: vamos emendar o feriado de ${d.holiday}! ${d.name} não vai abrir ${d.bothDays}.\n\nSe a escala mudar, eu aviso por aqui. Bom descanso!`,
         fornecedores: (d) =>
           `Olá!\n\nInformamos que ${d.name} não vai funcionar ${d.bothDays}.\n\nPor favor, ajustem entregas e cobranças para outro dia. Nosso horário normal é ${d.week}.\n\nObrigado!`,
+        empresas: (d) =>
+          `Olá!\n\nInformamos que ${d.name} não vai funcionar ${d.bothDays}.\n\nSe tivermos algo marcado para esses dias, podemos combinar outra data. Nosso horário normal é ${d.week}.\n\nObrigado!`,
       },
       en: {
         clientes: (d) =>
@@ -190,6 +195,8 @@ const templates = {
           `Oi, equipe! 👋\n\nLembrete: ${d.date} é ${d.holiday} e ${d.name} vai abrir, das ${d.opens} às ${d.closes}.\n\nVou confirmar a escala de quem trabalha nesse dia por aqui. Qualquer dúvida, me chamem!`,
         fornecedores: (d) =>
           `Olá!\n\nInformamos que ${d.name} vai funcionar ${d.openWay} no feriado de ${d.holiday} (${d.date}), das ${d.opens} às ${d.closes}.\n\nEntregas podem ser feitas nesse horário.\n\nObrigado!`,
+        empresas: (d) =>
+          `Olá!\n\nInformamos que ${d.name} vai funcionar ${d.openWay} no feriado de ${d.holiday} (${d.date}), das ${d.opens} às ${d.closes}.\n\nSe precisarem falar com a gente, é só chamar nesse horário.\n\nObrigado!`,
       },
       en: {
         clientes: (d) =>
