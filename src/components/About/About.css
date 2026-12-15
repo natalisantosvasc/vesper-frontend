@@ -4,18 +4,34 @@
 }
 
 .about__content {
-  display: flex;
-  align-items: center;
-  gap: 40px;
   max-width: var(--page-width);
   margin: 0 auto;
   padding: 64px var(--page-padding);
 }
 
+.about__signature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0 20px;
+}
+
+.about__name {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.about__role {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
 .about__photo-frame {
   flex-shrink: 0;
-  width: 144px;
-  height: 144px;
+  width: 58px;
+  height: 58px;
   overflow: hidden;
   border-radius: 50%;
 }
@@ -60,15 +76,7 @@
 
 @media (max-width: 767px) {
   .about__content {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
     padding: 48px var(--page-padding);
-  }
-
-  .about__photo-frame {
-    width: 112px;
-    height: 112px;
   }
 
   .about__title {
