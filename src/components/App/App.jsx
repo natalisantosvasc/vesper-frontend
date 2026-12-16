@@ -97,7 +97,7 @@ function App() {
               />
             }
           />
-          <Route path="/clima" element={<Weather business={business} />} />
+          <Route path="/clima" element={<Weather key={`${business.countryCode}-${business.state}-${business.city}`} business={business} />} />
           <Route path="/parceiros" element={<Suppliers business={business} onOpenBusiness={() => setIsBusinessOpen(true)} />} />
           {/* endereço antigo continua funcionando */}
           <Route path="/fornecedores" element={<Navigate to="/parceiros" replace />} />

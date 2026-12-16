@@ -19,7 +19,7 @@ function TeamSection({ team, onChange }) {
   // junta sem repetir a mesma pessoa no mesmo dia
   function addPeople(people) {
     const ids = new Set(team.map((person) => person.id))
-    onChange([...team, ...people.filter((person) => !ids.has(person.id))])
+    onChange([...team, ...people.filter((person) => !ids.has(person.id) && ids.add(person.id))])
   }
 
   function handleFile(evt) {

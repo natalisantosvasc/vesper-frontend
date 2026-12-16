@@ -65,7 +65,12 @@ function Suppliers({ business, onOpenBusiness }) {
           id="supplier-cnpj"
           className="suppliers__input"
           value={cnpj}
-          onChange={(evt) => setCnpj(formatCnpj(evt.target.value))}
+          onChange={(evt) => {
+            setCnpj(formatCnpj(evt.target.value))
+            setCompany(null)
+            setStatus('idle')
+          }}
+          readOnly={status === 'loading'}
           placeholder="00.000.000/0000-00"
           autoCapitalize="characters"
           autoComplete="off"
