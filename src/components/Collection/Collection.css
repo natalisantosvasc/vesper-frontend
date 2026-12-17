@@ -1,0 +1,77 @@
+/* Bloco "collection" (acervo de mensagens e dicas, em números) */
+.collection {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding) 80px;
+}
+
+.collection__title {
+  margin-bottom: 12px;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.collection__text {
+  max-width: 720px;
+  margin-bottom: 32px;
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.collection__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.collection__item {
+  padding: 24px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.collection__label {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.collection__value {
+  display: block;
+  font-size: 40px;
+  line-height: 1.2;
+  color: var(--color-accent);
+}
+
+.collection__detail {
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+@media (max-width: 1023px) {
+  .collection__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .collection {
+    padding-bottom: 56px;
+  }
+
+  .collection__title {
+    font-size: 28px;
+  }
+
+  .collection__list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .collection__item {
+    padding: 16px;
+  }
+
+  .collection__value {
+    font-size: 32px;
+  }
+}

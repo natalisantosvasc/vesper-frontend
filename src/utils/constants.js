@@ -16,6 +16,7 @@ export const SUGGEST_DELAY_MS = 300
 export const BUSINESS_STORAGE_KEY = 'vesper-business'
 export const TEAM_STORAGE_KEY = 'vesper-team'
 export const SUPPLIERS_STORAGE_KEY = 'vesper-suppliers'
+export const OWN_HOLIDAYS_STORAGE_KEY = 'vesper-own-holidays'
 export const COUNTRIES_STORAGE_KEY = 'vesper-countries'
 export const NEWS_STORAGE_KEY = 'vesper-news'
 export const THEME_STORAGE_KEY = 'vesper-theme' // também está em public/theme.js
@@ -41,3 +42,7 @@ export const CARDS_PER_PAGE = 3
 export const MAX_FILE_SIZE = 1024 * 1024
 
 export const MS_PER_DAY = 24 * 60 * 60 * 1000
+
+// Links do Alva: preencher só no lançamento (vazios, o convite não aparece no site)
+export const ALVA_FEEDBACK_URL = ''
+export const ALVA_URL = ''

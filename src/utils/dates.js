@@ -3,11 +3,15 @@ import { MS_PER_DAY } from './constants.js'
 // Nome de cada tipo de data, para as etiquetas dos cartões.
 export const typeLabels = {
   national: 'Feriado nacional',
+  state: 'Feriado estadual',
+  city: 'Feriado municipal',
+  optional: 'Ponto facultativo',
   commercial: 'Data comercial',
   birthday: 'Aniversário da equipe',
 }
 
-// Tipo da data, que define a etiqueta e a cor: national, commercial ou birthday.
+// Tipo da data, que define a etiqueta e a cor: nos feriados é a abrangência
+// (national, state, city, optional); nas outras, commercial ou birthday.
 export function getDateType(item) {
   return item.scope ?? item.kind
 }
@@ -57,9 +61,9 @@ export function weekdayName(dateKey) {
 }
 
 // Feriado na terça ou na quinta costuma virar "emenda" (ponte).
-// Só vale para feriados.
+// Só vale para feriados (e não para os dias em que quase todo mundo trabalha).
 export function getBridge(item) {
-  if (item.kind !== 'holiday') return null
+  if (item.kind !== 'holiday' || item.isWorkday) return null
   const weekday = parseDate(item.date).getDay()
   if (weekday === 2) return 'Possível emenda com a segunda-feira'
   if (weekday === 4) return 'Possível emenda com a sexta-feira'

@@ -1,0 +1,37 @@
+/* Bloco "alva" (convite para opinar pelo Alva, dentro de Sobre a autora) */
+.alva {
+  max-width: 680px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.alva__title {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.alva__text {
+  margin-bottom: 12px;
+  color: var(--color-text);
+}
+
+.alva__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.alva__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-accent);
+}
+
+.alva__link:hover {
+  text-decoration: underline;
+}

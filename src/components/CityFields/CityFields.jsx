@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { loadCities, states } from '../../utils/states.js'
+import { loadCities } from '../../utils/localHolidays.js'
+import { states } from '../../utils/states.js'
 
 // Estado e cidade do Brasil, escolhidos em listas: assim o nome fica sempre exato
-// e o Clima já abre na cidade certa. (Usa as classes do formulário Meu negócio.)
+// e o Vésper acha os feriados certos. (Usa as classes do formulário Meu negócio.)
 function CityFields({ state, city, onChange }) {
   const [result, setResult] = useState({ state: '', names: [], error: false })
 
@@ -10,8 +11,8 @@ function CityFields({ state, city, onChange }) {
     if (!state) return undefined
     let ignore = false
     loadCities(state)
-      .then((names) => {
-        if (!ignore) setResult({ state, names, error: false })
+      .then((cities) => {
+        if (!ignore) setResult({ state, names: Object.keys(cities), error: false })
       })
       .catch(() => {
         if (!ignore) setResult({ state, names: [], error: true })

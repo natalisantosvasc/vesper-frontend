@@ -12,8 +12,9 @@ Projeto final do curso de Desenvolvimento Web da TripleTen (aplicativo front-end
 ## Funcionalidades
 
 - **Início:** próxima data importante com contagem regressiva, alerta de possível emenda, próximo aniversário da equipe e atalho para o clima.
-- **Calendário:** feriados nacionais, datas comerciais e aniversários da equipe, cada tipo com a sua cor.
-  - O Brasil é fixo. Outros países entram pela lista **Mais países**, com os feriados nacionais (e as datas comerciais dos Estados Unidos, Portugal, Argentina e México).
+- **Calendário:** feriados nacionais, estaduais e municipais, pontos facultativos, datas comerciais e aniversários da equipe, cada tipo com a sua cor.
+  - Os feriados do estado e da cidade seguem a cidade cadastrada em **Meu negócio**. Se faltar algum, dá para adicionar.
+  - O Brasil é fixo. Outros países entram pela lista **Mais países**, com feriados nacionais e, em alguns, datas comerciais.
   - Visão **Mês**, com a grade do mês e os cartões das datas.
   - Visão **Ano**, com as próximas datas primeiro e depois as que já passaram, 3 de cada vez, no botão "Mostrar mais".
   - Filtros por ano e tipo de data.
@@ -35,11 +36,19 @@ Todas são gratuitas e não precisam de chave.
 | [Open-Meteo](https://open-meteo.com) | Busca de cidades e previsão do tempo |
 | [BrasilAPI](https://brasilapi.com.br) | Dados do CNPJ na Receita Federal |
 
+### Feriados estaduais e municipais
+
+Não há uma API gratuita e oficial para eles, então os dados ficam no projeto:
+
+- **Estaduais:** `src/utils/states.js`, conferidos em decretos e tribunais dos estados.
+- **Municipais:** `public/feriados`, um arquivo por estado (o navegador baixa só o do estado escolhido). A base é o projeto aberto [feriados-brasil](https://github.com/joaopbini/feriados-brasil) (licença MIT), com 3.844 das 5.570 cidades. Em 612 cidades de Minas Gerais, São Paulo e no Distrito Federal, as datas seguem as listas dos tribunais para 2026.
+- As cidades podem mudar os seus feriados, por isso o Calendário pede para conferir no site da prefeitura.
+
 ## Segurança
 
 - Sem login, sem senhas e sem chaves de API no código.
 - Arquivos enviados (planilha e cópia dos dados) são conferidos campo por campo.
-- Cabeçalhos de proteção no arquivo `public/_headers`: o site só roda código próprio, só conversa com as APIs da lista e não abre dentro de outros sites.
+- Cabeçalhos de proteção no arquivo `public/_headers`: o site só roda código próprio, só conversa com ele mesmo e com as APIs da lista e não abre dentro de outros sites.
 
 ## Tecnologias
 

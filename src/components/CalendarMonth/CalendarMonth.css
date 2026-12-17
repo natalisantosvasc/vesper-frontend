@@ -89,6 +89,18 @@
   background: var(--color-success-tint);
 }
 
+.month__day_state {
+  background: var(--color-state-tint);
+}
+
+.month__day_city {
+  background: var(--color-city-tint);
+}
+
+.month__day_optional {
+  background: var(--color-optional-tint);
+}
+
 .month__day_commercial {
   background: var(--color-tint);
 }

@@ -1,4 +1,5 @@
 import photo from '../../assets/nati.jpg'
+import AlvaInvite from '../AlvaInvite/AlvaInvite.jsx'
 import Icon from '../Icon/Icon.jsx'
 import './About.css'
 
@@ -37,6 +38,7 @@ function About() {
         >
           Conheça o Orbix <Icon name="arrow" size={18} />
         </a>
+        <AlvaInvite />
       </div>
     </section>
   )

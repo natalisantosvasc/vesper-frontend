@@ -23,6 +23,11 @@
   --color-birthday-tint: #ffe3ee;
   --color-success: #009c3b;
   --color-success-tint: #d9f0e2;
+  --color-state: #7a3fd1;
+  --color-state-tint: #ece2fb;
+  --color-city: #c25700;
+  --color-city-tint: #ffe6cf;
+  --color-optional-tint: #e6e8ee;
   --color-danger: #c0392b;
   --color-danger-tint: #fde8e6;
 
@@ -51,6 +56,11 @@
   --color-birthday-tint: #4a2440;
   --color-success: #4fd67f;
   --color-success-tint: #17402f;
+  --color-state: #b794ff;
+  --color-state-tint: #38285f;
+  --color-city: #ffa45c;
+  --color-city-tint: #4d3018;
+  --color-optional-tint: #2c3552;
   --color-danger: #ff9d92;
   --color-danger-tint: #4a2329;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);

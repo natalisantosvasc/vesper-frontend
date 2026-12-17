@@ -12,6 +12,18 @@
   background: var(--color-surface);
 }
 
+.holiday-card_state {
+  --card-color: var(--color-state);
+}
+
+.holiday-card_city {
+  --card-color: var(--color-city);
+}
+
+.holiday-card_optional {
+  --card-color: var(--color-muted);
+}
+
 .holiday-card_commercial {
   --card-color: var(--color-accent);
 }

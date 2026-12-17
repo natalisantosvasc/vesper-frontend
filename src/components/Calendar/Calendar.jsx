@@ -6,10 +6,14 @@ import {
   loadPickedCountries,
   savePickedCountries,
 } from '../../utils/countries.js'
+import { getLocalHolidays, joinHolidays } from '../../utils/localHolidays.js'
 import { getCommercialDates, hasCommercialDates, mergeByDate } from '../../utils/commercialDates.js'
 import { getBirthdays } from '../../utils/team.js'
+import { useCity } from '../../hooks/useCity.js'
 import CalendarMonth from '../CalendarMonth/CalendarMonth.jsx'
+import CityHolidaysModal from '../CityHolidaysModal/CityHolidaysModal.jsx'
 import HolidayList from '../HolidayList/HolidayList.jsx'
+import LocalHolidaysNote from '../LocalHolidaysNote/LocalHolidaysNote.jsx'
 import Preloader from '../Preloader/Preloader.jsx'
 import { CARDS_PER_PAGE, DEFAULT_COUNTRY } from '../../utils/constants.js'
 import { daysUntil, getDateType } from '../../utils/dates.js'
@@ -25,7 +29,14 @@ function firstMonth(year) {
   return year === currentYear ? today.getMonth() : 0
 }
 
-function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
+function Calendar({
+  business,
+  team = [],
+  ownHolidays,
+  onOwnHolidaysChange,
+  onCreateMessage,
+  onOpenBusiness,
+}) {
   const [countryCode, setCountryCode] = useState(DEFAULT_COUNTRY)
   // países que a pessoa adicionou ao lado do Brasil
   const [pickedCountries, setPickedCountries] = useState(loadPickedCountries)
@@ -43,6 +54,8 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
   })
   // tipos de data que a pessoa desmarcou
   const [hiddenTypes, setHiddenTypes] = useState([])
+  const [isCityModalOpen, setIsCityModalOpen] = useState(false)
+  const city = useCity(business)
 
   const searchKey = `${countryCode}-${year}`
   const isLoading = result.key !== searchKey
@@ -64,8 +77,15 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
     }
   }, [countryCode, year, searchKey])
 
+  // Feriados estaduais e municipais: só no calendário do Brasil, conforme a cidade
+  // do "Meu negócio".
+  const isBrazil = result.countryCode === 'BR'
+  const hasCity = isBrazil && city.status !== 'none'
+  const localHolidays = hasCity
+    ? getLocalHolidays(result.year, business, city.data, ownHolidays)
+    : []
   const dates = mergeByDate(
-    result.holidays,
+    joinHolidays(result.holidays, localHolidays),
     getCommercialDates(result.year, result.countryCode),
     getBirthdays(team, result.year),
   ).filter((item) => !hiddenTypes.includes(getDateType(item)))
@@ -79,6 +99,9 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
 
   const typeFilters = [
     { key: 'national', label: 'Feriados nacionais', visible: true },
+    { key: 'state', label: 'Feriados estaduais', visible: hasCity },
+    { key: 'city', label: 'Feriados municipais', visible: hasCity },
+    { key: 'optional', label: 'Pontos facultativos', visible: isBrazil },
     {
       key: 'commercial',
       label: 'Datas comerciais',
@@ -229,6 +252,15 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
           ))}
       </div>
 
+      {isBrazil && (
+        <LocalHolidaysNote
+          business={business}
+          city={city}
+          onOpenBusiness={onOpenBusiness}
+          onOpenCityHolidays={() => setIsCityModalOpen(true)}
+        />
+      )}
+
       {isFirstLoad && <Preloader />}
 
       {!isFirstLoad && result.error && (
@@ -311,6 +343,15 @@ function Calendar({ team = [], onCreateMessage, onOpenBusiness }) {
           {team.length > 0 ? 'Editar equipe' : 'Cadastrar equipe'}
         </button>
       </section>
+
+      {isCityModalOpen && (
+        <CityHolidaysModal
+          business={business}
+          holidays={ownHolidays}
+          onChange={onOwnHolidaysChange}
+          onClose={() => setIsCityModalOpen(false)}
+        />
+      )}
     </main>
   )
 }

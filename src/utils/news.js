@@ -13,11 +13,11 @@ import { readFromStorage, saveToStorage } from './download.js'
 //
 // Vazia de propósito: o Vésper ainda não foi lançado. Exemplo de item:
 // {
-//   id: 'nome-da-novidade',
+//   id: 'feriados-da-cidade',
 //   date: '2027-01-15',
-//   title: 'Título curto',
-//   text: 'O que mudou e como usar.',
-//   action: { label: 'Cadastrar equipe' },
+//   title: 'Feriados da sua cidade',
+//   text: 'Cadastre a cidade e veja os feriados municipais e estaduais.',
+//   action: { label: 'Cadastrar cidade' },
 // }
 export const news = []
 

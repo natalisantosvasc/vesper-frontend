@@ -62,6 +62,8 @@ export function getStatusOptions(holiday, business) {
 // ("Nos feriados, o negócio costuma abrir/fechar"). Data comercial em dia que o
 // negócio não abre (ex.: domingo) já vem como fechado; nas outras, a mais comum.
 export function getDefaultStatus(holiday, business) {
+  // ponto facultativo em que quase todo mundo trabalha
+  if (holiday.isWorkday) return 'open'
   if (holiday.kind === 'holiday') return business.opensOnHolidays ? 'open' : 'closed'
   if (holiday.kind === 'commercial' && !getUsualHours(holiday.date, business)) return 'closed'
   return getStatusOptions(holiday)[0].value
@@ -269,16 +271,19 @@ function holidayName(holiday, lang) {
   return getHolidayName(holiday, lang, spanishCountries.includes(holiday.countryCode))
 }
 
-// "the feast of Our Lady..." -> "(feast of Our Lady...)"
+// "the local holiday" -> "(local holiday)"
 function nameInParentheses(holiday, lang) {
   const name = holidayName(holiday, lang)
   return lang === 'en' ? name.replace(/^the /, '') : name
 }
 
-// "o feriado do Dia da Independência"
-function describeDay(name, lang) {
+// "o feriado da Independência", "o ponto facultativo do Dia do Servidor Público"
+function describeDay(holiday, name, lang) {
   const { of } = withArticle(name, lang)
-  return lang === 'es' ? `el feriado ${of}` : `o feriado ${of}`
+  const isOptional = holiday.scope === 'optional'
+  if (name === 'feriado municipal') return lang === 'es' ? `el ${name}` : `o ${name}`
+  if (lang === 'es') return isOptional ? `el día ${of}`.replace('día del Día', 'Día') : `el feriado ${of}`
+  return isOptional ? `o ponto facultativo ${of}` : `o feriado ${of}`
 }
 
 // "na segunda-feira, 8 de fevereiro, nem na terça-feira, 9 de fevereiro (Carnaval)"
@@ -315,7 +320,7 @@ export function buildMessage({ holiday, business, audience, lang, status, hours 
     ofHoliday,
     theHoliday,
     holidayStart: capitalize(theHoliday),
-    theDay: describeDay(name, lang),
+    theDay: describeDay(holiday, name, lang),
     date,
     // data no começo da frase: com letra maiúscula ("Sexta-feira, 25 de...")
     dateStart: capitalize(date),

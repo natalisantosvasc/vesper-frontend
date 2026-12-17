@@ -1,4 +1,6 @@
 // Datas comerciais (não vêm da API: são calculadas aqui).
+import { ruleToDateKey } from './localHolidays.js'
+
 function toKey(year, month, day) {
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 }
@@ -24,6 +26,7 @@ const blackFriday = (year) => shift(nthWeekday(year, 11, 4, 4), 1)
 const datesByCountry = {
   BR: (year) => [
     [toKey(year, 3, 15), 'Dia do Consumidor', 'Consumer Day'],
+    [ruleToDateKey('P+0', year), 'Páscoa', 'Easter'],
     [nthWeekday(year, 5, 0, 2), 'Dia das Mães', "Mother's Day"],
     [toKey(year, 6, 12), 'Dia dos Namorados', "Valentine's Day"],
     [nthWeekday(year, 8, 0, 2), 'Dia dos Pais', "Father's Day"],

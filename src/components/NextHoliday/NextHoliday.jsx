@@ -13,6 +13,8 @@ import {
   typeLabels,
   weekdayName,
 } from '../../utils/dates.js'
+import { getLocalHolidays, joinHolidays } from '../../utils/localHolidays.js'
+import { useCity } from '../../hooks/useCity.js'
 import { getHolidayTip } from '../../utils/tips.js'
 import { BusinessContext } from '../../contexts/BusinessContext.js'
 import Preloader from '../Preloader/Preloader.jsx'
@@ -34,10 +36,12 @@ function upcomingExtras(countryCode, team) {
 function NextHoliday({
   countryCode = DEFAULT_COUNTRY,
   team = [],
+  ownHolidays = [],
   onCreateMessage,
   onOpenBusiness,
 }) {
   const business = useContext(BusinessContext)
+  const city = useCity(business)
   const [result, setResult] = useState({ status: 'loading', holidays: [] })
   const country = getCountry(countryCode) ?? getCountry(DEFAULT_COUNTRY)
 
@@ -56,7 +60,14 @@ function NextHoliday({
   }, [country.code])
 
   const { status, holidays } = result
-  const dates = mergeByDate(holidays, upcomingExtras(country.code, team))
+  const year = new Date().getFullYear()
+  const localHolidays = [year, year + 1]
+    .flatMap((item) => getLocalHolidays(item, business, city.data, ownHolidays))
+    .filter((item) => daysUntil(item.date) >= 0)
+  const dates = mergeByDate(
+    joinHolidays(holidays, localHolidays),
+    upcomingExtras(country.code, team),
+  )
   const nextDate = dates.find((item) => item.kind !== 'birthday')
   const bridgeHoliday = dates.find((item) => getBridge(item))
   const birthday = dates.find((item) => item.kind === 'birthday')

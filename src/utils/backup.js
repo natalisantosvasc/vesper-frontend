@@ -2,6 +2,7 @@
 // e lê esse arquivo de volta (para trocar de aparelho ou depois de limpar o navegador).
 import { cleanBusiness, loadBusiness } from './business.js'
 import { cleanTeam, loadTeam } from './team.js'
+import { cleanOwnHolidays, loadOwnHolidays } from './ownHolidays.js'
 import { cleanSuppliers, loadSuppliers } from './suppliers.js'
 import { downloadFile } from './download.js'
 import { BACKUP_APP, BACKUP_VERSION } from './constants.js'
@@ -14,6 +15,7 @@ export function downloadBackup() {
     business: loadBusiness(),
     team: loadTeam(),
     suppliers: loadSuppliers(),
+    ownHolidays: loadOwnHolidays(),
   }
   downloadFile(
     `vesper-copia-${data.exportedAt.slice(0, 10)}.json`,
@@ -23,7 +25,7 @@ export function downloadBackup() {
 }
 
 // Confere campo por campo: o arquivo pode ter sido editado ou ser de outro site.
-// Devolve { business, team, suppliers } ou lança erro se não for uma cópia do Vésper.
+// Devolve { business, team, suppliers, ownHolidays } ou lança erro se não for uma cópia do Vésper.
 export function parseBackup(json) {
   let data
   try {
@@ -37,5 +39,6 @@ export function parseBackup(json) {
     business: cleanBusiness(data.business),
     team: cleanTeam(data.team),
     suppliers: cleanSuppliers(data.suppliers),
+    ownHolidays: cleanOwnHolidays(data.ownHolidays),
   }
 }

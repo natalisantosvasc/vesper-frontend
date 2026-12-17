@@ -176,7 +176,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .calendar__type {
@@ -199,6 +199,21 @@
 .calendar__type_national {
   --type-color: var(--color-success);
   background: var(--color-success-tint);
+}
+
+.calendar__type_state {
+  --type-color: var(--color-state);
+  background: var(--color-state-tint);
+}
+
+.calendar__type_city {
+  --type-color: var(--color-city);
+  background: var(--color-city-tint);
+}
+
+.calendar__type_optional {
+  --type-color: var(--color-muted);
+  background: var(--color-optional-tint);
 }
 
 .calendar__type_birthday {
