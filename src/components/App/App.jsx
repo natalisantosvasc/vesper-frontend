@@ -99,7 +99,9 @@ function App() {
           <Route
             path="/calendario"
             element={
+              // a key faz o Calendário reabrir no país novo quando ele muda no Meu negócio
               <Calendar
+                key={business.countryCode}
                 business={business}
                 team={team}
                 ownHolidays={ownHolidays}

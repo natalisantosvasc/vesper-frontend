@@ -1,4 +1,6 @@
 // Nomes das datas em português, inglês e espanhol, para as mensagens prontas.
+import { languageForCountry } from './languages.js'
+
 // Cada linha: [português, inglês, espanhol]
 const names = [
   // nacionais e pontos facultativos
@@ -120,6 +122,35 @@ const names = [
   ['Dia da Reforma Protestante', 'Reformation Day', 'Día de la Reforma'],
 ]
 
+// Feriados de outros países que a API às vezes só traz em inglês.
+const foreignNames = [
+  ["National Heroes' Day", 'Dia dos Heróis Nacionais', 'Día de los Héroes Nacionales'],
+  ["International Workers' Day", 'Dia do Trabalhador', 'Día del Trabajador'],
+  ['Maundy Thursday', 'Quinta-feira Santa', 'Jueves Santo'],
+  ['Holy Thursday', 'Quinta-feira Santa', 'Jueves Santo'],
+  ['Holy Saturday', 'Sábado Santo', 'Sábado Santo'],
+  ['Easter Sunday', 'Domingo de Páscoa', 'Domingo de Pascua'],
+  ['Easter Monday', 'Segunda-feira de Páscoa', 'Lunes de Pascua'],
+  ['Whit Monday', 'Segunda-feira de Pentecostes', 'Lunes de Pentecostés'],
+  ['Assumption Day', 'Assunção de Nossa Senhora', 'Asunción de la Virgen'],
+  ["All Saints' Day", 'Dia de Todos os Santos', 'Día de Todos los Santos'],
+  ['Epiphany', 'Dia de Reis', 'Día de Reyes'],
+  ["St. Stephen's Day", 'Dia de Santo Estêvão', 'Día de San Esteban'],
+  ["President's Day", 'Dia do Presidente', 'Día del Presidente'],
+  ['Freedom Day', 'Dia da Liberdade', 'Día de la Libertad'],
+  ['Constitution Day', 'Dia da Constituição', 'Día de la Constitución'],
+  ['Army Day', 'Dia do Exército', 'Día del Ejército'],
+  ['Revolution Day', 'Dia da Revolução', 'Día de la Revolución'],
+  ['National Holiday', 'Dia Nacional', 'Día Nacional'],
+  ["America's Day", 'Dia das Américas', 'Día de las Américas'],
+  ['Columbus Day', 'Dia de Colombo', 'Descubrimiento de América'],
+  [
+    "Francisco Morazán's Day/Soldier's Day",
+    'Dia de Francisco Morazán',
+    'Día de Francisco Morazán',
+  ],
+].map(([english, portuguese, spanish]) => [portuguese, english, spanish])
+
 const genericName = { pt: 'feriado municipal', en: 'the local holiday', es: 'feriado municipal' }
 const cityNames = [
   [/padroeir/, { en: "the patron saint's day", es: 'día del santo patrono' }],
@@ -138,7 +169,24 @@ function simplify(name) {
 }
 
 const byPortuguese = new Map(names.map((row) => [simplify(row[0]), row]))
-const byEnglish = new Map(names.map((row) => [row[1], row]).reverse())
+const byEnglish = new Map([...names, ...foreignNames].map((row) => [row[1], row]).reverse())
+
+function translate(name, lang) {
+  return byEnglish.get(name)?.[lang === 'pt' ? 0 : 2]
+}
+
+// Países de língua inglesa com nomes próprios (ex.: "Labor Day" nos Estados Unidos).
+const ownEnglishNames = ['US', 'GB', 'AU', 'JM', 'BS', 'TT']
+
+// Nome do feriado como aparece na tela, no idioma do país (a regra está em languages.js).
+// "localName" é o nome que a API dá na língua de lá; "name" é o nome em inglês.
+export function getDisplayName({ localName, name, countryCode }) {
+  const lang = languageForCountry(countryCode)
+  if (lang === 'en') return ownEnglishNames.includes(countryCode) ? localName : name
+  // a API às vezes não tem o nome na língua de lá (Andorra vem em catalão)
+  const isForeign = localName === name || byEnglish.has(localName) || countryCode === 'AD'
+  return (isForeign && translate(name, lang)) || localName
+}
 
 // Nome de santo vira o "dia de": "Saint Anthony" -> "Saint Anthony's Day"
 function asDay(name, lang) {
@@ -150,14 +198,13 @@ function asDay(name, lang) {
 }
 
 // Nome da data no idioma da mensagem.
-export function getHolidayName(holiday, lang, isSpanishCountry) {
+export function getHolidayName(holiday, lang) {
   const { localName, name, scope } = holiday
 
   if (holiday.countryCode !== 'BR') {
+    if (lang === languageForCountry(holiday.countryCode)) return localName
     if (lang === 'en') return name
-    if (holiday.countryCode === 'PT' && lang === 'pt') return localName
-    if (isSpanishCountry && lang === 'es') return localName
-    return byEnglish.get(name)?.[lang === 'pt' ? 0 : 2] ?? localName
+    return translate(name, lang) ?? localName
   }
 
   if (localName === 'Feriado municipal') return genericName[lang]
@@ -176,15 +223,15 @@ export function getHolidayName(holiday, lang, isSpanishCountry) {
 // Artigo de cada nome, para as frases ficarem naturais ("feriado da Independência").
 const articles = {
   pt: [
-    [/^(d[ií]a|domingo|anivers|tratado|halloween)/i, 'o'],
+    [/^(d[ií]a|domingo|s[áa]bado|anivers|tratado|halloween)/i, 'o'],
     [
-      /^(quarta|sexta|confrat|proclam|revolu|independ|data|emancip|ades|funda|cria|eleva|imaculada|assun|v[ée]spera|black|cyber|p[áa]scoa|festa)/i,
+      /^(segunda|quarta|quinta|sexta|confrat|proclam|revolu|independ|data|emancip|ades|funda|cria|eleva|imaculada|assun|v[ée]spera|black|cyber|p[áa]scoa|festa)/i,
       'a',
     ],
     [/^m[áa]rtires/i, 'os'],
   ],
   es: [
-    [/^(d[íi]a|feriado|aniversario|viernes|mi[ée]rcoles|black|cyber|buen|sagrado)/i, 'el'],
+    [/^(d[íi]a|domingo|lunes|feriado|aniversario|jueves|viernes|s[áa]bado|descubrimiento|mi[ée]rcoles|black|cyber|buen|sagrado)/i, 'el'],
     [/^(proclama|inmaculada|asunci)/i, 'la'],
   ],
 }

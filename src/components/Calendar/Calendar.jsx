@@ -37,7 +37,9 @@ function Calendar({
   onCreateMessage,
   onOpenBusiness,
 }) {
-  const [countryCode, setCountryCode] = useState(DEFAULT_COUNTRY)
+  // abre no país do "Meu negócio"; se não for o Brasil, ele também fica fixo ao lado do Brasil
+  const homeCountry = business.countryCode
+  const [countryCode, setCountryCode] = useState(homeCountry)
   // países que a pessoa adicionou ao lado do Brasil
   const [pickedCountries, setPickedCountries] = useState(loadPickedCountries)
   const [year, setYear] = useState(currentYear)
@@ -56,6 +58,9 @@ function Calendar({
   const [hiddenTypes, setHiddenTypes] = useState([])
   const [isCityModalOpen, setIsCityModalOpen] = useState(false)
   const city = useCity(business)
+
+  const fixedCountries = [...new Set([DEFAULT_COUNTRY, homeCountry])]
+  const shownCountries = [...new Set([...fixedCountries, ...pickedCountries])]
 
   const searchKey = `${countryCode}-${year}`
   const isLoading = result.key !== searchKey
@@ -127,10 +132,10 @@ function Calendar({
     setCountryCode(code)
   }
 
-  // tirou o país que estava aberto: volta para o Brasil
+  // tirou o país que estava aberto: volta para o país do negócio
   function handleRemoveCountry(code) {
     updatePickedCountries(pickedCountries.filter((item) => item !== code))
-    if (code === countryCode) setCountryCode(DEFAULT_COUNTRY)
+    if (code === countryCode) setCountryCode(homeCountry)
   }
 
   function handleYearChange(evt) {
@@ -146,8 +151,8 @@ function Calendar({
 
       <div className="calendar__filters">
         <div className="calendar__country-picker" role="group" aria-label="País">
-          {[DEFAULT_COUNTRY, ...pickedCountries].map((code) => {
-            const isFixed = code === DEFAULT_COUNTRY
+          {shownCountries.map((code) => {
+            const isFixed = fixedCountries.includes(code)
             const { name } = getCountry(code)
             const classes = ['calendar__country']
             if (code === countryCode) classes.push('calendar__country_active')
@@ -189,7 +194,7 @@ function Calendar({
                 Mais países
               </option>
               {allCountries
-                .filter(({ code }) => code !== DEFAULT_COUNTRY && !pickedCountries.includes(code))
+                .filter(({ code }) => !shownCountries.includes(code))
                 .map((item) => (
                   <option key={item.code} value={item.code}>
                     {item.name}
@@ -252,7 +257,8 @@ function Calendar({
           ))}
       </div>
 
-      {isBrazil && (
+      {/* a cidade só é pedida para quem tem o negócio no Brasil */}
+      {isBrazil && homeCountry === DEFAULT_COUNTRY && (
         <LocalHolidaysNote
           business={business}
           city={city}

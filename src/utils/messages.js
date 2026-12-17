@@ -69,16 +69,6 @@ export function getDefaultStatus(holiday, business) {
   return getStatusOptions(holiday)[0].value
 }
 
-// Idioma da mensagem conforme o país do negócio.
-const spanishCountries = ['AR', 'BO', 'CL', 'CO', 'CR', 'CU', 'DO', 'EC', 'ES', 'GQ', 'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'PY', 'SV', 'UY', 'VE']
-const portugueseCountries = ['BR', 'PT', 'AO', 'MZ', 'CV', 'GW', 'ST']
-
-export function languageForCountry(countryCode) {
-  if (portugueseCountries.includes(countryCode)) return 'pt'
-  if (spanishCountries.includes(countryCode)) return 'es'
-  return 'en'
-}
-
 // "na quinta-feira, 24 de dezembro" / "no sábado, 26 de dezembro" / "on ..." / "el ..."
 function onDay(dateKey, lang, locale) {
   const date = parseDate(dateKey)
@@ -267,13 +257,9 @@ function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
-function holidayName(holiday, lang) {
-  return getHolidayName(holiday, lang, spanishCountries.includes(holiday.countryCode))
-}
-
 // "the local holiday" -> "(local holiday)"
 function nameInParentheses(holiday, lang) {
-  const name = holidayName(holiday, lang)
+  const name = getHolidayName(holiday, lang)
   return lang === 'en' ? name.replace(/^the /, '') : name
 }
 
@@ -310,7 +296,7 @@ export function buildMessage({ holiday, business, audience, lang, status, hours 
   const usual = getUsualHours(holiday.date, business)
   const isSpecialHours =
     !usual || hours.opensAt !== usual.opensAt || hours.closesAt !== usual.closesAt
-  const name = holidayName(holiday, lang)
+  const name = getHolidayName(holiday, lang)
   const { of: ofHoliday, the: theHoliday } = withArticle(name, lang)
   const data = {
     name: business.name.trim() || fallbackName[lang],

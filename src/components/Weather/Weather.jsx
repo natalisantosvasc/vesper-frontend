@@ -9,6 +9,7 @@ import { getWeatherTips } from '../../utils/weatherTips.js'
 import {
   COLD_LIMIT,
   DEFAULT_CITY,
+  DEFAULT_COUNTRY,
   DEFAULT_STATE,
   HOT_LIMIT,
   RAIN_LIMIT,
@@ -33,12 +34,15 @@ function placeLabel(place) {
 
 // Página Clima: previsão da semana com dicas para o negócio.
 function Weather({ business }) {
-  const startCity = business.city || DEFAULT_CITY
-  const startState = business.city ? business.state : DEFAULT_STATE
+  // Sem cidade cadastrada: no Brasil abre em São Paulo; nos outros países, espera a pessoa escolher.
+  const usesDefault = !business.city && business.countryCode === DEFAULT_COUNTRY
+  const startCity = usesDefault ? DEFAULT_CITY : business.city
+  const startState = usesDefault ? DEFAULT_STATE : business.state
   const stateName = getState(startState)?.name
   const [query, setQuery] = useState(formatCity(startCity, startState))
   // Cidade escolhida. Na abertura só temos o nome; depois, a cidade escolhida na lista.
-  const [place, setPlace] = useState({ name: startCity })
+  // null = ainda sem cidade
+  const [place, setPlace] = useState(startCity ? { name: startCity } : null)
   // "attempt" muda quando a pessoa clica em "Tentar de novo" (refaz a mesma busca)
   const [attempt, setAttempt] = useState(0)
   const [result, setResult] = useState({ key: null, data: null, error: null })
@@ -49,16 +53,17 @@ function Weather({ business }) {
   const [activeIndex, setActiveIndex] = useState(-1)
   const [hint, setHint] = useState('')
 
-  const searchKey = `${place.id ?? place.name}-${attempt}`
+  const searchKey = place ? `${place.id ?? place.name}-${attempt}` : null
   const isLoading = result.key !== searchKey
   const { data, error } = result
-  const shownCity = place.latitude ? placeLabel(place) : formatCity(startCity, startState)
+  const shownCity = place?.latitude ? placeLabel(place) : formatCity(startCity, startState)
   const typed = query.trim()
   const places = suggestions.key === typed ? suggestions.places : []
   const isSuggesting = isListOpen && typed.length >= 2 && suggestions.key !== typed
   const showList = isListOpen && typed.length >= 2 && suggestions.key === typed
 
   useEffect(() => {
+    if (!place) return undefined
     let ignore = false
     const request = place.latitude
       ? getForecast(place)
@@ -215,6 +220,12 @@ function Weather({ business }) {
         </button>
       </form>
       {hint && <p className="weather__hint">{hint}</p>}
+
+      {!place && !hint && (
+        <p className="weather__hint weather__hint_info">
+          Digite a sua cidade e escolha na lista para ver a previsão.
+        </p>
+      )}
 
       {isLoading && <Preloader />}
 

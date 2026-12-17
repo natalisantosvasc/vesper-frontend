@@ -112,6 +112,10 @@
   color: var(--color-birthday);
 }
 
+.weather__hint_info {
+  color: var(--color-text);
+}
+
 .weather__button {
   padding: 0 24px;
   border: 0;

@@ -7,6 +7,14 @@ function request(url) {
   return fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
 }
 
+// A API usa o nome de Portugal para esta cidade e não acha o que se usa no Brasil.
+const cityAliases = { 'nova york': 'Nova Iorque' }
+
+function cleanCityName(text) {
+  const name = text.split(',')[0].trim() // "Pedro Leopoldo, MG" -> "Pedro Leopoldo"
+  return cityAliases[name.toLowerCase()] ?? name
+}
+
 function checkResponse(res) {
   if (res.ok) return res.json()
   return Promise.reject(new Error(`Erro ${res.status} ao buscar o clima`))
@@ -28,7 +36,7 @@ function toPlace(result) {
 // As cidades do país do negócio aparecem primeiro.
 export function searchCities(text, countryCode) {
   const params = new URLSearchParams({
-    name: text.split(',')[0].trim(), // "Pedro Leopoldo, MG" -> "Pedro Leopoldo"
+    name: cleanCityName(text),
     count: String(CITY_SUGGESTIONS),
     language: 'pt',
     format: 'json',
@@ -48,7 +56,7 @@ export function searchCities(text, countryCode) {
 // escolhe a certa entre as cidades de mesmo nome (ex.: Bom Jesus existe em vários).
 function findCity(city, countryCode, stateName) {
   const count = stateName ? '50' : '1'
-  const params = new URLSearchParams({ name: city, count, language: 'pt', format: 'json' })
+  const params = new URLSearchParams({ name: cleanCityName(city), count, language: 'pt', format: 'json' })
   if (countryCode) params.set('countryCode', countryCode)
   return request(`${GEO_API_URL}?${params}`)
     .then(checkResponse)

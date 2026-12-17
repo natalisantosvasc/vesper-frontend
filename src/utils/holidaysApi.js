@@ -2,6 +2,7 @@
 // Documentação: https://date.nager.at/Api
 import { HOLIDAYS_API_URL, REQUEST_TIMEOUT_MS } from './constants.js'
 import { toDateKey } from './dates.js'
+import { getDisplayName } from './holidayNames.js'
 import { getOptionalDays } from './localHolidays.js'
 
 function checkResponse(res) {
@@ -25,15 +26,6 @@ export function getHolidays(year, countryCode) {
     cache.set(key, request)
   }
   return cache.get(key)
-}
-
-// Nome do feriado como aparece na tela: o nome do próprio país quando ele usa
-// o nosso alfabeto (ex.: "Natal", "Navidad"); se usar outro (japonês, árabe...),
-// mostramos o nome em inglês, que todo mundo consegue ler.
-const LATIN_TEXT = /^[\p{Script=Latin}\p{N}\p{P}\p{Zs}'’]+$/u
-
-function readableName(holiday) {
-  return LATIN_TEXT.test(holiday.localName) ? holiday.localName : holiday.name
 }
 
 // No Brasil, a API mistura feriados nacionais com Carnaval e Corpus Christi, que por
@@ -60,7 +52,7 @@ function fetchHolidays(year, countryCode) {
         .map((holiday) => ({
           id: `${holiday.countryCode}-${holiday.date}-${holiday.name}`,
           date: holiday.date,
-          localName: readableName(holiday),
+          localName: getDisplayName(holiday),
           name: holiday.name,
           countryCode: holiday.countryCode,
           types: holiday.types,

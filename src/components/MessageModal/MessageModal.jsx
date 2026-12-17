@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import Modal from '../Modal/Modal.jsx'
+import { languageForCountry } from '../../utils/languages.js'
 import {
   getAudiences,
   getStatusOptions,
   getDefaultStatus,
-  languageForCountry,
   buildMessage,
   languages,
 } from '../../utils/messages.js'
